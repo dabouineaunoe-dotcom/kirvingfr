@@ -1,0 +1,114 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import CasListe from '../../../components/CasListe.astro';
+import Cta from '../../../components/Cta.astro';
+import { cas } from '../../../data/cas';
+export function getStaticPaths() { return cas.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props;
+const url = `/intelligence-artificielle/cas-d-usage/${c.slug}/`;
+const crumbs = [{ label: 'Intelligence artificielle', href: '/intelligence-artificielle/' }, { label: 'Cas d’usage', href: '/intelligence-artificielle/cas-d-usage/' }, { label: c.court, href: url }];
+---
+<Base title={c.title} description={c.description} crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title={c.h1} lead={c.intro}
+    facts={[{ k: 'Ce que ça coûte aujourd’hui', v: `${c.cout[0]} ${c.cout[1]}` }, { k: 'Ce que vous récupérez', v: `${c.gain[0]} ${c.gain[1]}` }]}>
+    <a class="btn btn-primary" href="/contact/?sujet=ia">Parler de ce cas d’usage</a>
+  </PageHead>
+
+  <section class="sec">
+    <div class="wrap pb">
+      <div>
+        <h2>Le problème, concrètement</h2>
+        <ul class="pbs">{c.problemes.map((p) => <li>{p}</li>)}</ul>
+      </div>
+      <div>
+        <h2>Ce que nous mettons en place</h2>
+        <ul class="sols">{c.solutions.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-plan">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head"><h2>Une exécution, du signal au livrable</h2><p>Voici ce qui se passe quand la situation se présente : chaque étape s’exécute sur vos données, et le résultat arrive dans les outils que vos équipes utilisent déjà.</p></div>
+      <ol class="flow">
+        <li><span>Ce qui déclenche</span><h3>{c.exec.declencheur[0]}</h3><p>{c.exec.declencheur[1]}</p></li>
+        <li><span>Ce qui se passe</span><h3>{c.exec.traitement[0]}</h3><p>{c.exec.traitement[1]}</p></li>
+        <li><span>Ce que vous recevez</span><h3>{c.exec.livrable[0]}</h3><p>{c.exec.livrable[1]}</p></li>
+      </ol>
+      <div class="run">
+        <div class="run-h"><strong>{c.exec.type}, chaque étape tracée</strong><span>Prêt à relire et valider</span></div>
+        <div class="run-b">
+          <div><span class="k">Demande</span><p>{c.exec.demande}</p></div>
+          <div><span class="k">Sources citées</span><ul>{c.exec.sources.map((s) => <li>{s}</li>)}</ul></div>
+          <div class="res"><span class="k">Résultat</span><p>{c.exec.resultat}</p></div>
+        </div>
+        <dl class="run-s">{c.exec.stats.map((s) => (<div><dd class="data">{s[0]}</dd><dt>{s[1]}</dt></div>))}</dl>
+      </div>
+      <p class="small note">Exécution type, reconstituée à partir d’un dossier représentatif du métier. Sur votre périmètre, chaque résultat est mesuré pendant le prototype, sur vos propres données.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head"><h2>Les capacités sur lesquelles ce cas repose</h2><p>Ce cas d’usage se construit avec Claude, le modèle d’Anthropic, ou sur une solution souveraine hébergée en France. Ce sont aussi les capacités que vos équipes apprennent à utiliser <a href="/intelligence-artificielle/formation/">en formation</a>.</p></div>
+      <div class="grid-3">{c.capacites.map((k) => (<div class="item"><h3>{k[0]}</h3><p>{k[1]}</p></div>))}</div>
+    </div>
+  </section>
+
+  <section class="sec bg-paper">
+    <div class="wrap pb">
+      <div>
+        <h2>Ce que vous y gagnez</h2>
+        <ul class="ticks big">{c.benefices.map((b) => <li>{b}</li>)}</ul>
+      </div>
+      <div>
+        <h2>Comment on y arrive</h2>
+        <p>Ce cas d’usage se construit comme les autres : un cadrage court pour valider l’intérêt et les critères de réussite, un prototype sur vos vraies données, puis la mise en production si les résultats sont là. Les délais sont fixés au cadrage, selon le cas d’usage et l’infrastructure.</p>
+        <p class="small muted">Les ordres de grandeur cités viennent de périmètres comparables. Les vôtres sont chiffrés avec vos équipes pendant le cadrage, avant tout développement.</p>
+        <p><a class="link" href="/methode/">Voir notre méthode</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap"><h2 class="autres">Autres cas d’usage</h2><CasListe exclude={c.slug} /></div>
+  </section>
+  <Cta />
+</Base>
+<style>
+  .pb { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 96px); }
+  .pb h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-bottom: 24px; }
+  .pbs, .sols { list-style: none; border-top: 1px solid var(--ink); }
+  .pbs li, .sols li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .pbs li { color: var(--ink-2); }
+  .sols li { padding-left: 26px; position: relative; }
+  .sols li::before { content: ''; position: absolute; left: 0; top: 1.55em; width: 12px; height: 2px; background: var(--orange); }
+  .ticks.big { font-size: 1.125rem; gap: 14px; }
+  .flow { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #7fa6c2; margin-bottom: 32px; }
+  .flow li { padding: 18px 24px 22px; border-left: 1px solid var(--plan-line); }
+  .flow li:first-child { border-left: 0; padding-left: 0; }
+  .flow span { font-size: 0.8125rem; font-weight: 600; color: #8fb3cc; }
+  .flow h3 { margin: 6px 0 8px; font-size: 1.2rem; }
+  .flow p { margin: 0; }
+  .run { background: #fff; color: var(--ink); }
+  .run-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 12px 22px; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
+  .run-h strong { color: var(--ink) !important; } .run-h span { color: var(--ok); font-weight: 600; }
+  .run-b { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); }
+  .run-b > div { padding: 18px 22px; border-bottom: 1px solid var(--line); }
+  .run-b > div:nth-child(2) { border-left: 1px solid var(--line); background: var(--paper); }
+  .run-b .res { grid-column: 1 / -1; font-size: 1.125rem; border-left: 3px solid var(--orange); }
+  .run-b p { margin: 0; }
+  .run-b ul { list-style: none; font-size: 0.9375rem; display: grid; gap: 4px; }
+  .k { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+  .run-s { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .run-s div { padding: 16px 22px; border-left: 1px solid var(--line); }
+  .run-s div:first-child { border-left: 0; }
+  .run-s dd { margin: 0; font-size: 1.5rem; font-weight: 620; color: var(--blue-ink); }
+  .run-s dt { font-size: 0.9375rem; color: var(--ink-2); }
+  .note { margin-top: 16px; color: var(--plan-text); max-width: 80ch; }
+  .autres { font-size: 1.5rem; margin-bottom: 20px; }
+  @media (max-width: 820px) { .pb, .flow, .run-b, .run-s { grid-template-columns: 1fr; } .flow li, .run-s div, .run-b > div:nth-child(2) { border-left: 0; padding-left: 0; } .run-s div, .run-b > div:nth-child(2) { padding-left: 22px; border-top: 1px solid var(--line); } }
+</style>

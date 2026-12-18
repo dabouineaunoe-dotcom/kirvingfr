@@ -1,0 +1,295 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Schema from '../components/Schema.astro';
+import AgentDemo from '../components/AgentDemo.astro';
+import Logos from '../components/Logos.astro';
+import Temoignages from '../components/Temoignages.astro';
+import Methode from '../components/Methode.astro';
+import Cta from '../components/Cta.astro';
+import { offres, site } from '../data/site';
+import equipe from '../assets/img/equipe-ekiden.jpg';
+
+const posts = (await getCollection('actualites')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const fmt = (d: Date) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const besoins = [
+  { q: 'Vos équipes cherchent un plan pendant un quart d’heure', r: 'Un référentiel unique pour les plans, les nomenclatures et les documents, avec versions et droits.', l: 'Intégration PLM et GED', h: '/integration-plm-ged/' },
+  { q: 'La production demande ses plans au bureau d’études', r: 'Un portail web qui donne accès aux fichiers SolidWorks à toute l’entreprise, sans rien installer.', l: 'KAD4ALL', h: '/kad4all/' },
+  { q: 'Vos logiciels ne se parlent pas, on ressaisit', r: 'Des applications et des passerelles sur mesure entre le PLM, l’ERP et vos outils métier.', l: 'Applications métier', h: '/developpement-dapplications/' },
+  { q: 'Lire, comparer et ressaisir prend des jours', r: 'Un agent IA prépare le travail en quelques heures et s’arrête là où votre décision commence.', l: 'Agents IA', h: '/intelligence-artificielle/agents-ia/' },
+  { q: 'Vos données ne peuvent pas sortir de l’entreprise', r: 'Des modèles hébergés en France ou sur vos serveurs, et Genesis, notre plateforme en service.', l: 'IA souveraine', h: '/intelligence-artificielle/ia-souveraine/' },
+  { q: 'L’IA est déjà là, mais chacun bricole', r: 'Une formation construite pour chaque équipe, à 70 % de pratique sur vos propres documents.', l: 'Formation IA', h: '/intelligence-artificielle/formation/' },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Kirving',
+    url: site.url,
+    inLanguage: 'fr-FR',
+    publisher: { '@id': `${site.url}/#organisation` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${site.url}/#agence`,
+    name: 'Kirving',
+    url: site.url,
+    image: `${site.url}/og.png`,
+    telephone: '+33476311826',
+    email: site.email,
+    priceRange: 'Sur devis',
+    address: { '@type': 'PostalAddress', streetAddress: 'CityParc de la Tuilerie, 38 C rue de la Tuilerie', postalCode: '38170', addressLocality: 'Seyssinet-Pariset', addressCountry: 'FR' },
+    areaServed: 'FR',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Offre Kirving',
+      itemListElement: offres.map((o) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o.titre, description: o.resume, url: site.url + o.slug } })),
+    },
+  },
+];
+---
+<Base
+  title="Kirving | Intégrateur PLM, GED et IA pour l’industrie à Grenoble"
+  description="Kirving intègre Visiativ PLM et la GED, développe vos applications métier et construit des agents IA, souverains ou avec Claude. Industriels, depuis 2012."
+  schema={schema}
+>
+  <section class="hero bg-paper">
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <h1>Vos données techniques, de la CAO jusqu’à l’IA.</h1>
+        <p class="lead">Kirving est intégrateur PLM et GED à Grenoble depuis 2012. Nous rangeons les données des industriels, nous développons les applications qui les font circuler, et nous construisons les agents IA qui travaillent dessus.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/contact/">Parler de votre projet</a>
+          <a class="btn btn-ghost" href="#offre">Voir l’offre</a>
+        </div>
+      </div>
+      <div class="hero-fig"><Schema /></div>
+    </div>
+
+    <div class="wrap" id="offre">
+      <div class="table-scroll">
+        <table class="nomen offre">
+          <caption class="sr-only">Nomenclature de l’offre Kirving</caption>
+          <thead>
+            <tr><th scope="col" class="rep">Rep.</th><th scope="col">Désignation</th><th scope="col">Ce que nous faisons</th><th scope="col" class="pour">Pour qui</th></tr>
+          </thead>
+          <tbody>
+            {offres.map((o) => (
+              <tr>
+                <td class="rep"><span class="bulle data">{o.rep}</span></td>
+                <th scope="row"><a href={o.slug}>{o.titre}</a></th>
+                <td>{o.resume}</td>
+                <td class="pour">{o.pour}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-tight">
+    <div class="wrap preuves">
+      <dl class="chiffres">
+        <div><dt>Création</dt><dd class="data">2012</dd></div>
+        <div><dt>Projets réalisés</dt><dd class="data">150</dd></div>
+        <div><dt>Clients accompagnés</dt><dd class="data">100</dd></div>
+        <div><dt>Collaborateurs</dt><dd class="data">14</dd></div>
+      </dl>
+      <Logos />
+    </div>
+  </section>
+
+  <section class="sec bg-paper">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head">
+        <h2>Partez de votre situation, pas de notre catalogue.</h2>
+        <p>Six situations que nous rencontrons chaque semaine chez les industriels. Chacune a une réponse précise, et nous vous dirons franchement si un simple paramétrage suffit.</p>
+      </div>
+      <ul class="besoins">
+        {besoins.map((b) => (
+          <li>
+            <a href={b.h}>
+              <h3>{b.q}</h3>
+              <p>{b.r}</p>
+              <span class="link">{b.l}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec bg-plan">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head">
+        <h2>Ce qui prend des jours à vos équipes, un agent IA le prépare en quelques heures.</h2>
+        <p>Un assistant répond quand on l’interroge. Un agent va plus loin : il reçoit un objectif, choisit ses outils, enchaîne les étapes et vous rend un travail fini, que vous validez.</p>
+      </div>
+      <AgentDemo />
+      <div class="grid-2 voies2">
+        <div class="item">
+          <h3>IA souveraine : vos données ne sortent pas de chez vous</h3>
+          <p>Des modèles hébergés en France ou sur vos propres serveurs, aucune donnée envoyée à un fournisseur de modèles. Genesis, notre plateforme, est en service chez des clients.</p>
+          <a class="link" href="/intelligence-artificielle/ia-souveraine/">Découvrir l’IA souveraine</a>
+        </div>
+        <div class="item">
+          <h3>Claude, intégré à vos outils et à vos documents</h3>
+          <p>Le modèle d’Anthropic, connecté à vos logiciels par nos ingénieurs, pour aller vite sur les sujets où un service cloud est acceptable. Vos données ne servent pas à entraîner les modèles.</p>
+          <a class="link" href="/intelligence-artificielle/claude/">Découvrir nos solutions Claude</a>
+        </div>
+      </div>
+      <p class="tous"><a class="btn btn-ghost" href="/intelligence-artificielle/">Toute l’offre IA</a><a class="btn btn-ghost" href="/intelligence-artificielle/cas-d-usage/">Les cas d’usage par métier</a></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head">
+        <h2>Un cas d’usage, un prototype, puis la production.</h2>
+        <p>Nous ne partons pas d’une technologie à placer. Nous partons d’une tâche qui vous coûte du temps, et nous prouvons le gain sur vos données avant d’aller plus loin.</p>
+      </div>
+      <Methode />
+      <p class="apres"><a class="link" href="/methode/">La méthode en détail et les questions fréquentes</a></p>
+    </div>
+  </section>
+
+  <section class="sec bg-paper">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head">
+        <h2>Ce qu’en disent ceux qui travaillent avec nous.</h2>
+        <p>Petzl, KUKA, Crouzet, Radiall, Raydiall, Everaxis et TESA nous confient leurs données techniques. <a href="/references/">Voir les références et retours d’expérience.</a></p>
+      </div>
+      <Temoignages />
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap equipe">
+      <Image src={equipe} alt="Six collaborateurs de Kirving à l’arrivée de l’Ekiden de Grenoble 2026" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 46vw" class="ph" />
+      <div>
+        <h2>Quatorze personnes à Grenoble, pas un centre d’appels.</h2>
+        <p class="lead">Les personnes qui cadrent votre projet sont celles qui le construisent, et celles que vous rappelez six mois plus tard. C’est l’avantage d’une PME, et nous y tenons.</p>
+        <ul class="ticks">
+          <li>Quinze ans dans les environnements industriels : PLM, nomenclatures, plans, procédures qualité.</li>
+          <li>Des projets dimensionnés à votre besoin réel, sans usine à projet.</li>
+          <li>Un support disponible avant, pendant et après chaque déploiement.</li>
+        </ul>
+        <p><a class="link" href="/a-propos/">Rencontrer l’équipe</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-paper">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head">
+        <h2>Évaluez votre projet en deux minutes.</h2>
+        <p>Quelques questions, un score par axe et les actions prioritaires. Anonyme, gratuit, sans engagement.</p>
+      </div>
+      <div class="grid-3">
+        <a class="diag" href="/simulation-projet-ged-plm/"><h3>Diagnostic GED et PLM</h3><p>Stockage, versions, traçabilité, intégration ERP et CAO : où en est votre gestion documentaire ?</p><span class="link">Démarrer le diagnostic</span></a>
+        <a class="diag" href="/simulation-projet-dev-app/"><h3>Diagnostic application métier</h3><p>Application sur mesure, intégration ou modernisation : votre projet est-il prêt à démarrer ?</p><span class="link">Démarrer le diagnostic</span></a>
+        <a class="diag" href="/simulation-projet-ia/"><h3>Diagnostic IA</h3><p>Cas d’usage, données, risque, retour attendu : par quoi commencer, et sous quelle forme ?</p><span class="link">Démarrer le diagnostic</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head">
+        <h2>Actualités</h2>
+        <p>Conseils PLM, nouveautés produits et vie de l’équipe. <a href="/actualites/">Toutes les actualités.</a></p>
+      </div>
+      <div class="grid-3">
+        {posts.map((p) => (
+          <a class="post" href={`/${p.id}/`}>
+            {p.data.cover && <Image src={p.data.cover} alt="" widths={[360, 640]} sizes="(max-width: 720px) 100vw, 30vw" />}
+            <span class="small muted data">{fmt(p.data.date)}</span>
+            <h3>{p.data.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(36px, 5vw, 72px) clamp(48px, 6vw, 80px); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(24px, 3vw, 48px); align-items: center; margin-bottom: clamp(28px, 4vw, 48px); }
+  .hero-txt h1 { margin-bottom: 26px; }
+  .hero-txt .lead { margin-bottom: 32px; }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } .hero-fig { max-width: 620px; } }
+
+  .offre { min-width: 720px; }
+  .offre .rep { width: 64px; text-align: center; }
+  .offre tbody th { width: 24%; font-size: 1.125rem; }
+  .offre tbody th a { color: var(--ink); text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 0.28em; }
+  .offre tbody th a:hover { color: var(--orange-ink); }
+  .offre td { color: var(--ink-2); }
+  .offre .pour { width: 24%; }
+  .offre td.pour { font-size: 0.9375rem; }
+  .bulle { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 1.4px solid var(--ink); border-radius: 50%; font-weight: 620; color: var(--ink); }
+  .offre tbody tr:hover { background: #fbfcfd; }
+  @media (max-width: 760px) {
+    .offre { min-width: 0; }
+    .offre thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .offre tbody tr { display: grid; grid-template-columns: 56px 1fr; border-top: 1px solid var(--line); }
+    .offre tbody tr:first-child { border-top: 0; }
+    .offre tbody th, .offre tbody td { border: 0; width: auto; padding: 4px 16px 4px 0; }
+    .offre tbody td.rep { grid-row: 1 / span 3; padding: 16px 0 0; }
+    .offre tbody th { padding-top: 16px; }
+    .offre td.pour { padding-bottom: 16px; color: var(--ink-3); }
+  }
+
+  .preuves { display: grid; gap: 32px; }
+  .chiffres { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; }
+  .chiffres div { border-left: 1px solid var(--line); padding-left: 20px; display: flex; flex-direction: column-reverse; }
+  .chiffres div:first-child { border-left: 0; padding-left: 0; }
+  .chiffres dt { color: var(--ink-2); font-size: 0.9375rem; }
+  .chiffres dd { margin: 0; font-size: clamp(2rem, 4vw, 3rem); font-weight: 620; line-height: 1.05; font-variation-settings: 'wdth' 100; letter-spacing: -0.02em; }
+  @media (max-width: 640px) { .chiffres { grid-template-columns: 1fr 1fr; gap: 24px 0; } .chiffres div:nth-child(3) { border-left: 0; padding-left: 0; } }
+
+  .besoins { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--line); background: #fff; }
+  .besoins li { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .besoins a { display: grid; gap: 12px; align-content: start; height: 100%; padding: 26px 26px 28px; text-decoration: none; color: inherit; }
+  .besoins h3 { font-size: 1.3rem; }
+  .besoins h3::before { content: '« '; color: var(--orange-ink); }
+  .besoins h3::after { content: ' »'; color: var(--orange-ink); }
+  .besoins p { color: var(--ink-2); margin: 0; }
+  .besoins .link { justify-self: start; margin-top: 4px; }
+  .besoins a:hover { background: var(--blue-wash); }
+  @media (max-width: 980px) { .besoins { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .besoins { grid-template-columns: 1fr; } }
+
+  .voies2 { margin-top: clamp(36px, 5vw, 56px); }
+  .voies2 .link { display: inline-block; margin-top: 6px; }
+  .tous { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .apres { margin-top: 32px; }
+
+  .equipe { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .equipe :global(.ph) { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: 50% 62%; border: 1px solid var(--ink); }
+  .equipe h2 { margin-bottom: 20px; }
+  .equipe .ticks { margin-block: 24px 28px; }
+  @media (max-width: 860px) { .equipe { grid-template-columns: 1fr; } .equipe :global(.ph) { aspect-ratio: 4 / 3; } }
+
+  .diag { display: grid; gap: 12px; align-content: start; padding: 24px; background: #fff; border: 1px solid var(--line); border-top: 2px solid var(--blue); text-decoration: none; color: inherit; }
+  .diag p { color: var(--ink-2); margin: 0; }
+  .diag .link { justify-self: start; }
+  .diag:hover { border-color: var(--ink); border-top-color: var(--orange); }
+
+  .post { display: grid; gap: 10px; align-content: start; text-decoration: none; color: inherit; }
+  .post :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--line); margin-bottom: 6px; }
+  .post:hover h3 { color: var(--orange-ink); }
+</style>

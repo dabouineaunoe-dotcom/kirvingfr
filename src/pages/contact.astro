@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site';
+const crumbs = [{ label: 'Contact', href: '/contact/' }];
+// Adresse du service qui reçoit le formulaire (à définir dans .env : PUBLIC_FORM_ENDPOINT).
+// Sans cette adresse, le formulaire ouvre la messagerie du visiteur avec le message prérempli.
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url: `${site.url}/contact/`, about: { '@id': `${site.url}/#organisation` } }];
+---
+<Base title="Contact : parler de votre projet PLM, application ou IA | Kirving" description="Décrivez votre projet en quelques lignes. Réponse sous 24 h par un membre de l’équipe Kirving. Seyssinet-Pariset, près de Grenoble, et à distance." crumbs={crumbs} schema={schema}>
+  <PageHead crumbs={crumbs} title="Dites-nous ce qui vous fait perdre du temps."
+    lead="Quelques lignes suffisent : la situation, les outils en place, ce que vous aimeriez obtenir. Une personne de l’équipe qui connaît le sujet vous répond sous 24 h, sans engagement." />
+  <section class="sec">
+    <div class="wrap cz">
+      <form action={endpoint || undefined} method="post" data-mail={site.email} data-endpoint={endpoint} novalidate>
+        <div class="f2">
+          <label>Nom complet <input type="text" name="nom" autocomplete="name" required /></label>
+          <label>Email professionnel <input type="email" name="email" autocomplete="email" required /></label>
+        </div>
+        <div class="f2">
+          <label>Entreprise <span class="opt">facultatif</span><input type="text" name="entreprise" autocomplete="organization" /></label>
+          <label>Votre demande concerne
+            <select name="sujet">
+              <option value="plm">PLM et GED</option>
+              <option value="application">Application métier</option>
+              <option value="ia">Projet IA</option>
+              <option value="formation">Formation IA</option>
+              <option value="kad4all">KAD4ALL</option>
+              <option value="cadrage">Un cadrage</option>
+              <option value="autre">Autre sujet</option>
+            </select>
+          </label>
+        </div>
+        <label>Votre demande en quelques lignes <textarea name="message" rows="7" required></textarea></label>
+        <label class="ck"><input type="checkbox" name="consentement" required /><span>J’accepte que ces informations soient traitées par Kirving pour répondre à ma demande. Voir la <a href="/politique-de-confidentialite/">politique de confidentialité</a>.</span></label>
+        <p class="err" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit">Envoyer le message</button>
+        <p class="ok" role="status" hidden>Message envoyé. Nous revenons vers vous sous 24 h.</p>
+      </form>
+      <aside>
+        <h2>Nous joindre directement</h2>
+        <dl>
+          <div><dt>Téléphone</dt><dd><a href={site.phoneHref} class="data">{site.phone}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div><dt>Adresse</dt><dd>{site.address.line1}<br />{site.address.line2}<br />{site.address.zip} {site.address.city}<br /><a href={site.maps} rel="noopener">Voir sur la carte</a></dd></div>
+          <div><dt>Prendre rendez-vous</dt><dd><a href={site.booking} rel="noopener">Réserver un échange avec un expert</a></dd></div>
+          <div><dt>Déjà client ?</dt><dd><a href={site.support}>Accéder au support</a></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-mail]')!;
+  const q = new URLSearchParams(location.search);
+  const sujet = q.get('sujet');
+  const sel = form.elements.namedItem('sujet') as HTMLSelectElement;
+  if (sujet && [...sel.options].some((o) => o.value === sujet)) sel.value = sujet;
+  const msg = q.get('message');
+  if (msg) (form.elements.namedItem('message') as HTMLTextAreaElement).value = msg;
+  const err = form.querySelector<HTMLElement>('.err')!;
+  const ok = form.querySelector<HTMLElement>('.ok')!;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    if (!form.checkValidity()) {
+      const bad = form.querySelector<HTMLElement>(':invalid')!;
+      err.textContent = bad.getAttribute('name') === 'consentement' ? 'Cochez la case de consentement pour envoyer votre message.' : 'Renseignez votre nom, un email valide et votre demande.';
+      err.hidden = false; bad.focus(); return;
+    }
+    const d = new FormData(form);
+    const corps = `${d.get('message')}\n\n${d.get('nom')}\n${d.get('entreprise') || ''}\n${d.get('email')}`;
+    if (!form.dataset.endpoint) {
+      location.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent('Demande depuis kirving.fr : ' + sel.selectedOptions[0].text)}&body=${encodeURIComponent(corps)}`;
+      return;
+    }
+    try {
+      const r = await fetch(form.dataset.endpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error();
+      form.reset(); ok.hidden = false;
+    } catch {
+      err.textContent = `L’envoi n’a pas abouti. Réessayez, ou écrivez-nous à ${form.dataset.mail}.`;
+      err.hidden = false;
+    }
+  });
+</script>
+<style>
+  .cz { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  form { display: grid; gap: 20px; }
+  .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  label { display: grid; gap: 6px; font-weight: 600; font-size: 0.9375rem; }
+  .opt { font-weight: 400; color: var(--ink-2); font-size: 0.8125rem; float: right; }
+  input[type='text'], input[type='email'], select, textarea { font: inherit; font-weight: 400; font-size: 1.0625rem; padding: 12px 14px; border: 1px solid var(--ink-3); border-radius: 4px; background: #fff; color: var(--ink); width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+  textarea { resize: vertical; }
+  .ck { grid-template-columns: auto 1fr; gap: 12px; font-weight: 400; align-items: start; }
+  .ck input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--blue); }
+  form .btn { justify-self: start; }
+  .err { margin: 0; color: #a3261a; font-weight: 600; }
+  .ok { margin: 0; color: var(--ok); font-weight: 600; }
+  aside h2 { font-size: 1.5rem; margin-bottom: 16px; }
+  aside dl { margin: 0; border-top: 1px solid var(--ink); }
+  aside dl div { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  aside dt { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); margin-bottom: 2px; }
+  aside dd { margin: 0; }
+  @media (max-width: 860px) { .cz, .f2 { grid-template-columns: 1fr; } }
+</style>

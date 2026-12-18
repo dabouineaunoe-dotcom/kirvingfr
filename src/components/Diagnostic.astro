@@ -1,0 +1,158 @@
+---
+// Moteur de diagnostic commun aux trois évaluations (GED/PLM, application, IA).
+// Les questions et recommandations proviennent des simulateurs du site actuel.
+interface Props { config: Record<string, unknown>; sujet: string }
+const { config, sujet } = Astro.props;
+---
+<div class="dg" data-diag data-sujet={sujet}>
+  <script type="application/json" set:html={JSON.stringify(config)} />
+  <div class="dg-start">
+    <button class="btn btn-primary" type="button" data-start>Démarrer l’évaluation</button>
+    <p class="small muted">Anonyme, gratuit, sans engagement. Environ deux minutes.</p>
+  </div>
+  <div class="dg-q" hidden>
+    <div class="dg-top"><span class="cat" data-cat></span><span class="data" data-count></span></div>
+    <div class="dg-bar"><span data-fill></span></div>
+    <h2 data-text tabindex="-1"></h2>
+    <div class="dg-opts" data-opts role="radiogroup"></div>
+    <div class="dg-nav">
+      <button class="btn btn-ghost" type="button" data-prev>Précédent</button>
+      <button class="btn btn-primary" type="button" data-next disabled>Suivant</button>
+    </div>
+  </div>
+  <div class="dg-r" hidden>
+    <div class="dg-score">
+      <div><span class="small muted">Votre score</span><strong class="data" data-score></strong></div>
+      <div><h2 data-level tabindex="-1"></h2><p data-path class="muted"></p></div>
+    </div>
+    <h3>Analyse par axe</h3>
+    <ul class="dg-axes" data-axes></ul>
+    <h3>Actions prioritaires recommandées</h3>
+    <ul class="ticks" data-recos></ul>
+    <p class="dg-nextstep" data-nextstep hidden></p>
+    <div class="dg-cta">
+      <a class="btn btn-primary" data-contact href="/contact/">Recevoir l’analyse d’un expert</a>
+      <button class="btn btn-ghost" type="button" data-restart>Recommencer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  type Opt = { text: string; score?: number; path?: string; reco?: string };
+  type Q = { cat: string; text: string; opts: Opt[]; kind?: 'branch' | 'qualif' };
+  document.querySelectorAll<HTMLElement>('[data-diag]').forEach((root) => {
+    const cfg = JSON.parse(root.querySelector('script')!.textContent!);
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const one = (x: unknown) => (Array.isArray(x) ? x : x ? [x] : []) as Q[];
+    let path: string | null = null;
+    let answers: (number | null)[] = [];
+    let step = 0;
+
+    const steps = (): Q[] => {
+      if (cfg.QUESTIONS) return cfg.QUESTIONS;
+      const branch = { ...cfg.Q_BRANCH, kind: 'branch' } as Q;
+      const common = one(cfg.Q_COMMON_1);
+      const first = cfg.branchFirst ? [branch, ...common] : [...common, branch];
+      const mid = path ? (cfg.PATH_QUESTIONS[path] as Q[]) : (Object.values(cfg.PATH_QUESTIONS)[0] as Q[]);
+      return [...first, ...mid, cfg.Q_FINAL, { ...cfg.Q_QUALIF, kind: 'qualif' }];
+    };
+    const show = (cls: string) => ['.dg-start', '.dg-q', '.dg-r'].forEach((c) => ($(c).hidden = c !== cls));
+
+    const render = () => {
+      const all = steps();
+      const q = all[step];
+      $('[data-cat]').textContent = q.cat;
+      $('[data-count]').textContent = `${step + 1} / ${all.length}`;
+      $('[data-fill]').style.width = `${Math.round((step / all.length) * 100)}%`;
+      $('[data-text]').textContent = q.text;
+      const box = $('[data-opts]');
+      box.innerHTML = '';
+      q.opts.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', String(answers[step] === i));
+        b.innerHTML = `<span class="l">${'ABCD'[i]}</span><span></span>`;
+        b.lastElementChild!.textContent = o.text;
+        b.addEventListener('click', () => {
+          answers[step] = i;
+          if (q.kind === 'branch' && o.path !== path) { path = o.path!; answers = answers.map((a, k) => (k <= step ? a : null)); }
+          render();
+          $<HTMLButtonElement>('[data-next]').focus();
+        });
+        box.appendChild(b);
+      });
+      $<HTMLButtonElement>('[data-prev]').disabled = step === 0;
+      const next = $<HTMLButtonElement>('[data-next]');
+      next.disabled = answers[step] == null;
+      next.textContent = step === all.length - 1 ? 'Voir les résultats' : 'Suivant';
+    };
+
+    const result = () => {
+      const all = steps();
+      const axes = all.map((q, i) => ({ q, i })).filter(({ q }) => !q.kind).map(({ q, i }) => {
+        const s = q.opts[answers[i] ?? 0].score ?? 0;
+        return { cat: q.cat, pct: Math.round((s / 3) * 100) };
+      });
+      const total = Math.round(axes.reduce((a, x) => a + x.pct, 0) / axes.length);
+      const level = total >= 70 ? 'Maturité avancée' : total >= 40 ? 'Maturité intermédiaire' : 'Maturité faible';
+      $('[data-score]').textContent = `${total} %`;
+      $('[data-level]').textContent = level;
+      $('[data-path]').textContent = path && cfg.PATH_LABELS ? cfg.PATH_LABELS[path] : '';
+      $('[data-axes]').innerHTML = axes.map((a) => `<li><span>${a.cat}</span><span class="b ${a.pct >= 67 ? 'ok' : a.pct >= 33 ? 'mid' : 'low'}"><i style="width:${Math.max(a.pct, 3)}%"></i></span><span class="data">${a.pct >= 100 ? 'Excellent' : a.pct >= 67 ? 'Bon' : a.pct >= 33 ? 'Moyen' : 'Faible'}</span></li>`).join('');
+      const map = { ...(cfg.RECOS ?? {}), ...(cfg.RECOS_COMMON ?? {}), ...((path && cfg.RECOS_BY_PATH?.[path]) ?? {}) } as Record<string, string>;
+      const weak = axes.filter((a) => a.pct < 50).slice(0, 3);
+      const recos = weak.length ? weak.map((a) => map[a.cat] ?? `Approfondissez cet axe : ${a.cat}`) : [cfg.allGood];
+      const ul = $('[data-recos]'); ul.innerHTML = '';
+      recos.forEach((r) => { const li = document.createElement('li'); li.textContent = r; ul.appendChild(li); });
+      const ns = $('[data-nextstep]');
+      if (cfg.NEXT_STEP) {
+        const qi = all.findIndex((q) => q.kind === 'qualif');
+        const key = answers[qi] != null ? cfg.Q_QUALIF.opts[answers[qi]!].reco : 'audit';
+        ns.innerHTML = `Au vu de vos réponses, nous vous recommandons de démarrer par ${cfg.NEXT_STEP[key][path ?? 'other'] ?? cfg.NEXT_STEP[key][Object.keys(cfg.NEXT_STEP[key])[0]]}`;
+        ns.hidden = false;
+      }
+      const msg = `Résultat du diagnostic ${cfg.label} : ${total} % (${level}).\nAxes à renforcer : ${weak.map((a) => a.cat).join(', ') || 'aucun'}.\n\n`;
+      $<HTMLAnchorElement>('[data-contact]').href = `/contact/?sujet=${root.dataset.sujet}&message=${encodeURIComponent(msg)}`;
+      show('.dg-r');
+      $('[data-level]').focus();
+    };
+
+    $('[data-start]').addEventListener('click', () => { show('.dg-q'); render(); $('[data-text]').focus(); });
+    $('[data-prev]').addEventListener('click', () => { if (step > 0) { step--; render(); } });
+    $('[data-next]').addEventListener('click', () => { if (step < steps().length - 1) { step++; render(); $('[data-text]').focus(); } else result(); });
+    $('[data-restart]').addEventListener('click', () => { step = 0; answers = []; path = null; show('.dg-q'); render(); });
+  });
+</script>
+
+<style>
+  .dg { border: 1px solid var(--ink); background: #fff; padding: clamp(20px, 4vw, 44px); max-width: 860px; }
+  .dg-start { display: grid; gap: 14px; justify-items: start; }
+  .dg-start p { margin: 0; }
+  .dg-top { display: flex; justify-content: space-between; font-size: 0.9375rem; color: var(--ink-2); margin-bottom: 10px; }
+  .cat { font-weight: 600; color: var(--blue-ink); }
+  .dg-bar { height: 4px; background: var(--line-soft); margin-bottom: 28px; }
+  .dg-bar span { display: block; height: 100%; background: var(--blue); transition: width .3s; }
+  .dg h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); margin-bottom: 24px; outline: none; }
+  .dg-opts { display: grid; gap: 10px; }
+  .dg-opts :global(button) { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); width: 100%; }
+  .dg-opts :global(button:hover) { border-color: var(--ink); }
+  .dg-opts :global(button:focus-visible) { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .dg-opts :global(button[aria-checked='true']) { border-color: var(--blue); background: var(--blue-wash); box-shadow: inset 3px 0 0 var(--blue); }
+  .dg-opts :global(.l) { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--ink-3); border-radius: 50%; font-weight: 600; font-size: 0.875rem; }
+  .dg-opts :global(button[aria-checked='true'] .l) { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .dg-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+  .dg-nav button:disabled { opacity: .4; cursor: not-allowed; }
+  .dg-score { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding-bottom: 24px; margin-bottom: 28px; border-bottom: 1px solid var(--ink); }
+  .dg-score strong { display: block; font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1; font-weight: 620; color: var(--blue-ink); }
+  .dg-score h2 { margin-bottom: 4px; } .dg-score p { margin: 0; }
+  .dg-r h3 { margin: 0 0 14px; }
+  .dg-axes { list-style: none; display: grid; gap: 10px; margin-bottom: 32px; }
+  .dg-axes :global(li) { display: grid; grid-template-columns: minmax(120px, 0.9fr) 1.4fr 80px; gap: 16px; align-items: center; font-size: 0.9375rem; }
+  .dg-axes :global(.b) { height: 10px; background: var(--line-soft); }
+  .dg-axes :global(.b i) { display: block; height: 100%; }
+  .dg-axes :global(.ok i) { background: var(--ok); } .dg-axes :global(.mid i) { background: var(--orange); } .dg-axes :global(.low i) { background: #b8392b; }
+  .dg-nextstep { margin-top: 24px; padding: 16px 18px; background: var(--paper); border-left: 3px solid var(--orange); }
+  .dg-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  @media (max-width: 560px) { .dg-axes :global(li) { grid-template-columns: 1fr 70px; } .dg-axes :global(.b) { grid-column: 1 / -1; order: 3; } .dg-score { grid-template-columns: 1fr; gap: 12px; } }
+</style>

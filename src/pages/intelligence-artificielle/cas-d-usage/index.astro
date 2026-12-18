@@ -1,0 +1,16 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import CasListe from '../../../components/CasListe.astro';
+import Suite from '../../../components/Suite.astro';
+import Cta from '../../../components/Cta.astro';
+import { L } from '../../../data/liens';
+const crumbs = [{ label: 'Intelligence artificielle', href: '/intelligence-artificielle/' }, { label: 'Cas d’usage', href: '/intelligence-artificielle/cas-d-usage/' }];
+---
+<Base title="Cas d’usage de l’IA en entreprise, métier par métier | Kirving" description="Bureau d’études, production, commerce, achats, RH, juridique : des cas d’usage concrets de l’IA en entreprise, le problème traité et la valeur obtenue." crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title="Cas d’usage de l’IA en entreprise, métier par métier"
+    lead="Assistants qui répondent sur vos documents, automatisations qui prennent en charge les tâches répétitives, agents qui agissent pour vous : voici six situations que nous rencontrons régulièrement dans les PME et l’industrie. Si votre besoin n’y figure pas, c’est souvent qu’il est encore plus spécifique, et c’est précisément notre terrain." />
+  <section class="sec"><div class="wrap"><CasListe /></div></section>
+  <Suite items={[L.agents, L.methode, L.formation]} />
+  <Cta />
+</Base>

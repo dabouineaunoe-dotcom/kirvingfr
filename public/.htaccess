@@ -1,0 +1,14 @@
+# Hébergement Apache : mêmes redirections que le fichier _redirects
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteRule ^kirving-day-11-tous-a-leau-.+/?$ /kirving-day-11-tous-a-leau/ [R=301,L]
+RewriteRule ^feed/?$ /rss.xml [R=301,L]
+RewriteRule ^sitemaps?\.xml$ /sitemap-index.xml [R=301,L]
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>

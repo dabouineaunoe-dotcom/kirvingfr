@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Logos from '../components/Logos.astro';
+import Temoignages from '../components/Temoignages.astro';
+import Cta from '../components/Cta.astro';
+import rafting from '../assets/img/equipe-rafting.jpg';
+import ekiden from '../assets/img/equipe-ekiden.jpg';
+import glace from '../assets/img/mer-de-glace.jpg';
+const crumbs = [{ label: 'À propos', href: '/a-propos/' }];
+const histoire = [
+  ['2012', 'Création de l’entreprise', 'Fondation de Kirving, avec une expertise dédiée à l’intégration et au déploiement de solutions PLM pour les industriels.'],
+  ['2018', 'Reprise de la clientèle Syspo', 'L’acquisition de la clientèle de la société Syspo élargit le portefeuille de clients et de compétences.'],
+  ['2021', 'Pôle de développement d’applications', 'Ouverture d’un pôle dédié aux applications sur mesure, pour répondre aux besoins de digitalisation des processus métiers.'],
+  ['2023', 'Pôle d’intelligence artificielle', 'Une offre IA pour accompagner les entreprises dans l’automatisation et l’exploitation de leurs données.'],
+  ['2025', 'Nouveau siège à Seyssinet-Pariset', 'Installation au CityParc de la Tuilerie, pour soutenir la croissance de l’équipe.'],
+  ['2026', 'Acquisition d’Arcos Technologies', 'Intégration des équipes et de la clientèle d’Arcos Technologies, qui renforce notre positionnement dans l’ingénierie.'],
+];
+const metiers = [
+  ['Le PLM et la donnée technique', 'Kirving a commencé par le PLM et la gestion documentaire des industriels : organiser les dossiers techniques, gérer les versions, structurer les nomenclatures, faire en sorte qu’un bureau d’études retrouve ce qu’il a produit. Un travail peu spectaculaire, mais exigeant.'],
+  ['Les applications métier', 'Les outils du marché ne collaient jamais tout à fait à l’organisation de nos clients. Nous avons donc développé leurs applications : portails, outils de suivi, interfaces de validation. Nous y avons appris qu’un outil que personne n’ouvre ne vaut rien.'],
+  ['Les agents IA et la formation', 'Puis l’IA est arrivée, et avec elle un constat simple : sans données fiables, aucun modèle ne tient ses promesses. Or les données, c’est notre terrain. Nous construisons donc des agents et des automatisations, et nous formons les équipes à s’en servir.'],
+];
+const adn = [
+  ['Expertise', 'Près de quinze ans d’expérience en environnements industriels et manufacturiers complexes.'],
+  ['Proximité', 'Un accompagnement humain, des équipes disponibles avant, pendant et après chaque projet.'],
+  ['Honnêteté', 'Des relations durables, fondées sur le besoin réel, sans usine à projet.'],
+  ['Sur mesure', 'Chaque entreprise a ses contraintes et ses processus. Nous intégrons, nous ne remplaçons pas.'],
+];
+---
+<Base title="À propos de Kirving : quinze ans de donnée technique industrielle" description="Kirving, c’est quatorze collaborateurs près de Grenoble. PLM et GED depuis 2012, applications métier depuis 2021, intelligence artificielle depuis 2023." crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title="Avant de faire de l’IA, nous avons passé quinze ans dans vos données."
+    lead="Kirving, c’est quatorze collaborateurs près de Grenoble. Nous avons commencé par le PLM et les bureaux d’études industriels, puis développé des applications métier, puis des agents IA. Cet ordre explique tout ce que nous faisons aujourd’hui."
+    facts={[{ k: 'Création', v: '2012' }, { k: 'Équipe', v: '14 collaborateurs en France' }, { k: 'Siège', v: 'Seyssinet-Pariset, Isère' }]} />
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head"><h2>Trois métiers, appris l’un après l’autre.</h2><p>Notre mission : rendre les outils numériques simples, utiles et rapidement adoptés par les utilisateurs.</p></div>
+      <ol class="met">{metiers.map((m, i) => (<li><span class="data">{i + 1}</span><h3>{m[0]}</h3><p>{m[1]}</p></li>))}</ol>
+    </div>
+  </section>
+
+  <section class="photos">
+    <Image src={rafting} alt="L’équipe Kirving en rafting lors du Kirving Day 2023" widths={[600, 1000]} sizes="40vw" />
+    <Image src={ekiden} alt="Six collaborateurs à l’Ekiden de Grenoble 2026" widths={[500, 900]} sizes="30vw" />
+    <Image src={glace} alt="La Mer de Glace à Chamonix, lors du Kirving Day 2026" widths={[500, 900]} sizes="30vw" />
+  </section>
+
+  <section class="sec bg-paper">
+    <div class="wrap hist">
+      <div>
+        <h2>Notre histoire</h2>
+        <p class="lead">« Parce que chaque projet est une aventure humaine, chaque solution doit être à la hauteur de celle-ci. »</p>
+        <p><a class="link" href="/actualites/">Suivre la vie de l’équipe dans les actualités</a></p>
+      </div>
+      <ol class="tl">
+        {histoire.map((h) => (<li><time class="data">{h[0]}</time><div><h3>{h[1]}</h3><p>{h[2]}</p></div></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head"><h2>Notre ADN, nos engagements</h2><p>Les personnes qui cadrent votre projet sont celles qui le construisent, et celles que vous rappelez six mois plus tard.</p></div>
+      <div class="grid-4">{adn.map((a) => (<div class="item"><h3>{a[0]}</h3><p>{a[1]}</p></div>))}</div>
+    </div>
+  </section>
+
+  <section class="sec bg-paper" id="references">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head"><h2>Ils nous font confiance</h2><p><a href="/references/">Voir les retours d’expérience de nos clients.</a></p></div>
+      <Logos />
+      <div class="tmw"><Temoignages /></div>
+    </div>
+  </section>
+
+  <Cta title="Construisons votre prochain projet." text="Vous souhaitez moderniser vos outils, valoriser vos données ou développer une application métier ? Parlons-en." />
+</Base>
+<style>
+  .met { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .met li { padding: 20px 28px 0; border-left: 1px solid var(--line); }
+  .met li:first-child { border-left: 0; padding-left: 0; }
+  .met span { font-size: 1.5rem; font-weight: 620; color: var(--blue-ink); }
+  .met h3 { margin: 6px 0 12px; }
+  .met p { color: var(--ink-2); margin: 0; }
+  .photos { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 4px; background: #fff; }
+  .photos :global(img) { width: 100%; height: clamp(220px, 32vw, 460px); object-fit: cover; }
+  .hist { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .hist h2 { margin-bottom: 20px; }
+  .hist .lead { color: var(--ink); font-variation-settings: 'wdth' 104; }
+  .tl { list-style: none; border-top: 1px solid var(--ink); }
+  .tl li { display: grid; grid-template-columns: 88px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .tl time { font-size: 1.375rem; font-weight: 620; color: var(--blue-ink); }
+  .tl h3 { font-size: 1.125rem; margin-bottom: 4px; }
+  .tl p { margin: 0; color: var(--ink-2); font-size: 1rem; }
+  .tmw { margin-top: clamp(40px, 5vw, 64px); }
+  @media (max-width: 860px) { .met, .hist { grid-template-columns: 1fr; } .met li { border-left: 0; padding-left: 0; padding-bottom: 20px; } .photos { grid-template-columns: 1fr 1fr; } .photos :global(img:first-child) { grid-column: 1 / -1; } }
+</style>

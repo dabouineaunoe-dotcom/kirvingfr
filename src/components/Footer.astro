@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-clair.png';
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="ft">
+  <div class="wrap">
+    <!-- Le pied de page reprend la forme d'un cartouche de plan -->
+    <div class="cart">
+      <div class="c c-logo">
+        <Image src={logo} alt="Kirving" width={170} height={44} />
+        <p>Intégrateur PLM et GED, développeur d’applications métier et de solutions d’intelligence artificielle pour l’industrie.</p>
+      </div>
+      <div class="c">
+        <h2>Offre</h2>
+        <ul>
+          <li><a href="/integration-plm-ged/">Intégration PLM et GED</a></li>
+          <li><a href="/developpement-dapplications/">Applications métier</a></li>
+          <li><a href="/intelligence-artificielle/">Intelligence artificielle</a></li>
+          <li><a href="/intelligence-artificielle/formation/">Formation IA</a></li>
+          <li><a href="/methode/">Méthode</a></li>
+        </ul>
+      </div>
+      <div class="c">
+        <h2>Produits</h2>
+        <ul>
+          <li><a href="/kad4all/">KAD4ALL</a></li>
+          <li><a href="/intelligence-artificielle/ia-souveraine/#genesis">Genesis</a></li>
+        </ul>
+        <h2 class="mt">Évaluer un projet</h2>
+        <ul>
+          <li><a href="/simulation-projet-ged-plm/">Diagnostic GED et PLM</a></li>
+          <li><a href="/simulation-projet-dev-app/">Diagnostic application</a></li>
+          <li><a href="/simulation-projet-ia/">Diagnostic IA</a></li>
+        </ul>
+      </div>
+      <div class="c">
+        <h2>Entreprise</h2>
+        <ul>
+          <li><a href="/a-propos/">À propos</a></li>
+          <li><a href="/references/">Références</a></li>
+          <li><a href="/actualites/">Actualités</a></li>
+          <li><a href={site.support}>Support client</a></li>
+          <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="c c-contact">
+        <h2>Contact</h2>
+        <address>
+          {site.address.line1}<br />
+          {site.address.line2}<br />
+          {site.address.zip} {site.address.city}
+        </address>
+        <p><a href={site.phoneHref} class="data">{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© {year} Kirving. SARL au capital de 10 000 €, RCS Grenoble 752 478 560.</span>
+      <span><a href="/mentions-legales/">Mentions légales</a><a href="/politique-de-confidentialite/">Politique de confidentialité</a></span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ft { background: var(--plan); color: var(--plan-text); padding-block: clamp(48px, 6vw, 80px) 28px; font-size: 0.9375rem; }
+  .cart { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr; border: 1px solid var(--plan-line); }
+  .c { padding: 24px; border-left: 1px solid var(--plan-line); }
+  .c:first-child { border-left: 0; }
+  .c-logo img { width: 170px; height: auto; margin-bottom: 18px; }
+  .c-logo p { max-width: 34ch; margin: 0; }
+  h2 { font-size: 0.8125rem; font-variation-settings: var(--w-data); font-weight: 600; letter-spacing: 0.01em; color: #8fb3cc; margin-bottom: 12px; }
+  h2.mt { margin-top: 24px; }
+  ul { list-style: none; display: grid; gap: 7px; }
+  a { color: #fff; text-decoration: none; }
+  a:hover { color: #ffc48a; text-decoration: underline; }
+  address { font-style: normal; margin-bottom: 14px; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-top: 22px; font-size: 0.8125rem; color: #8fb3cc; }
+  .legal span:last-child { display: flex; gap: 24px; }
+  @media (max-width: 1020px) {
+    .cart { grid-template-columns: 1fr 1fr; }
+    .c { border-left: 0; border-top: 1px solid var(--plan-line); }
+    .c:nth-child(even) { border-left: 1px solid var(--plan-line); }
+    .c-logo { grid-column: 1 / -1; border-top: 0; }
+    .c-contact { grid-column: 1 / -1; border-left: 0 !important; }
+  }
+  @media (max-width: 520px) { .cart { grid-template-columns: 1fr; } .c:nth-child(even) { border-left: 0; } }
+</style>

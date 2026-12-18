@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import AgentDemo from '../../components/AgentDemo.astro';
+import Voies from '../../components/Voies.astro';
+import Suite from '../../components/Suite.astro';
+import Cta from '../../components/Cta.astro';
+import { L } from '../../data/liens';
+const crumbs = [{ label: 'Intelligence artificielle', href: '/intelligence-artificielle/' }, { label: 'Agents IA et automatisation', href: '/intelligence-artificielle/agents-ia/' }];
+const niveaux = [
+  ['Assistant', 'Il répond à une question à partir de vos documents et cite sa source. Vous posez la question, il fait la recherche.', 'Vous demandez'],
+  ['Automatisation', 'Elle enchaîne des étapes connues chaque fois qu’un événement se produit : un document arrive, il est lu, classé, résumé, transmis.', 'Un événement déclenche'],
+  ['Agent', 'Il reçoit un objectif et décide lui-même des étapes : chercher, comparer, calculer, rédiger, relancer. Il vous rend un travail fini.', 'Vous fixez un objectif'],
+];
+const garde = [
+  ['Un périmètre écrit', 'L’agent n’accède qu’aux outils et aux données prévus. Ce qu’il peut lire, écrire et envoyer est défini avec vous, et rien d’autre.'],
+  ['La validation humaine', 'Tout ce qui engage l’entreprise (un envoi, une commande, une réponse client) passe par un collaborateur, qui valide ou corrige en un clic.'],
+  ['Une trace de chaque action', 'Chaque étape est journalisée : ce que l’agent a lu, ce qu’il a fait, pourquoi. Une exécution peut être auditée après coup.'],
+  ['Vos droits d’accès respectés', 'L’agent agit avec les droits de la personne qui le lance. Il ne voit jamais plus que ce qu’elle a le droit de voir.'],
+];
+---
+<Base title="Agents IA et automatisation des tâches en entreprise | Kirving" description="Agents IA sur mesure et automatisation de processus : des tâches complètes, avec validation humaine, traçabilité et droits d’accès respectés." crumbs={crumbs}>
+  <PageHead tone="plan" crumbs={crumbs} title="Agents IA et automatisation : des tâches complètes, sous votre contrôle"
+    lead="Trier, comparer, rapprocher, pré-remplir, relancer : une part du travail de vos équipes est de la manipulation d’information. Nous construisons les agents et les automatisations qui s’en chargent, et qui s’arrêtent là où votre décision commence.">
+    <a class="btn btn-primary" href="/contact/?sujet=ia">Parler d’un projet IA</a>
+  </PageHead>
+
+  <section class="sec bg-plan demo-sec">
+    <div class="wrap">
+      <h2 class="h">Un agent au travail, étape par étape</h2>
+      <AgentDemo />
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head">
+        <h2>Trois niveaux, selon ce que la tâche demande</h2>
+        <p>Nous ne mettons pas un agent partout. La plupart des besoins se règlent avec le niveau le plus simple qui fait le travail.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="nomen niv">
+          <thead><tr><th scope="col">Niveau</th><th scope="col">Ce qui le déclenche</th><th scope="col">Ce qu’il fait</th></tr></thead>
+          <tbody>{niveaux.map((n) => (<tr><th scope="row">{n[0]}</th><td class="d">{n[2]}</td><td>{n[1]}</td></tr>))}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-paper">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head">
+        <h2>Ce qui rend un agent déployable en entreprise</h2>
+        <p>Un agent qui agit sans cadre n’a pas sa place dans un système d’information. Ces quatre garde-fous sont posés dès le cadrage.</p>
+      </div>
+      <div class="grid-4">
+        {garde.map((g) => (<div class="item"><h3>{g[0]}</h3><p>{g[1]}</p></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head"><h2>Souverain ou Claude : comment choisir</h2><p>Un même agent peut tourner sur l’une ou l’autre voie. Ce sont vos données qui décident.</p></div>
+      <Voies />
+    </div>
+  </section>
+
+  <Suite items={[L.souv, L.claude, L.cas]} />
+  <Cta />
+</Base>
+<style>
+  .demo-sec { padding-top: 0; }
+  .h { font-size: 1.5rem; margin-bottom: 24px; }
+  .niv { min-width: 620px; }
+  .niv tbody th { width: 20%; font-size: 1.25rem; }
+  .niv .d { width: 24%; color: var(--ink-2); font-size: 0.9375rem; }
+</style>

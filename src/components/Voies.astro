@@ -1,0 +1,30 @@
+---
+// Comparatif IA souveraine / Claude, repris du site Kirving IA
+const lignes = [
+  ['Où tournent les modèles', 'En France ou sur vos propres serveurs', 'Dans le cloud d’Anthropic'],
+  ['Le bon choix pour', 'Données sensibles, secrets industriels, exigences réglementaires', 'Aller vite sur les sujets où un service cloud est acceptable'],
+  ['Vos données', 'Ne quittent jamais votre périmètre', 'Non utilisées pour entraîner les modèles (conditions commerciales d’Anthropic)'],
+  ['Mise en route', 'Fixée au cadrage, selon le cas d’usage et l’infrastructure', 'Fixée au cadrage, selon le cas d’usage et l’infrastructure'],
+  ['Ce que nous construisons', 'Agents, automatisations, assistants sur mesure', 'Agents, automatisations, assistants sur mesure'],
+];
+---
+<div class="table-scroll">
+  <table class="nomen voies">
+    <caption class="sr-only">IA souveraine ou Claude : comment choisir</caption>
+    <thead>
+      <tr><th scope="col">Critère</th><th scope="col"><a href="/intelligence-artificielle/ia-souveraine/">IA souveraine</a></th><th scope="col"><a href="/intelligence-artificielle/claude/">Avec Claude</a></th></tr>
+    </thead>
+    <tbody>
+      {lignes.map((l) => (<tr><th scope="row">{l[0]}</th><td>{l[1]}</td><td>{l[2]}</td></tr>))}
+    </tbody>
+  </table>
+</div>
+<p class="small muted n">Vous hésitez entre les deux ? La réponse est souvent « les deux », selon les données concernées. Nous en décidons avec vous, cas par cas.</p>
+<style>
+  .voies { min-width: 640px; color: var(--ink); }
+  .voies thead th { font-size: 1rem; color: var(--ink); font-variation-settings: var(--w-title); padding-block: 12px; }
+  .voies tbody th { width: 24%; font-size: 0.9375rem; font-weight: 600; font-variation-settings: var(--w-data); color: var(--ink-2); }
+  .voies a { color: var(--ink); }
+  .n { margin-top: 16px; }
+  :global(.bg-plan) .n { color: var(--plan-text); }
+</style>

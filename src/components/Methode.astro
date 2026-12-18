@@ -1,0 +1,34 @@
+---
+const etapes = [
+  { t: 'Cadrer', d: '1 à 2 semaines', p: 'Une demi-journée avec vos équipes : où part le temps, quelles données existent, quel gain viser. Les critères de réussite sont chiffrés avant tout développement.', l: 'Un cas d’usage retenu, les critères de réussite, le budget et le calendrier.' },
+  { t: 'Prototyper', d: 'Durée fixée au cadrage', p: 'Une première version branchée sur vos documents et vos outils réels, utilisée par vos équipes. Le résultat se mesure face aux critères fixés.', l: 'Un prototype utilisable et une mesure honnête des résultats.' },
+  { t: 'Déployer', d: 'Selon le périmètre', p: 'Si les résultats sont là, nous industrialisons : intégration au système d’information, droits d’accès, hébergement, formation des utilisateurs.', l: 'Une solution en service, intégrée, documentée, avec vos équipes formées.' },
+  { t: 'Suivre', d: 'En continu', p: 'Les documents changent, les usages se déplacent. Nous suivons l’usage réel, corrigeons ce qui dérive et faisons évoluer la solution.', l: 'Un suivi d’usage, des évolutions régulières, un interlocuteur qui connaît votre dossier.' },
+];
+---
+<ol class="mt">
+  {etapes.map((e, i) => (
+    <li>
+      <div class="hd"><span class="n data">{i + 1}</span><span class="d data">{e.d}</span></div>
+      <h3>{e.t}</h3>
+      <p>{e.p}</p>
+      <p class="liv"><span>Livré</span>{e.l}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  .mt { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  li { padding: 20px 24px 8px 0; border-left: 1px solid var(--line); padding-left: 24px; display: grid; align-content: start; gap: 12px; }
+  li:first-child { border-left: 0; padding-left: 0; }
+  .hd { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.875rem; color: var(--ink-2); }
+  .n { font-size: 1.5rem; font-weight: 620; color: var(--blue-ink); font-variation-settings: var(--w-title); }
+  p { margin: 0; color: var(--ink-2); font-size: 1rem; }
+  .liv { font-size: 0.9375rem; color: var(--ink); border-top: 1px dashed var(--line); padding-top: 12px; }
+  .liv span { display: block; font-size: 0.8125rem; color: var(--ink-2); font-weight: 600; }
+  :global(.bg-plan) .mt { border-color: #7fa6c2; }
+  :global(.bg-plan) li, :global(.bg-plan) .liv { border-color: var(--plan-line); }
+  :global(.bg-plan) p, :global(.bg-plan) .hd, :global(.bg-plan) .liv span { color: var(--plan-text); }
+  :global(.bg-plan) .liv { color: #fff; } :global(.bg-plan) .n { color: #fff; }
+  @media (max-width: 980px) { .mt { grid-template-columns: 1fr 1fr; } li { border-top: 1px solid var(--line); margin-top: -1px; padding-bottom: 24px; } li:nth-child(odd) { border-left: 0; padding-left: 0; } }
+  @media (max-width: 600px) { .mt { grid-template-columns: 1fr; } li { border-left: 0; padding-left: 0; } }
+</style>

@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Diagnostic from '../components/Diagnostic.astro';
+import Cta from '../components/Cta.astro';
+import data from '../data/simulation-projet-dev-app.json';
+const crumbs = [{ label: 'Diagnostic application métier', href: '/simulation-projet-dev-app/' }];
+const config = { ...data, label: 'Diagnostic application métier', allGood: "Votre maturité projet est avancée. Vous pouvez lancer le développement avec un cadrage léger.", branchFirst: true };
+---
+<Base title="Diagnostic de projet d’application métier | Kirving" description="Application sur mesure, intégration ou modernisation : évaluez en quelques questions la maturité de votre projet et la meilleure façon de le démarrer." crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title="Votre projet d’application est-il prêt à démarrer ?" lead="Neuf questions sur votre besoin, vos utilisateurs et votre système d’information. Le parcours s’adapte selon que vous voulez créer, connecter ou moderniser." />
+  <section class="sec">
+    <div class="wrap dz">
+      <Diagnostic config={config} sujet="application" />
+      <aside>
+        <h2>Ce que vous obtenez</h2>
+        <ul class="ticks">
+          <li><strong>Un score de maturité.</strong> Positionnez votre organisation grâce à une évaluation par axes.</li>
+          <li><strong>Des actions prioritaires.</strong> Identifiez les améliorations qui auront le plus d’impact dans votre contexte.</li>
+          <li><strong>Vos leviers de performance.</strong> Découvrez où se situent vos principales marges de progrès.</li>
+        </ul>
+        <p class="small muted">Vos réponses restent dans votre navigateur. Rien n’est transmis tant que vous ne nous écrivez pas.</p>
+      </aside>
+    </div>
+  </section>
+  <Cta title="Vous préférez en parler directement ?" text="Un échange de trente minutes avec un expert suffit souvent à situer votre projet et la bonne façon de le démarrer." />
+</Base>
+<style>
+  .dz { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  aside h2 { font-size: 1.5rem; margin-bottom: 20px; }
+  aside .ticks { margin-bottom: 24px; }
+  @media (max-width: 900px) { .dz { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,33 @@
+---
+import { cas } from '../data/cas';
+interface Props { exclude?: string }
+const { exclude } = Astro.props;
+const list = cas.filter((c) => c.slug !== exclude);
+---
+<ul class="cl">
+  {list.map((c) => (
+    <li>
+      <a href={`/intelligence-artificielle/cas-d-usage/${c.slug}/`}>
+        <h3>{c.nom}</h3>
+        <p>{c.resume}</p>
+        <span class="g"><strong class="data">{c.gain[0]}</strong>{c.gain[1].split(',')[0]}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+<p class="small muted n">Gains observés sur des périmètres comparables. Les vôtres sont chiffrés avec vos équipes pendant le cadrage.</p>
+<style>
+  .cl { list-style: none; border-top: 1px solid var(--ink); }
+  .cl a { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr) minmax(0, 0.8fr); gap: 16px 40px; align-items: start; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .cl h3 { font-size: 1.25rem; }
+  .cl p { margin: 0; color: var(--ink-2); }
+  .g { font-size: 0.9375rem; color: var(--ink-2); display: grid; }
+  .g strong { font-size: 1.25rem; color: var(--blue-ink); font-variation-settings: 'wdth' 100; }
+  .cl a:hover h3 { color: var(--orange-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .n { margin-top: 16px; }
+  :global(.bg-plan) .cl { border-color: #7fa6c2; }
+  :global(.bg-plan) .cl a { border-color: var(--plan-line); }
+  :global(.bg-plan) .cl p, :global(.bg-plan) .g, :global(.bg-plan) .n { color: var(--plan-text); }
+  :global(.bg-plan) .g strong { color: #fff; }
+  @media (max-width: 820px) { .cl a { grid-template-columns: 1fr; gap: 8px; } }
+</style>

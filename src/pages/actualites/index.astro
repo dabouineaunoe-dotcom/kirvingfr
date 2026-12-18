@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Cta from '../../components/Cta.astro';
+const crumbs = [{ label: 'Actualités', href: '/actualites/' }];
+const posts = (await getCollection('actualites')).sort((a, b) => +b.data.date - +a.data.date);
+const cats = [...new Set(posts.map((p) => p.data.category))];
+const fmt = (d: Date) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title="Actualités : PLM, GED, IA et vie de l’équipe | Kirving" description="Projets clients, conseils d’experts autour du PLM, de la GED et de l’IA, nouveautés produits et temps forts de la vie de l’entreprise Kirving." crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title="Actualités" lead="Projets clients, conseils d’experts autour du PLM et de la GED, nouveautés de nos produits et temps forts de la vie de l’équipe." />
+  <section class="sec">
+    <div class="wrap">
+      <div class="filtres" role="group" aria-label="Filtrer par rubrique">
+        <button type="button" aria-pressed="true" data-cat="">Tout</button>
+        {cats.map((c) => <button type="button" aria-pressed="false" data-cat={c}>{c}</button>)}
+      </div>
+      <ul class="liste">
+        {posts.map((p) => (
+          <li data-cat={p.data.category}>
+            <a href={`/${p.id}/`}>
+              {p.data.cover && <Image src={p.data.cover} alt="" width={200} height={200} />}
+              <div>
+                <span class="small data meta">{p.data.category}, {fmt(p.data.date)}</span>
+                <h2>{p.data.title}</h2>
+                {p.data.description && <p>{p.data.description}</p>}
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Cta />
+</Base>
+<script>
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.filtres button')];
+  const items = [...document.querySelectorAll<HTMLElement>('.liste li')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    items.forEach((i) => (i.hidden = !!b.dataset.cat && i.dataset.cat !== b.dataset.cat));
+  }));
+</script>
+<style>
+  .filtres { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+  .filtres button { font: inherit; font-size: 0.9375rem; font-weight: 520; padding: 8px 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 4px; cursor: pointer; }
+  .filtres button:hover { border-color: var(--ink); }
+  .filtres button[aria-pressed='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .liste { list-style: none; border-top: 1px solid var(--ink); }
+  .liste li[hidden] { display: none; }
+  .liste a { display: grid; grid-template-columns: 148px 1fr; gap: clamp(20px, 3vw, 40px); align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .liste :global(img) { width: 148px; height: 148px; object-fit: cover; border: 1px solid var(--line); }
+  .meta { color: var(--orange-ink); font-weight: 600; }
+  .liste h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); margin: 6px 0 8px; }
+  .liste p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+  .liste a:hover h2 { color: var(--orange-ink); }
+  @media (max-width: 560px) { .liste a { grid-template-columns: 84px 1fr; align-items: start; } .liste :global(img) { width: 84px; height: 84px; } .liste p { display: none; } }
+</style>

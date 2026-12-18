@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Diagnostic from '../components/Diagnostic.astro';
+import Cta from '../components/Cta.astro';
+import data from '../data/simulation-projet-ged-plm.json';
+const crumbs = [{ label: 'Diagnostic GED et PLM', href: '/simulation-projet-ged-plm/' }];
+const config = { ...data, label: 'Diagnostic GED et PLM', allGood: "Votre maturité documentaire est avancée. Envisagez l’IA documentaire et l’automatisation des flux de travail pour aller encore plus loin.", branchFirst: false };
+---
+<Base title="Diagnostic GED et PLM : votre maturité documentaire | Kirving" description="Évaluez en 8 questions le niveau de maturité documentaire de votre organisation et obtenez un plan d’action personnalisé. Gratuit, anonyme, 2 minutes." crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title="Où en est votre gestion documentaire ?" lead="Huit questions pour évaluer les prérequis de votre projet GED ou PLM : stockage, versions, collaboration, traçabilité, recherche, intégration, fournisseurs, conformité." />
+  <section class="sec">
+    <div class="wrap dz">
+      <Diagnostic config={config} sujet="plm" />
+      <aside>
+        <h2>Ce que vous obtenez</h2>
+        <ul class="ticks">
+          <li><strong>Un score de maturité.</strong> Positionnez votre organisation grâce à une évaluation par axes.</li>
+          <li><strong>Des actions prioritaires.</strong> Identifiez les améliorations qui auront le plus d’impact dans votre contexte.</li>
+          <li><strong>Vos leviers de performance.</strong> Découvrez où se situent vos principales marges de progrès.</li>
+        </ul>
+        <p class="small muted">Vos réponses restent dans votre navigateur. Rien n’est transmis tant que vous ne nous écrivez pas.</p>
+      </aside>
+    </div>
+  </section>
+  <Cta title="Vous préférez en parler directement ?" text="Un échange de trente minutes avec un expert suffit souvent à situer votre projet et la bonne façon de le démarrer." />
+</Base>
+<style>
+  .dz { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  aside h2 { font-size: 1.5rem; margin-bottom: 20px; }
+  aside .ticks { margin-bottom: 24px; }
+  @media (max-width: 900px) { .dz { grid-template-columns: 1fr; } }
+</style>

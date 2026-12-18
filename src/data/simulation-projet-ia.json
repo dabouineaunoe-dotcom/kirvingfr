@@ -1,0 +1,631 @@
+{
+ "Q_COMMON_1": [
+  {
+   "cat": "Cas d'usage",
+   "text": "Avez-vous identifié un ou plusieurs cas d'usage précis pour l'IA ?",
+   "opts": [
+    {
+     "text": "Oui, un cas très clair et priorisé",
+     "score": 3
+    },
+    {
+     "text": "Oui, plusieurs idées mais pas encore priorisées",
+     "score": 2
+    },
+    {
+     "text": "Quelques idées vagues ou inspirées du marché",
+     "score": 1
+    },
+    {
+     "text": "Non, nous explorons encore le sujet",
+     "score": 0
+    }
+   ]
+  },
+  {
+   "cat": "Mesurabilité",
+   "text": "Votre problématique est-elle mesurable ?",
+   "opts": [
+    {
+     "text": "Oui, KPI clair",
+     "score": 3
+    },
+    {
+     "text": "Partiellement, mais difficile à évaluer",
+     "score": 2
+    },
+    {
+     "text": "Pas vraiment, c'est plutôt exploratoire",
+     "score": 1
+    },
+    {
+     "text": "Non défini",
+     "score": 0
+    }
+   ]
+  }
+ ],
+ "Q_BRANCH": {
+  "cat": "Votre besoin",
+  "text": "Quel est votre besoin principal avec l'IA ?",
+  "opts": [
+   {
+    "text": "Je veux automatiser / optimiser un process",
+    "path": "agent"
+   },
+   {
+    "text": "Je veux exploiter mes documents / connaissances",
+    "path": "rag"
+   },
+   {
+    "text": "Je ne sais pas encore",
+    "path": "explore"
+   },
+   {
+    "text": "Autre besoin",
+    "path": "other"
+   }
+  ]
+ },
+ "PATH_QUESTIONS": {
+  "agent": [
+   {
+    "cat": "Documentation",
+    "text": "Le processus que vous souhaitez automatiser est-il documenté ?",
+    "opts": [
+     {
+      "text": "Oui, procédure détaillée et standardisée",
+      "score": 3
+     },
+     {
+      "text": "Oui, mais uniquement de manière informelle",
+      "score": 2
+     },
+     {
+      "text": "Partiellement documenté",
+      "score": 1
+     },
+     {
+      "text": "Non documenté",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Cadre métier",
+    "text": "Dans quel cadre s'inscrit ce processus ?",
+    "opts": [
+     {
+      "text": "Administratif / back-office",
+      "score": 3
+     },
+     {
+      "text": "Support client / opérations",
+      "score": 2
+     },
+     {
+      "text": "Métier cœur de production",
+      "score": 1
+     },
+     {
+      "text": "Processus transversal impliquant plusieurs services",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Orchestration",
+    "text": "Quelles interactions sont nécessaires pour exécuter ce processus ?",
+    "opts": [
+     {
+      "text": "Principalement des logiciels et bases de données",
+      "score": 3
+     },
+     {
+      "text": "Quelques validations humaines ponctuelles",
+      "score": 2
+     },
+     {
+      "text": "De nombreuses interactions humaines",
+      "score": 1
+     },
+     {
+      "text": "Plusieurs systèmes, partenaires ou acteurs externes",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Niveau de risque",
+    "text": "Quel serait l'impact en cas d'erreur ou d'échec ?",
+    "opts": [
+     {
+      "text": "Faible impact, facilement corrigeable",
+      "score": 3
+     },
+     {
+      "text": "Impact modéré avec validation possible",
+      "score": 2
+     },
+     {
+      "text": "Impact significatif sur les opérations",
+      "score": 1
+     },
+     {
+      "text": "Impact critique (juridique, financier, client)",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Maintenabilité",
+    "text": "Ce processus évolue-t-il fréquemment ?",
+    "opts": [
+     {
+      "text": "Très stable depuis plusieurs années",
+      "score": 3
+     },
+     {
+      "text": "Quelques ajustements occasionnels",
+      "score": 2
+     },
+     {
+      "text": "Changements réguliers",
+      "score": 1
+     },
+     {
+      "text": "Très évolutif selon le contexte métier",
+      "score": 0
+     }
+    ]
+   }
+  ],
+  "rag": [
+   {
+    "cat": "Structuration données",
+    "text": "Vos données sont-elles structurées et accessibles ?",
+    "opts": [
+     {
+      "text": "Oui, bases structurées (ERP, CRM, SQL, API)",
+      "score": 3
+     },
+     {
+      "text": "Majoritairement structurées mais dispersées",
+      "score": 2
+     },
+     {
+      "text": "Beaucoup de documents non structurés (PDF, mails, docs)",
+      "score": 1
+     },
+     {
+      "text": "Très peu de données exploitables aujourd'hui",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Qualité données",
+    "text": "Quelle est la qualité globale de vos données ?",
+    "opts": [
+     {
+      "text": "Données propres, gouvernées et à jour",
+      "score": 3
+     },
+     {
+      "text": "Globalement fiables mais quelques incohérences",
+      "score": 2
+     },
+     {
+      "text": "Hétérogènes, doublons fréquents",
+      "score": 1
+     },
+     {
+      "text": "Qualité inconnue ou non maîtrisée",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Hébergement",
+    "text": "Comment vos données sont-elles actuellement hébergées ?",
+    "opts": [
+     {
+      "text": "Infrastructure centralisée (cloud / data warehouse / API)",
+      "score": 3
+     },
+     {
+      "text": "Plusieurs systèmes partiellement connectés",
+      "score": 2
+     },
+     {
+      "text": "Beaucoup de silos applicatifs",
+      "score": 1
+     },
+     {
+      "text": "Principalement fichiers locaux / emails",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Exposition / Droits",
+    "text": "À qui l'assistant devra-t-il répondre ?",
+    "opts": [
+     {
+      "text": "Équipe interne uniquement",
+      "score": 3
+     },
+     {
+      "text": "Plusieurs départements internes",
+      "score": 2
+     },
+     {
+      "text": "Clients ou partenaires externes",
+      "score": 1
+     },
+     {
+      "text": "Public externe avec forte volumétrie",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Mise à jour",
+    "text": "À quelle fréquence votre base documentaire évolue-t-elle ?",
+    "opts": [
+     {
+      "text": "Rarement",
+      "score": 3
+     },
+     {
+      "text": "Mensuellement",
+      "score": 2
+     },
+     {
+      "text": "Hebdomadairement",
+      "score": 1
+     },
+     {
+      "text": "Quotidiennement",
+      "score": 0
+     }
+    ]
+   }
+  ],
+  "explore": [
+   {
+    "cat": "Objectif stratégique",
+    "text": "Quel est aujourd'hui votre principal objectif ?",
+    "opts": [
+     {
+      "text": "Gagner du temps",
+      "score": 3
+     },
+     {
+      "text": "Réduire les coûts",
+      "score": 2
+     },
+     {
+      "text": "Améliorer l'expérience client",
+      "score": 1
+     },
+     {
+      "text": "Identifier des opportunités IA",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Besoin dominant",
+    "text": "Quelle situation vous parle le plus ?",
+    "opts": [
+     {
+      "text": "Beaucoup de tâches répétitives",
+      "score": 3
+     },
+     {
+      "text": "Difficulté à retrouver l'information",
+      "score": 2
+     },
+     {
+      "text": "Charge importante de support ou de formation",
+      "score": 1
+     },
+     {
+      "text": "Aucun cas évident identifié",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Priorité d'amélioration",
+    "text": "Si vous pouviez améliorer un seul point demain, lequel choisiriez-vous ?",
+    "opts": [
+     {
+      "text": "Productivité des équipes",
+      "score": 3
+     },
+     {
+      "text": "Accès à la connaissance",
+      "score": 2
+     },
+     {
+      "text": "Qualité de service",
+      "score": 1
+     },
+     {
+      "text": "Pilotage et prise de décision",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Maturité IA perçue",
+    "text": "Comment percevez-vous l'IA aujourd'hui ?",
+    "opts": [
+     {
+      "text": "Sujet déjà stratégique",
+      "score": 3
+     },
+     {
+      "text": "Opportunité à évaluer rapidement",
+      "score": 2
+     },
+     {
+      "text": "Sujet intéressant mais encore flou",
+      "score": 1
+     },
+     {
+      "text": "Peu de visibilité sur les usages possibles",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Préparation projet",
+    "text": "Souhaitez-vous être accompagné pour identifier des cas d'usage ?",
+    "opts": [
+     {
+      "text": "Oui, audit complet",
+      "score": 3
+     },
+     {
+      "text": "Oui, atelier de découverte",
+      "score": 2
+     },
+     {
+      "text": "Oui, démonstrations ciblées",
+      "score": 1
+     },
+     {
+      "text": "Pas pour le moment",
+      "score": 0
+     }
+    ]
+   }
+  ],
+  "other": [
+   {
+    "cat": "Objectif IA",
+    "text": "Quel est votre objectif principal avec l'IA ?",
+    "opts": [
+     {
+      "text": "Analyse et aide à la décision",
+      "score": 3
+     },
+     {
+      "text": "Génération de contenu",
+      "score": 2
+     },
+     {
+      "text": "Prédiction / recommandation",
+      "score": 1
+     },
+     {
+      "text": "Autre besoin spécifique",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Utilisateurs finaux",
+    "text": "Vos utilisateurs finaux sont principalement :",
+    "opts": [
+     {
+      "text": "Collaborateurs internes",
+      "score": 3
+     },
+     {
+      "text": "Managers / direction",
+      "score": 2
+     },
+     {
+      "text": "Clients",
+      "score": 1
+     },
+     {
+      "text": "Partenaires externes",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Intégration",
+    "text": "Quel niveau d'intégration attendez-vous ?",
+    "opts": [
+     {
+      "text": "Outil autonome",
+      "score": 3
+     },
+     {
+      "text": "Connecté à quelques applications",
+      "score": 2
+     },
+     {
+      "text": "Intégré au SI existant",
+      "score": 1
+     },
+     {
+      "text": "Complètement intégré aux processus métier",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Urgence projet",
+    "text": "Quel est votre niveau d'urgence ?",
+    "opts": [
+     {
+      "text": "Projet immédiat (< 3 mois)",
+      "score": 3
+     },
+     {
+      "text": "Cette année",
+      "score": 2
+     },
+     {
+      "text": "Horizon 12-24 mois",
+      "score": 1
+     },
+     {
+      "text": "Exploration uniquement",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "cat": "Frein principal",
+    "text": "Quel est votre principal frein aujourd'hui ?",
+    "opts": [
+     {
+      "text": "Budget",
+      "score": 3
+     },
+     {
+      "text": "Données",
+      "score": 2
+     },
+     {
+      "text": "Ressources internes",
+      "score": 1
+     },
+     {
+      "text": "Vision / stratégie",
+      "score": 0
+     }
+    ]
+   }
+  ]
+ },
+ "Q_FINAL": {
+  "cat": "Maturité économique (ROI)",
+  "text": "Avez-vous déjà validé un ROI ou une valeur métier attendue ?",
+  "opts": [
+   {
+    "text": "Oui, ROI ou gain de temps chiffré identifié",
+    "score": 3
+   },
+   {
+    "text": "Hypothèse de ROI en cours de validation",
+    "score": 2
+   },
+   {
+    "text": "Valeur pressentie mais non mesurée",
+    "score": 1
+   },
+   {
+    "text": "Pas encore réfléchi à cet aspect",
+    "score": 0
+   }
+  ]
+ },
+ "Q_QUALIF": {
+  "cat": "Qualification",
+  "text": "Avez-vous identifié une problématique métier précise à résoudre ?",
+  "opts": [
+   {
+    "text": "Oui, clairement définie",
+    "reco": "poc"
+   },
+   {
+    "text": "Partiellement définie",
+    "reco": "cadrage"
+   },
+   {
+    "text": "Plusieurs problématiques potentielles",
+    "reco": "audit"
+   },
+   {
+    "text": "Non, nous souhaitons être accompagnés pour l'identifier",
+    "reco": "audit_atelier"
+   }
+  ]
+ },
+ "PATH_LABELS": {
+  "agent": "Parcours Agent IA",
+  "rag": "Parcours RAG documentaire",
+  "explore": "Parcours Exploration",
+  "other": "Parcours sur-mesure"
+ },
+ "NEXT_STEP": {
+  "poc": {
+   "agent": "un <strong>POC Agent IA</strong> ciblé sur votre processus.",
+   "rag": "un <strong>POC RAG</strong> sur votre périmètre documentaire.",
+   "explore": "un <strong>POC ciblé</strong> dès qu'un cas d'usage est validé.",
+   "other": "un <strong>POC ciblé</strong> sur votre besoin."
+  },
+  "cadrage": {
+   "agent": "un <strong>atelier de cadrage</strong> pour préciser le périmètre de l'agent.",
+   "rag": "un <strong>atelier de cadrage</strong> pour préciser le périmètre RAG.",
+   "explore": "un <strong>atelier de cadrage</strong> pour structurer votre démarche.",
+   "other": "un <strong>atelier de cadrage</strong> pour structurer votre démarche."
+  },
+  "audit": {
+   "agent": "un <strong>audit IA</strong> pour comparer vos cas d'usage potentiels.",
+   "rag": "un <strong>audit IA</strong> pour comparer vos cas d'usage potentiels.",
+   "explore": "un <strong>audit IA</strong> pour identifier vos meilleures opportunités.",
+   "other": "un <strong>audit IA</strong> pour identifier vos meilleures opportunités."
+  },
+  "audit_atelier": {
+   "agent": "un <strong>audit IA</strong> suivi d'un <strong>atelier de découverte</strong>.",
+   "rag": "un <strong>audit IA</strong> suivi d'un <strong>atelier de découverte</strong>.",
+   "explore": "un <strong>audit IA</strong> suivi d'un <strong>atelier de découverte</strong>.",
+   "other": "un <strong>audit IA</strong> suivi d'un <strong>atelier de découverte</strong>."
+  }
+ },
+ "RECOS_COMMON": {
+  "Cas d'usage": "Clarifiez et priorisez un cas d'usage IA unique pour cadrer un projet pilote rapidement.",
+  "Mesurabilité": "Définissez des KPI précis avant de lancer le projet pour pouvoir démontrer la valeur créée.",
+  "Maturité économique (ROI)": "Chiffrez un ROI ou un gain de temps attendu pour sécuriser le sponsoring du projet."
+ },
+ "RECOS_BY_PATH": {
+  "agent": {
+   "Documentation": "Documentez et standardisez le processus avant toute automatisation pour fiabiliser l'agent IA.",
+   "Cadre métier": "Cartographiez les services impliqués pour cadrer le périmètre et la gouvernance du projet.",
+   "Orchestration": "Limitez les dépendances multi-systèmes en phase pilote pour accélérer la mise en œuvre.",
+   "Niveau de risque": "Prévoyez une validation humaine sur les étapes à fort impact pour sécuriser le déploiement.",
+   "Maintenabilité": "Anticipez un processus de mise à jour de l'agent pour suivre l'évolution du métier."
+  },
+  "rag": {
+   "Structuration données": "Structurez vos sources documentaires pour faciliter l'indexation et la recherche IA.",
+   "Qualité données": "Mettez en place une gouvernance des données pour fiabiliser les réponses de l'assistant.",
+   "Hébergement": "Centralisez vos données dans un référentiel unique pour simplifier l'intégration RAG.",
+   "Exposition / Droits": "Définissez une gestion fine des droits d'accès avant toute ouverture externe.",
+   "Mise à jour": "Mettez en place une synchronisation automatique pour garder la base documentaire à jour."
+  },
+  "explore": {
+   "Objectif stratégique": "Priorisez un objectif business clair pour orienter votre exploration IA.",
+   "Besoin dominant": "Identifiez le cas d'usage à plus fort impact parmi vos irritants actuels.",
+   "Priorité d'amélioration": "Choisissez un seul axe d'amélioration prioritaire pour démarrer un pilote concret.",
+   "Maturité IA perçue": "Sensibilisez vos équipes à l'IA pour construire une vision partagée du sujet.",
+   "Préparation projet": "Lancez un audit ou un atelier de découverte pour structurer votre démarche IA."
+  },
+  "other": {
+   "Objectif IA": "Précisez l'objectif fonctionnel de l'IA pour cadrer la solution la plus adaptée.",
+   "Utilisateurs finaux": "Identifiez clairement les utilisateurs cibles pour adapter l'expérience et la gouvernance.",
+   "Intégration": "Définissez le niveau d'intégration souhaité pour calibrer l'effort technique du projet.",
+   "Urgence projet": "Clarifiez votre horizon de mise en œuvre pour prioriser les chantiers techniques.",
+   "Frein principal": "Levez en priorité votre principal frein identifié avant de lancer le projet."
+  }
+ }
+}

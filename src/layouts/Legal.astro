@@ -1,0 +1,11 @@
+---
+import Base from './Base.astro';
+import PageHead from '../components/PageHead.astro';
+interface Props { title: string; description: string; h1: string; href: string }
+const { title, description, h1, href } = Astro.props;
+const crumbs = [{ label: h1, href }];
+---
+<Base title={title} description={description} crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title={h1} />
+  <section class="sec"><div class="wrap"><div class="prose"><slot /></div></div></section>
+</Base>

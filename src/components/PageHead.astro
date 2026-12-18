@@ -1,0 +1,63 @@
+---
+interface Crumb { label: string; href: string }
+interface Fact { k: string; v: string }
+interface Props { crumbs: Crumb[]; title: string; lead?: string; facts?: Fact[]; tone?: 'paper' | 'plan' }
+const { crumbs, title: rawTitle, lead, facts = [], tone = 'paper' } = Astro.props;
+// Espace insécable avant la ponctuation double, pour qu'elle ne passe jamais en début de ligne
+const title = rawTitle.replace(/ ([:?!;])/g, '\u00a0$1');
+---
+<section class:list={['ph', tone === 'plan' ? 'bg-plan' : 'bg-paper']}>
+  <div class="wrap">
+    <nav aria-label="Fil d’Ariane" class="bc">
+      <ol>
+        <li><a href="/">Accueil</a></li>
+        {crumbs.map((c, i) => (
+          <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}</li>
+        ))}
+      </ol>
+    </nav>
+    <div class:list={['ph-grid', { solo: !facts.length }]}>
+      <div>
+        <h1>{title}</h1>
+        {lead && <p class="lead">{lead}</p>}
+        <div class="btn-row ph-actions"><slot /></div>
+      </div>
+      {facts.length > 0 && (
+        <dl class="fiche">
+          {facts.map((f) => (
+            <div>
+              <dt>{f.k}</dt>
+              <dd>{f.v}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ph { padding-block: clamp(28px, 4vw, 44px) clamp(48px, 7vw, 88px); border-bottom: 1px solid var(--line); }
+  .ph.bg-plan { border-bottom: 0; }
+  .bc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.875rem; color: var(--ink-2); margin-bottom: clamp(28px, 5vw, 56px); }
+  .bc li + li::before { content: '/'; margin-right: 10px; color: var(--ink-3); }
+  .bc a { color: inherit; text-decoration: none; }
+  .bc a:hover { text-decoration: underline; }
+  .bg-plan .bc ol, .bg-plan .bc li + li::before { color: #8fb3cc; }
+  .ph-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
+  .ph-grid.solo { grid-template-columns: minmax(0, 1fr); max-width: 980px; }
+  h1 { font-size: clamp(2.1rem, 4.4vw, 3.5rem); margin-bottom: 22px; }
+  .bg-plan h1 { color: #fff; }
+  .ph-actions { margin-top: 28px; }
+  .ph-actions:empty { display: none; }
+  .fiche { margin: 0; border: 1px solid var(--ink); background: var(--white); }
+  .fiche > div { padding: 14px 18px; border-top: 1px solid var(--line); }
+  .fiche > div:first-child { border-top: 0; }
+  .fiche dt { font-size: 0.8125rem; font-variation-settings: var(--w-data); font-weight: 600; color: var(--ink-2); margin-bottom: 2px; }
+  .fiche dd { margin: 0; font-weight: 520; line-height: 1.4; }
+  .bg-plan .fiche { background: transparent; border-color: var(--plan-line); }
+  .bg-plan .fiche > div { border-color: var(--plan-line); }
+  .bg-plan .fiche dt { color: #8fb3cc; }
+  .bg-plan .fiche dd { color: #fff; }
+  @media (max-width: 900px) { .ph-grid { grid-template-columns: 1fr; align-items: start; } }
+</style>

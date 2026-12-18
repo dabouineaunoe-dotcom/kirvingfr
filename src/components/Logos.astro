@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { clients } from '../data/site';
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/clients/*', { eager: true });
+const get = (f: string) => Object.entries(imgs).find(([k]) => k.includes(`/${f}.`))![1].default;
+---
+<ul class="logos" aria-label="Clients de Kirving">
+  {clients.map((c) => (
+    <li><Image src={get(c.file)} alt={c.name} width={132} height={132} /></li>
+  ))}
+</ul>
+<style>
+  .logos { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--line); background: #fff; }
+  li { display: grid; place-items: center; padding: 6px 14px; border-left: 1px solid var(--line); }
+  li:first-child { border-left: 0; }
+  img { width: 100%; max-width: 132px; height: auto; filter: grayscale(1) contrast(1.05); opacity: .82; mix-blend-mode: multiply; transition: filter .2s, opacity .2s; }
+  li:hover img { filter: none; opacity: 1; }
+  @media (max-width: 900px) { .logos { grid-template-columns: repeat(4, 1fr); } li { border-top: 1px solid var(--line); margin-top: -1px; } li:nth-child(5) { border-left: 0; } }
+  @media (max-width: 520px) { .logos { grid-template-columns: repeat(2, 1fr); } li:nth-child(odd) { border-left: 0; } li:nth-child(even) { border-left: 1px solid var(--line); } li:last-child { grid-column: 1 / -1; } }
+</style>

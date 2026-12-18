@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Logos from '../components/Logos.astro';
+import Temoignages from '../components/Temoignages.astro';
+import Cta from '../components/Cta.astro';
+const crumbs = [{ label: 'Références', href: '/references/' }];
+const cas = [
+  { c: 'Raydiall Automotive', s: 'Systèmes d’interconnexion pour l’automobile', depuis: 'Client depuis 2016', p: 'Installation d’Audros Standard Edition et du connecteur GED vers le nouvel ERP, mise en place de FlowScan pour les documents scannés, formation des utilisateurs à la modélisation du référentiel.', r: 'L’édition des ordres de fabrication récupère automatiquement les plans et gammes au dernier indice depuis la GED.', q: 'C’était un réel plaisir de travailler avec des personnes compétentes, professionnelles et disponibles. L’ensemble des objectifs a été atteint dans le respect des délais et du planning défini.', a: 'Yannick Gay, Serial Product Department Manager', h: '/temoignage-client-raydiall/' },
+  { c: 'Everaxis', s: 'Ex-Cobham Slip Rings', depuis: 'Client depuis 2019', p: 'Support et évolutions de la solution Audros : données de conception issues de Creo, cohérence de la documentation projet, flux de validation des demandes d’étude, interface avec l’ERP Sylob.', r: 'Migration des serveurs combinée au changement de version, sans interruption de l’activité.', q: 'Dorénavant, nous avons un lien CAO, Audros, ERP qui fonctionne parfaitement, et qui facilite le travail de nos collaborateurs.', a: 'Gilles Gautier, responsable IT, et Anais Favrat, chef de projet R&D', h: '/le-plm-chez-cobham-slip-rings-la-polyvalence-de-la-solution-audros/' },
+  { c: 'Radiall', s: 'Composants d’interconnexion : aérospatiale, défense, industrie, médical, télécommunications', depuis: 'Client historique', p: 'Mise à disposition de consultants PLM aux profils adaptés, pour le suivi et l’extension de la solution Audros dans le groupe.', r: 'Un partenariat dont les origines remontent à 1999, avant même la création de Kirving.', q: 'Lorsque la société Kirving a vu le jour, en 2012, c’est naturellement que Radiall s’est tournée vers la jeune entreprise pour solliciter des ressources qualifiées pour le suivi de l’activité PLM.', a: 'Radiall, pôle PLM', h: '/notre-partenariat-avec-radiall/' },
+];
+---
+<Base title="Références clients et retours d’expérience PLM | Kirving" description="Petzl, KUKA, Crouzet, Radiall, Raydiall, Everaxis, TESA : les industriels qui confient leurs données techniques à Kirving, et leurs retours d’expérience." crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title="Des industriels qui nous confient leurs données techniques"
+    lead="Une centaine de clients accompagnés depuis 2012, dont plusieurs depuis plus de dix ans. Voici ceux qui ont accepté de raconter leur projet." />
+  <section class="sec-tight"><div class="wrap"><Logos /></div></section>
+  <section class="sec bg-paper">
+    <div class="wrap">
+      {cas.map((k) => (
+        <article class="rx">
+          <header><h2>{k.c}</h2><p class="muted">{k.s}</p><p class="small data dep">{k.depuis}</p></header>
+          <div>
+            <dl>
+              <div><dt>Le projet</dt><dd>{k.p}</dd></div>
+              <div><dt>Le résultat</dt><dd>{k.r}</dd></div>
+            </dl>
+            <blockquote><p>« {k.q} »</p><footer>{k.a}</footer></blockquote>
+            <a class="link" href={k.h}>Lire le retour d’expérience complet</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="sec"><div class="wrap"><div class="cote"></div><div class="sec-head"><h2>Ce qu’en disent clients et partenaires</h2><p>Trois avis laissés par des personnes qui ont travaillé avec l’équipe.</p></div><Temoignages /></div></section>
+  <Cta />
+</Base>
+<style>
+  .rx { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(24px, 5vw, 80px); padding-block: clamp(32px, 4vw, 48px); border-top: 1px solid var(--ink); }
+  .rx:first-child { padding-top: 0; border-top: 0; }
+  .rx h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 10px; }
+  .rx header p { margin: 0 0 8px; }
+  .dep { color: var(--blue-ink); font-weight: 600; }
+  dl { margin: 0 0 24px; display: grid; gap: 14px; }
+  dt { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); }
+  dd { margin: 0; }
+  blockquote { margin: 0 0 20px; padding: 18px 22px; background: #fff; border-left: 3px solid var(--orange); }
+  blockquote p { font-size: 1.125rem; line-height: 1.5; margin-bottom: 10px; }
+  blockquote footer { font-size: 0.9375rem; color: var(--ink-2); }
+  @media (max-width: 820px) { .rx { grid-template-columns: 1fr; } }
+</style>

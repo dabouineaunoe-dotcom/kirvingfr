@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Suite from '../../components/Suite.astro';
+import Cta from '../../components/Cta.astro';
+import { L } from '../../data/liens';
+import { site } from '../../data/site';
+const crumbs = [{ label: 'Intelligence artificielle', href: '/intelligence-artificielle/' }, { label: 'Formation IA', href: '/intelligence-artificielle/formation/' }];
+const etapes = [
+  ['Diagnostic', 'Un échange avec vous et quelques membres de l’équipe : le métier, les outils utilisés, le niveau actuel avec l’IA, les tâches qui coûtent du temps.'],
+  ['Programme', 'Nous écrivons le déroulé à partir de ce diagnostic : objectifs, exercices sur vos documents, durée et format adaptés à l’équipe.'],
+  ['Pratique', 'La formation elle-même, à 70 % de pratique : chaque participant repart avec des usages installés dans son travail, pas des notions.'],
+  ['Suivi', 'Un point quelques semaines après : ce qui a tenu, ce qui bloque, ce qu’il faut ajuster. Et la suite, si un cas d’usage mérite un développement.'],
+];
+const modal = [
+  ['Sur site ou à distance', 'Dans vos locaux partout en France, ou en classe virtuelle interactive selon vos contraintes d’organisation.'],
+  ['Petits groupes de 4 à 10 personnes', 'Pour garantir des échanges riches, une pratique guidée pas à pas et une réponse à chaque question.'],
+  ['Vos cas réels d’entreprise', '70 % de pratique sur vos cas d’usage, vos documents et vos enjeux concrets d’activité.'],
+  ['Un devis après le diagnostic', 'Chaque formation est chiffrée selon sa durée, le nombre de participants et le travail de préparation sur vos documents. Devis sous 24 h.'],
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Course', name: 'Formation à l’IA sur mesure pour les équipes', description: 'Formation à l’utilisation de l’IA construite pour chaque équipe : diagnostic, programme sur mesure, pratique sur cas réels, suivi.', provider: { '@id': `${site.url}/#organisation` }, inLanguage: 'fr' }];
+---
+<Base title="Formation IA sur mesure pour vos équipes, avec Claude | Kirving" description="Formations à l’utilisation de l’IA construites pour chaque équipe : diagnostic, programme sur mesure, pratique sur vos cas réels, suivi. Sur site ou à distance." crumbs={crumbs} schema={schema}>
+  <PageHead crumbs={crumbs} title="Des formations à l’IA construites pour chaque équipe, sur vos cas réels"
+    lead="L’IA entre dans tous les métiers, mais les gains restent rares là où les équipes n’ont pas appris à s’en servir. Nous construisons chaque formation à partir de votre métier, de votre niveau et de vos outils, et nous l’appliquons sur vos documents."
+    facts={[{ k: 'Format', v: 'Sur site ou à distance, 4 à 10 personnes' }, { k: 'Pédagogie', v: '70 % de pratique sur vos documents' }, { k: 'Tarif', v: 'Devis sous 24 h après le diagnostic' }]}>
+    <a class="btn btn-primary" href="/contact/?sujet=formation">Construire votre formation</a>
+  </PageHead>
+
+  <section class="sec">
+    <div class="wrap constat">
+      <div>
+        <h2>L’IA est déjà dans vos équipes. La question est ce qu’elles en font.</h2>
+        <p>Neuf entreprises sur dix utilisent régulièrement l’IA. À peine plus d’un tiers en tirent un effet mesurable sur leur résultat. L’écart ne vient pas des outils, qui sont les mêmes pour tous : il vient de l’usage.</p>
+        <p>Une équipe formée sait quoi confier à l’IA, comment vérifier ce qu’elle rend, et où s’arrêter.</p>
+      </div>
+      <figure>
+        <dl class="bars">
+          <div style="--v:90%"><dt>utilisent régulièrement l’IA</dt><dd class="data">90 %</dd></div>
+          <div style="--v:37%"><dt>constatent un effet sur leur résultat opérationnel</dt><dd class="data">37 %</dd></div>
+          <div style="--v:6%"><dt>en tirent un impact financier significatif</dt><dd class="data">6 %</dd></div>
+        </dl>
+        <figcaption class="small muted">Part des entreprises. Source : <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-in-2026-on-the-road-to-roi" rel="noopener">McKinsey, The State of AI in 2026</a>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec bg-paper">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head"><h2>Pas de catalogue : une formation construite pour votre équipe.</h2><p>Une journée n’apprend pas la même chose à un bureau d’études et à un service RH. Chaque formation suit quatre étapes.</p></div>
+      <ol class="steps">{etapes.map((e, i) => (<li><span class="data">{i + 1}</span><h3>{e[0]}</h3><p>{e[1]}</p></li>))}</ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cote"></div>
+      <div class="sec-head"><h2>Un accompagnement pragmatique, au rythme de vos équipes.</h2><p>Les modalités s’adaptent à votre organisation, pas l’inverse.</p></div>
+      <div class="grid-4">{modal.map((m) => (<div class="item"><h3>{m[0]}</h3><p>{m[1]}</p></div>))}</div>
+    </div>
+  </section>
+
+  <section class="sec bg-paper">
+    <div class="wrap outils">
+      <div>
+        <h2>Claude est toujours au programme. Les autres IA aussi, si vous en avez besoin.</h2>
+        <p>Claude, le modèle d’Anthropic, est celui que nous déployons chez nos clients : ce que vos équipes apprennent en salle est ce qu’elles retrouvent ensuite dans leurs outils. Si elles travaillent déjà avec une autre IA, nous l’intégrons à la formation.</p>
+      </div>
+      <table class="nomen">
+        <thead><tr><th scope="col">Outil</th><th scope="col">Éditeur</th><th scope="col">Place dans la formation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Claude</th><td>Anthropic</td><td>Toujours au programme</td></tr>
+          <tr><th scope="row">ChatGPT</th><td>OpenAI</td><td>Selon vos besoins</td></tr>
+          <tr><th scope="row">Gemini</th><td>Google</td><td>Selon vos besoins</td></tr>
+          <tr><th scope="row">Copilot</th><td>Microsoft</td><td>Selon vos besoins</td></tr>
+          <tr><th scope="row">Mistral</th><td>Modèles ouverts</td><td>Selon vos besoins, voie souveraine</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec bg-plan">
+    <div class="wrap">
+      <div class="sec-head"><h2>Vos équipes sont formées. Nous construisons la suite.</h2><p>La formation rend vos équipes autonomes. Quand un cas d’usage demande du développement (connexion à votre ERP, votre GED ou votre PLM, agents supervisés, interface sécurisée), nos ingénieurs prennent en charge le déploiement de bout en bout.</p></div>
+      <div class="btn-row"><a class="btn btn-ghost" href="/intelligence-artificielle/ia-souveraine/">La voie souveraine</a><a class="btn btn-ghost" href="/intelligence-artificielle/claude/">La voie Claude</a></div>
+    </div>
+  </section>
+
+  <Suite items={[L.claude, L.cas, L.methode]} />
+  <Cta title="Dites-nous qui former." text="Les métiers concernés, le nombre de personnes et leur niveau actuel avec l’IA : cela suffit pour préparer le diagnostic." primary={{ label: 'Construire votre formation', href: '/contact/?sujet=formation' }} />
+</Base>
+<style>
+  .constat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .constat h2 { margin-bottom: 22px; }
+  figure { margin: 0; }
+  .bars { margin: 0 0 14px; display: grid; gap: 22px; }
+  .bars div { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: baseline; }
+  .bars dt { color: var(--ink-2); }
+  .bars dd { margin: 0; font-size: 1.75rem; font-weight: 620; }
+  .bars div::after { content: ''; grid-column: 1 / -1; height: 10px; background: linear-gradient(to right, var(--blue) var(--v), var(--line-soft) var(--v)); }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .steps li { padding: 20px 24px 4px; border-left: 1px solid var(--line); }
+  .steps li:first-child { border-left: 0; padding-left: 0; }
+  .steps span { font-size: 1.5rem; font-weight: 620; color: var(--blue-ink); }
+  .steps h3 { margin: 6px 0 10px; }
+  .steps p { margin: 0; color: var(--ink-2); }
+  .outils { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .outils h2 { margin-bottom: 20px; font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+  @media (max-width: 900px) { .constat, .outils { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr 1fr; } .steps li { border-top: 1px solid var(--line); margin-top: -1px; padding-bottom: 20px; } .steps li:nth-child(odd) { border-left: 0; padding-left: 0; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .steps li { border-left: 0; padding-left: 0; } }
+</style>
