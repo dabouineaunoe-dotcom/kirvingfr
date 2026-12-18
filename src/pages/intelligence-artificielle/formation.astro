@@ -47,7 +47,6 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Course', name: 'Fo
 
   <section class="sec bg-paper">
     <div class="wrap">
-      <div class="cote"></div>
       <div class="sec-head"><h2>Pas de catalogue : une formation construite pour <em>votre équipe.</em></h2><p>Une journée n’apprend pas la même chose à un bureau d’études et à un service RH. Chaque formation suit quatre étapes.</p></div>
       <ol class="steps">{etapes.map((e, i) => (<li><span class="data">{i + 1}</span><h3>{e[0]}</h3><p>{e[1]}</p></li>))}</ol>
     </div>
@@ -55,7 +54,6 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Course', name: 'Fo
 
   <section class="sec">
     <div class="wrap">
-      <div class="cote"></div>
       <div class="sec-head"><h2>Un accompagnement pragmatique, au rythme de <em>vos équipes.</em></h2><p>Les modalités s’adaptent à votre organisation, pas l’inverse.</p></div>
       <div class="grid-4">{modal.map((m) => (<div class="item"><h3>{m[0]}</h3><p>{m[1]}</p></div>))}</div>
     </div>

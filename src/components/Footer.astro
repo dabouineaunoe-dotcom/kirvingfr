@@ -69,5 +69,5 @@ const year = new Date().getFullYear();
   .legal span:last-child { display: flex; gap: 22px; }
   .legal a { color: #c9d4ec; }
   @media (max-width: 900px) { .ft-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 520px) { .ft-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .ft-grid { grid-template-columns: 1fr; } .legal { flex-direction: column; } .legal span:last-child { flex-wrap: wrap; gap: 10px 22px; } }
 </style>

@@ -30,7 +30,6 @@ const crumbs = [{ label: 'Intelligence artificielle', href: '/intelligence-artif
 
   <section class="sec bg-plan">
     <div class="wrap">
-      <div class="cote"></div>
       <div class="sec-head"><h2>Une exécution, du signal <em>au livrable</em></h2><p>Voici ce qui se passe quand la situation se présente : chaque étape s’exécute sur vos données, et le résultat arrive dans les outils que vos équipes utilisent déjà.</p></div>
       <ol class="flow">
         <li><span>Ce qui déclenche</span><h3>{c.exec.declencheur[0]}</h3><p>{c.exec.declencheur[1]}</p></li>
@@ -52,7 +51,6 @@ const crumbs = [{ label: 'Intelligence artificielle', href: '/intelligence-artif
 
   <section class="sec">
     <div class="wrap">
-      <div class="cote"></div>
       <div class="sec-head"><h2>Les capacités sur lesquelles ce <em>cas repose</em></h2><p>Ce cas d’usage se construit avec Claude, le modèle d’Anthropic, ou sur une solution souveraine hébergée en France. Ce sont aussi les capacités que vos équipes apprennent à utiliser <a href="/intelligence-artificielle/formation/">en formation</a>.</p></div>
       <div class="grid-3">{c.capacites.map((k) => (<div class="item"><h3>{k[0]}</h3><p>{k[1]}</p></div>))}</div>
     </div>

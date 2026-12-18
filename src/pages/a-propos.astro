@@ -36,7 +36,6 @@ const adn = [
 
   <section class="sec">
     <div class="wrap">
-      <div class="cote"></div>
       <div class="sec-head"><h2>Trois métiers, appris l’un <em>après l’autre.</em></h2><p>Notre mission : rendre les outils numériques simples, utiles et rapidement adoptés par les utilisateurs.</p></div>
       <ol class="met">{metiers.map((m, i) => (<li><span class="data">{i + 1}</span><h3>{m[0]}</h3><p>{m[1]}</p></li>))}</ol>
     </div>
@@ -63,7 +62,6 @@ const adn = [
 
   <section class="sec">
     <div class="wrap">
-      <div class="cote"></div>
       <div class="sec-head"><h2>Notre ADN, <em>nos engagements</em></h2><p>Les personnes qui cadrent votre projet sont celles qui le construisent, et celles que vous rappelez six mois plus tard.</p></div>
       <div class="grid-4">{adn.map((a) => (<div class="item"><h3>{a[0]}</h3><p>{a[1]}</p></div>))}</div>
     </div>
@@ -71,7 +69,6 @@ const adn = [
 
   <section class="sec bg-paper" id="references">
     <div class="wrap">
-      <div class="cote"></div>
       <div class="sec-head"><h2>Ils nous <em>font confiance</em></h2><p><a href="/references/">Voir les retours d’expérience de nos clients.</a></p></div>
       <Logos />
       <div class="tmw"><Temoignages /></div>

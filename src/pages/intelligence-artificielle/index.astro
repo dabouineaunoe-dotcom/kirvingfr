@@ -20,23 +20,21 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'S
 
   <section class="sec">
     <div class="wrap">
-      <div class="cote"></div>
       <div class="sec-head">
         <h2>Quatre portes <em>d’entrée</em></h2>
         <p>Vous arrivez avec une tâche à automatiser, une contrainte sur vos données, un outil déjà choisi ou une équipe à former. Chaque entrée mène à la même méthode.</p>
       </div>
       <div class="portes">
-        <a href="/intelligence-artificielle/agents-ia/"><h3>Agents et automatisation</h3><p>Trier, comparer, rapprocher, pré-remplir, relancer : des tâches complètes, avec validation humaine et trace de chaque action.</p><span class="link">Voir comment fonctionnent nos agents</span></a>
-        <a href="/intelligence-artificielle/ia-souveraine/"><h3>IA souveraine et Genesis</h3><p>Des modèles hébergés en France ou sur vos serveurs, pour les données que vous ne pouvez pas confier à un cloud étranger.</p><span class="link">Découvrir l’IA souveraine</span></a>
-        <a href="/intelligence-artificielle/claude/"><h3>Intégration de Claude</h3><p>Le modèle d’Anthropic branché sur votre GED, votre ERP ou votre PLM, avec les droits de chaque utilisateur.</p><span class="link">Découvrir nos solutions Claude</span></a>
-        <a href="/intelligence-artificielle/formation/"><h3>Formation IA</h3><p>Diagnostic, programme sur mesure, 70 % de pratique sur vos documents, puis un point de suivi quelques semaines après.</p><span class="link">Construire votre formation</span></a>
+        <a href="/intelligence-artificielle/agents-ia/"><h3>Agents et automatisation</h3><p>Trier, comparer, rapprocher, pré-remplir, relancer : des tâches complètes, avec validation humaine et trace de chaque action.</p><span class="link card-foot">Voir comment fonctionnent nos agents</span></a>
+        <a href="/intelligence-artificielle/ia-souveraine/"><h3>IA souveraine et Genesis</h3><p>Des modèles hébergés en France ou sur vos serveurs, pour les données que vous ne pouvez pas confier à un cloud étranger.</p><span class="link card-foot">Découvrir l’IA souveraine</span></a>
+        <a href="/intelligence-artificielle/claude/"><h3>Intégration de Claude</h3><p>Le modèle d’Anthropic branché sur votre GED, votre ERP ou votre PLM, avec les droits de chaque utilisateur.</p><span class="link card-foot">Découvrir nos solutions Claude</span></a>
+        <a href="/intelligence-artificielle/formation/"><h3>Formation IA</h3><p>Diagnostic, programme sur mesure, 70 % de pratique sur vos documents, puis un point de suivi quelques semaines après.</p><span class="link card-foot">Construire votre formation</span></a>
       </div>
     </div>
   </section>
 
   <section class="sec bg-plan">
     <div class="wrap">
-      <div class="cote"></div>
       <div class="sec-head">
         <h2>Des tâches complètes, pas seulement <em>des réponses.</em></h2>
         <p>Un assistant répond quand on l’interroge. Un agent reçoit un objectif, choisit ses outils, enchaîne les étapes et vous rend un travail fini, que vous validez.</p>
@@ -47,7 +45,6 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'S
 
   <section class="sec">
     <div class="wrap">
-      <div class="cote"></div>
       <div class="sec-head">
         <h2>Voici ce que l’IA change, métier <em>par métier.</em></h2>
         <p>Selon le besoin, nous mettons en place un assistant qui répond sur vos documents, une automatisation de processus ou un agent qui agit pour vous.</p>
@@ -58,7 +55,6 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'S
 
   <section class="sec bg-paper">
     <div class="wrap">
-      <div class="cote"></div>
       <div class="sec-head">
         <h2>Souverain ou Claude : <em>comment choisir</em></h2>
         <p>La réponse dépend des données concernées, pas d’une préférence technique. Voici ce qui distingue les deux voies.</p>
@@ -69,7 +65,6 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'S
 
   <section class="sec">
     <div class="wrap">
-      <div class="cote"></div>
       <div class="sec-head">
         <h2>Vos données techniques, nous les connaissons depuis <em>quinze ans.</em></h2>
         <p>PLM, nomenclatures, plans, procédures qualité : nous parlons déjà la langue de vos équipes. Sans données fiables, aucun modèle ne tient ses promesses. Or les données, c’est notre terrain.</p>
@@ -82,10 +77,10 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'S
 </Base>
 <style>
   .portes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .portes a { display: grid; gap: 12px; align-content: start; padding: 32px; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); text-decoration: none; color: inherit; transition: transform .45s var(--ease), box-shadow .45s; }
+  .portes a { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 32px; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); text-decoration: none; color: inherit; transition: transform .45s var(--ease), box-shadow .45s; }
   .portes h3 { font-size: 1.5rem; }
   .portes p { color: var(--ink-2); margin: 0; max-width: 52ch; }
-  .portes .link { justify-self: start; }
+  
   .portes a:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px var(--blue), 0 30px 50px -30px rgba(24,69,220,.4); }
   @media (max-width: 720px) { .portes { grid-template-columns: 1fr; } }
 </style>

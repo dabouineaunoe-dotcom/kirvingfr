@@ -29,7 +29,7 @@ const slides = [
     </svg>
   </div>
   <figcaption>
-    <span class="fig"><b>FIG.&nbsp;<span data-n>01</span></b>&nbsp;&nbsp;/&nbsp;&nbsp;<span data-f>{slides[0].fig}</span></span>
+    <span class="fig"><b>FIG.&nbsp;<span data-n>01</span></b><span class="sep">&nbsp;&nbsp;/&nbsp;&nbsp;</span><span data-f>{slides[0].fig}</span></span>
     <span class="ctrl">
       <span class="dots" role="group" aria-label="Choisir une image">
         {slides.map((s, i) => (<button type="button" aria-label={`Image ${i + 1} : ${s.fig}`} aria-current={i === 0 ? 'true' : undefined}><i></i></button>))}
@@ -122,5 +122,5 @@ const slides = [
   .pause i { width: 2px; height: 10px; background: var(--ink); }
   .pause[aria-pressed='true'] i:first-child { width: 0; height: 0; background: none; border-left: 8px solid var(--ink); border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 2px; }
   .pause[aria-pressed='true'] i:last-child { display: none; }
-  @media (max-width: 560px) { .fig { max-width: 50%; } .frame { aspect-ratio: 4 / 4.2; } }
+  @media (max-width: 560px) { [data-f], .sep { display: none; } .fig { white-space: nowrap; } .frame { aspect-ratio: 4 / 4.3; } .cap-t { font-size: 1.2rem; } .cap-go { width: 38px; height: 38px; } .dots button { width: 26px; } }
 </style>

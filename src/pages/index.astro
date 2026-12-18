@@ -44,7 +44,7 @@ const schema = [
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-txt">
-        <div class="label no-rv hl">Ingénierie numérique &amp; IA · Grenoble depuis 2012</div>
+        <div class="label no-rv hl">Ingénierie numérique &amp; IA<span class="hide-s">&nbsp;· Grenoble depuis 2012</span></div>
         <h1 data-split class="is-in" set:html={titre('Le numérique au service de *l’industrie.*')} />
         <p class="lead hl2">Kirving aide les industriels à organiser leurs données techniques, à développer leurs applications métier et à automatiser leurs tâches grâce à l’IA.</p>
         <div class="btn-row hl3">
@@ -111,7 +111,7 @@ const schema = [
             <a href={b.h}>
               <h3>« {b.q} »</h3>
               <p>{b.r}</p>
-              <span class="tag">{b.l}<i aria-hidden="true">↗</i></span>
+              <span class="tag card-foot">{b.l}<i aria-hidden="true">↗</i></span>
             </a>
           </li>
         ))}
@@ -208,9 +208,9 @@ const schema = [
         <p>Quelques questions, un score par axe et les actions prioritaires. Anonyme, gratuit, sans engagement.</p>
       </div>
       <div class="grid-3">
-        <a class="diag" href="/simulation-projet-ged-plm/"><span class="dn">8 questions</span><h3>Diagnostic GED et PLM</h3><p>Stockage, versions, traçabilité, intégration ERP et CAO : où en est votre gestion documentaire ?</p><span class="link">Démarrer</span></a>
-        <a class="diag" href="/simulation-projet-dev-app/"><span class="dn">9 questions</span><h3>Diagnostic application métier</h3><p>Application sur mesure, intégration ou modernisation : votre projet est-il prêt à démarrer ?</p><span class="link">Démarrer</span></a>
-        <a class="diag" href="/simulation-projet-ia/"><span class="dn">10 questions</span><h3>Diagnostic IA</h3><p>Cas d’usage, données, risque, retour attendu : par quoi commencer, et sous quelle forme ?</p><span class="link">Démarrer</span></a>
+        <a class="diag" href="/simulation-projet-ged-plm/"><span class="dn">8 questions</span><h3>Diagnostic GED et PLM</h3><p>Stockage, versions, traçabilité, intégration ERP et CAO : où en est votre gestion documentaire ?</p><span class="link card-foot">Démarrer</span></a>
+        <a class="diag" href="/simulation-projet-dev-app/"><span class="dn">9 questions</span><h3>Diagnostic application métier</h3><p>Application sur mesure, intégration ou modernisation : votre projet est-il prêt à démarrer ?</p><span class="link card-foot">Démarrer</span></a>
+        <a class="diag" href="/simulation-projet-ia/"><span class="dn">10 questions</span><h3>Diagnostic IA</h3><p>Cas d’usage, données, risque, retour attendu : par quoi commencer, et sous quelle forme ?</p><span class="link card-foot">Démarrer</span></a>
       </div>
     </div>
   </section>
@@ -268,7 +268,7 @@ const schema = [
 
   /* Figure de l'offre */
   .fig-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
-  .fig-grid h2 { margin-bottom: 24px; }
+  .fig-grid h2 { margin-bottom: 24px; max-width: 14ch; }
   .fig { margin: 0; }
   .fig figcaption { margin-top: 12px; font: 500 .7rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #415275; }
   .fig figcaption b { color: var(--blue); font-weight: 500; }
@@ -282,11 +282,11 @@ const schema = [
 
   /* Situations */
   .besoins { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .besoins a { display: grid; gap: 14px; align-content: start; height: 100%; padding: 28px 28px 30px; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); text-decoration: none; color: inherit; transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+  .besoins a { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; height: 100%; padding: 28px 28px 30px; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); text-decoration: none; color: inherit; transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
   .besoins a:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px var(--blue), 0 30px 50px -30px rgba(24, 69, 220, .45); }
   .besoins h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(1.5rem, 2.1vw, 1.9rem); line-height: 1.1; letter-spacing: -0.01em; }
   .besoins p { color: var(--ink-2); margin: 0; }
-  .tag { justify-self: start; display: inline-flex; gap: 8px; align-items: center; margin-top: 6px; padding: 8px 14px; border-radius: 30px; background: var(--blue-wash); color: var(--blue); font-weight: 600; font-size: .9rem; transition: background-color .3s, color .3s; }
+  .tag { display: inline-flex; gap: 8px; align-items: center; margin-top: auto; padding: 8px 14px; border-radius: 30px; background: var(--blue-wash); color: var(--blue); font-weight: 600; font-size: .9rem; transition: background-color .3s, color .3s; }
   .tag i { font-style: normal; transition: transform .3s var(--ease); }
   .besoins a:hover .tag { background: var(--blue); color: #fff; }
   .besoins a:hover .tag i { transform: translate(2px, -2px); }
@@ -295,13 +295,13 @@ const schema = [
 
   /* Cas d'usage */
   .cases { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
-  .cases h2 { margin-bottom: 24px; }
+  .cases h2 { margin-bottom: 24px; max-width: 13ch; }
   .cases-l { margin-top: 32px; }
   @media (max-width: 960px) { .cases { grid-template-columns: 1fr; } }
 
   /* Souverain / KAD4ALL */
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 120px); }
-  .split h2 { margin-bottom: 24px; }
+  .split h2 { margin-bottom: 24px; font-size: clamp(2.2rem, 4vw, 3.8rem); }
   .split p { color: var(--ink-2); font-size: 1.125rem; margin-bottom: 28px; }
   .duo { display: grid; gap: 12px; }
   .duo a { display: grid; grid-template-columns: 40px 1fr; gap: 2px 12px; padding: 18px 20px; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); text-decoration: none; color: var(--ink); transition: box-shadow .3s, transform .4s var(--ease), background-color .3s; }
@@ -327,11 +327,11 @@ const schema = [
   @media (max-width: 860px) { .equipe { grid-template-columns: 1fr; } .ph-wrap :global(.ph) { aspect-ratio: 4 / 3; } }
 
   /* Diagnostics */
-  .diag { display: grid; gap: 14px; align-content: start; padding: 28px; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); text-decoration: none; color: inherit; transition: transform .45s var(--ease), box-shadow .45s; }
+  .diag { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 28px; height: 100%; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); text-decoration: none; color: inherit; transition: transform .45s var(--ease), box-shadow .45s; }
   .diag:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px var(--blue), 0 30px 50px -30px rgba(24,69,220,.4); }
   .dn { font: 500 .7rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--orange-ink); }
   .diag p { color: var(--ink-2); margin: 0; }
-  .diag .link { justify-self: start; }
+  
 
   /* Actualités */
   .post { display: grid; gap: 12px; align-content: start; text-decoration: none; color: inherit; }

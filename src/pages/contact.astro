@@ -19,7 +19,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url:
           <label>Email professionnel <input type="email" name="email" autocomplete="email" required /></label>
         </div>
         <div class="f2">
-          <label>Entreprise <span class="opt">facultatif</span><input type="text" name="entreprise" autocomplete="organization" /></label>
+          <label><span>Entreprise <span class="opt">(facultatif)</span></span><input type="text" name="entreprise" autocomplete="organization" /></label>
           <label>Votre demande concerne
             <select name="sujet">
               <option value="plm">PLM et GED</option>
@@ -90,9 +90,9 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url:
   form { display: grid; gap: 20px; }
   .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   label { display: grid; gap: 6px; font-weight: 600; font-size: 0.9375rem; }
-  .opt { font-weight: 400; color: var(--ink-2); font-size: 0.8125rem; float: right; }
-  input[type='text'], input[type='email'], select, textarea { font: inherit; font-weight: 400; font-size: 1.0625rem; padding: 12px 14px; border: 1px solid var(--ink-3); border-radius: 4px; background: #fff; color: var(--ink); width: 100%; }
-  input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+  .opt { font-weight: 400; color: var(--ink-3); }
+  input[type='text'], input[type='email'], select, textarea { font: inherit; font-weight: 400; font-size: 1.0625rem; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; transition: border-color .2s, box-shadow .2s; background: #fff; color: var(--ink); width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-wash); }
   textarea { resize: vertical; }
   .ck { grid-template-columns: auto 1fr; gap: 12px; font-weight: 400; align-items: start; }
   .ck input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--blue); }
@@ -102,7 +102,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url:
   aside h2 { font-size: 1.5rem; margin-bottom: 16px; }
   aside dl { margin: 0; border-top: 1px solid var(--line); }
   aside dl div { padding: 14px 0; border-bottom: 1px solid var(--line); }
-  aside dt { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); margin-bottom: 2px; }
+  aside dt { font: 500 0.7rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
   aside dd { margin: 0; }
   @media (max-width: 860px) { .cz, .f2 { grid-template-columns: 1fr; } }
 </style>
