@@ -1,34 +1,34 @@
 ---
 import { site } from '../data/site';
+import { titre } from '../lib/titre';
 interface Props { title?: string; text?: string; primary?: { label: string; href: string }; secondary?: { label: string; href: string } }
 const {
-  title = 'Parlons de votre projet.',
+  title = 'Parlons de votre *projet.*',
   text = 'Décrivez-nous la situation en quelques lignes. Une personne de l’équipe qui connaît le sujet vous répond sous 24 h, sans engagement.',
   primary = { label: 'Écrire à l’équipe', href: '/contact/' },
   secondary = { label: 'Réserver un échange', href: site.booking },
 } = Astro.props;
+const t = title.includes('*') ? title : title.replace(/(\S+\.?)$/, '*$1*');
 ---
-<section class="cta bg-plan">
+<section class="cta bg-wash">
   <div class="wrap cta-in">
-    <div>
-      <h2>{title}</h2>
-      <p class="lead">{text}</p>
-    </div>
-    <div class="cta-side">
+    <h2 data-split set:html={titre(t)} />
+    <div class="cta-side rv">
+      <p>{text}</p>
       <div class="btn-row">
         <a class="btn btn-primary" href={primary.href}>{primary.label}</a>
-        <a class="btn btn-ghost" href={secondary.href}>{secondary.label}</a>
+        <a class="link" href={secondary.href}>{secondary.label}</a>
       </div>
-      <p class="small">Ou par téléphone au <a href={site.phoneHref} class="data">{site.phone}</a></p>
+      <p class="small">Ou par téléphone au <a href={site.phoneHref}>{site.phone}</a></p>
     </div>
   </div>
 </section>
-
 <style>
-  .cta { padding-block: clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--plan-line); }
-  .cta-in { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px 64px; align-items: end; }
-  h2 { margin-bottom: 18px; }
-  .cta-side { display: grid; gap: 16px; }
-  .small { margin: 0; }
+  .cta { padding-block: clamp(64px, 8vw, 120px); }
+  .cta-in { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px 80px; align-items: end; }
+  h2 { font-size: clamp(2.4rem, 5vw, 4.8rem); }
+  .cta-side { display: grid; gap: 22px; }
+  .cta-side p { margin: 0; color: var(--ink-2); font-size: 1.125rem; }
+  .cta-side .small { font-size: .9375rem; }
   @media (max-width: 860px) { .cta-in { grid-template-columns: 1fr; } }
 </style>

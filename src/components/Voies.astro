@@ -22,8 +22,9 @@ const lignes = [
 <p class="small muted n">Vous hésitez entre les deux ? La réponse est souvent « les deux », selon les données concernées. Nous en décidons avec vous, cas par cas.</p>
 <style>
   .voies { min-width: 640px; color: var(--ink); }
-  .voies thead th { font-size: 1rem; color: var(--ink); font-variation-settings: var(--w-title); padding-block: 12px; }
-  .voies tbody th { width: 24%; font-size: 0.9375rem; font-weight: 600; font-variation-settings: var(--w-data); color: var(--ink-2); }
+  .voies thead th { font: 560 1.05rem/1.2 var(--f); text-transform: none; letter-spacing: -0.02em; color: var(--ink); padding-block: 16px; }
+  .voies thead th:nth-child(2) { color: var(--blue); } .voies thead th:nth-child(3) { color: var(--orange-ink); }
+  .voies tbody th { width: 24%; font: 500 0.72rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
   .voies a { color: var(--ink); }
   .n { margin-top: 16px; }
   :global(.bg-plan) .n { color: var(--plan-text); }

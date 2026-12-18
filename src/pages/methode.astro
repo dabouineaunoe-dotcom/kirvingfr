@@ -33,13 +33,13 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
   <section class="sec bg-paper">
     <div class="wrap">
       <div class="cote"></div>
-      <div class="sec-head"><h2>Une solution n’a de valeur que si elle règle un problème que vous avez vraiment.</h2><p>L’écart entre les entreprises qui utilisent l’IA et celles qui en tirent un résultat ne se joue pas sur les modèles. Il se joue sur le choix du problème, la mesure du gain et l’état des données. Nos quatre engagements répondent à cela.</p></div>
+      <div class="sec-head"><h2>Une solution n’a de valeur que si elle règle un problème que vous <em>avez vraiment.</em></h2><p>L’écart entre les entreprises qui utilisent l’IA et celles qui en tirent un résultat ne se joue pas sur les modèles. Il se joue sur le choix du problème, la mesure du gain et l’état des données. Nos quatre engagements répondent à cela.</p></div>
       <div class="grid-4">{engagements.map((e) => (<div class="item"><h3>{e[0]}</h3><p>{e[1]}</p></div>))}</div>
     </div>
   </section>
   <section class="sec">
     <div class="wrap faqw">
-      <h2>Questions fréquentes</h2>
+      <h2>Questions <em>fréquentes</em></h2>
       <p class="lead">Ce que les entreprises nous demandent le plus souvent avant de lancer un projet.</p>
       <Faq items={faq} />
     </div>

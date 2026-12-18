@@ -28,7 +28,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplicatio
     <div class="wrap shot">
       <Image src={ecran} alt="Écran de recherche de KAD4ALL : grille de vignettes de pièces SolidWorks avec filtres" widths={[480, 800, 1000]} sizes="(max-width: 900px) 100vw, 56vw" loading="eager" />
       <div>
-        <h2>Un moteur de recherche pour votre base de fichiers</h2>
+        <h2>Un moteur de recherche pour votre base <em>de fichiers</em></h2>
         <p>Pensé comme un complément à votre environnement SolidWorks, KAD4ALL exploite pleinement les propriétés SolidWorks propres à votre organisation, tout en préservant vos habitudes de travail.</p>
         <ul class="ticks">
           <li>Recherche par référence, nom ou type de fichier</li>
@@ -43,7 +43,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplicatio
   <section class="sec bg-paper">
     <div class="wrap shot rev">
       <div>
-        <h2>Toutes les informations utiles, directement dans les résultats</h2>
+        <h2>Toutes les informations utiles, directement dans <em>les résultats</em></h2>
         <ul class="ticks">
           <li>Exploration visuelle par grille de vignettes</li>
           <li>Propriétés SolidWorks détaillées</li>
@@ -57,7 +57,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplicatio
   <section class="sec">
     <div class="wrap">
       <div class="cote"></div>
-      <div class="sec-head"><h2>Pour les entreprises qui ne veulent pas d’un projet lourd</h2><p>KAD4ALL s’installe rapidement sur votre environnement existant. Il est développé en lien direct avec les usages de terrain, par une équipe réactive.</p></div>
+      <div class="sec-head"><h2>Pour les entreprises qui ne veulent pas d’un <em>projet lourd</em></h2><p>KAD4ALL s’installe rapidement sur votre environnement existant. Il est développé en lien direct avec les usages de terrain, par une équipe réactive.</p></div>
       <div class="grid-3">{blocs.map((b) => (<div class="item"><h3>{b[0]}</h3><ul class="ticks">{b[1].map((x) => <li>{x}</li>)}</ul></div>))}</div>
     </div>
   </section>
@@ -65,11 +65,11 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplicatio
   <section class="sec bg-plan">
     <div class="wrap grid-2">
       <div>
-        <h2>Prochaines évolutions</h2>
+        <h2>Prochaines <em>évolutions</em></h2>
         <ul class="ticks nx"><li>Visionneuse 3D intégrée</li><li>Panier et téléchargements multiples</li><li>Liasse de plans PDF</li></ul>
       </div>
       <div>
-        <h2>Essayez gratuitement</h2>
+        <h2>Essayez <em>gratuitement</em></h2>
         <p class="lead">Découvrez la solution avec un accès immédiat à notre environnement de démonstration.</p>
         <div class="btn-row"><a class="btn btn-primary" href={site.kad4allDemo} rel="noopener">Ouvrir la démonstration</a><a class="btn btn-ghost" href="/contact/?sujet=kad4all">Poser une question</a></div>
       </div>
@@ -83,7 +83,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplicatio
   .shot { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
   .shot.rev { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
   .shot :global(img) { width: 100%; height: auto; }
-  .shot.rev :global(img) { border: 1px solid var(--ink); }
+  .shot.rev :global(img) { border: 0; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); }
   .shot h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-bottom: 20px; }
   .shot .ticks { margin-top: 20px; }
   .item .ticks { color: var(--ink-2); margin-top: 14px; }

@@ -61,7 +61,8 @@ const all = [org, ...(breadcrumb ? [breadcrumb] : []), ...schema];
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#0c3552" />
+    <meta name="theme-color" content="#faf9f4" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -83,5 +84,43 @@ const all = [org, ...(breadcrumb ? [breadcrumb] : []), ...schema];
       <slot />
     </main>
     <Footer />
+    <script>
+      // Apparitions au défilement : un seul observateur pour tout le site
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const auto = '.sec-head, .cote, .label, .item, .grid-3 > *, .grid-4 > *, .nomen, .prose > *, [data-rv]';
+      document.querySelectorAll<HTMLElement>(auto).forEach((el) => {
+        if (el.closest('.no-rv') || el.classList.contains('rv')) return;
+        el.classList.add('rv');
+        const sib = el.parentElement ? [...el.parentElement.children].filter((c) => c.matches(auto)) : [];
+        if (sib.length > 1) el.style.setProperty('--d', String(Math.min(sib.indexOf(el), 6)));
+      });
+      // Tout élément dont le haut passe sous 92 % de la hauteur d'écran est révélé,
+      // y compris s'il a été dépassé lors d'un défilement rapide.
+      let pending = [...document.querySelectorAll<HTMLElement>('.rv, [data-split], [data-anim]')].filter((t) => !t.classList.contains('is-in'));
+      const check = () => {
+        const lim = innerHeight * 0.92;
+        pending = pending.filter((t) => { if (t.getBoundingClientRect().top < lim) { t.classList.add('is-in'); return false; } return true; });
+        if (!pending.length) removeEventListener('scroll', onS);
+      };
+      let raf = 0;
+      const onS = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; check(); }); };
+      if (reduce) pending.forEach((t) => t.classList.add('is-in'));
+      else { addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onS); requestAnimationFrame(check); }
+      // En-tête compact au défilement
+      const hd = document.querySelector('.hd');
+      const onScroll = () => hd?.classList.toggle('scrolled', scrollY > 24);
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      // Compteurs
+      document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+        const to = Number(el.dataset.count); if (reduce || !to) return;
+        const from = Number(el.dataset.from ?? 0);
+        el.textContent = String(from);
+        const run = () => { const t0 = performance.now(); const step = (t: number) => {
+          const k = Math.min((t - t0) / 1600, 1); const e = 1 - Math.pow(1 - k, 4);
+          el.textContent = String(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(step); };
+          requestAnimationFrame(step); };
+        new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { run(); o.disconnect(); } }, { threshold: 0.6 }).observe(el);
+      });
+    </script>
   </body>
 </html>

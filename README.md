@@ -23,7 +23,9 @@ npm run preview  # sert dist/ en local
 | `src/data/cas.ts` | Les six cas d'usage IA |
 | `src/data/simulation-*.json` | Questions des trois diagnostics |
 | `src/components/` | En-tête, pied de page, schéma de l'accueil, démo d'agent, diagnostic |
-| `src/styles/global.css` | Couleurs, typographie, grilles |
+| `src/styles/global.css` | Couleurs, typographie (Inter Tight, Instrument Serif, JetBrains Mono), grilles, animations |
+| `src/components/Carrousel.astro` | Carrousel du hero, avec les photos reprises de kirving.fr |
+| `src/lib/titre.ts` | Titres animés : `*mots*` entre astérisques passent en italique bleu |
 
 ## Formulaire de contact
 

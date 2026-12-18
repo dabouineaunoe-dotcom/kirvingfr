@@ -1,101 +1,104 @@
 ---
-// Trois exécutions types d'agent, reprises des cas d'usage. L'utilisateur choisit l'agent.
+// Trois exécutions types d'agent, reprises des cas d'usage. L'utilisateur choisit l'agent,
+// les étapes se déroulent sous ses yeux.
 const agents = [
-  {
-    id: 'achats',
-    nom: 'Agent achats',
-    titre: 'Cinq devis reçus, un comparatif rendu',
-    etapes: ['Lit les cinq offres, PDF et tableurs', 'Ramène les prix à la même unité', 'Repère une clause de révision trimestrielle', 'Dépose le comparatif Excel et attend votre validation'],
-    livrable: 'Comparatif au coût complet, prêt à valider',
-  },
-  {
-    id: 'qualite',
-    nom: 'Agent qualité',
-    titre: 'Une non-conformité ouverte, un 8D pré-rempli',
-    etapes: ['Lit la fiche de non-conformité', 'Retrouve les cas similaires dans l’historique', 'Reprend les causes identifiées et les actions qui ont fonctionné', 'Dépose le dossier 8D pré-rempli et attend votre validation'],
-    livrable: 'Dossier 8D pré-rempli, prêt à relire',
-  },
-  {
-    id: 'avant-vente',
-    nom: 'Agent avant-vente',
-    titre: 'Un appel d’offres reçu, une réponse amorcée',
-    etapes: ['Lit le dossier de consultation en entier', 'Relève critères éliminatoires et pièces à fournir', 'Rapproche le besoin de vos mémoires retenus', 'Dépose une première version Word et attend votre validation'],
-    livrable: 'Grille de conformité et premier mémoire, à corriger',
-  },
+  { id: 'achats', pill: 'Achats', nom: 'Agent achats', titre: 'Cinq devis reçus, un comparatif rendu',
+    etapes: ['Lit les cinq offres, PDF et tableurs', 'Ramène les prix à la même unité', 'Repère une clause de révision trimestrielle', 'Dépose le comparatif Excel'],
+    livrable: 'Comparatif au coût complet', fichier: 'comparatif_2025-044.xlsx' },
+  { id: 'qualite', pill: 'Qualité', nom: 'Agent qualité', titre: 'Une non-conformité ouverte, un 8D pré-rempli',
+    etapes: ['Lit la fiche de non-conformité', 'Retrouve les cas similaires dans l’historique', 'Reprend les causes et les actions qui ont tenu', 'Dépose le dossier 8D pré-rempli'],
+    livrable: 'Dossier 8D, D1 à D4 remplis', fichier: '8D_NC-2025-087.docx' },
+  { id: 'avant-vente', pill: 'Avant-vente', nom: 'Agent avant-vente', titre: 'Un appel d’offres reçu, une réponse amorcée',
+    etapes: ['Lit le dossier de consultation en entier', 'Relève critères éliminatoires et pièces à fournir', 'Rapproche le besoin de vos mémoires retenus', 'Dépose une première version Word'],
+    livrable: 'Grille de conformité et mémoire v1', fichier: 'memoire_DCE-2025-219.docx' },
 ];
 ---
 <div class="demo" data-demo>
-  <div class="tabs" role="tablist" aria-label="Choisir un agent">
+  <div class="pills" role="tablist" aria-label="Choisir un agent">
     {agents.map((a, i) => (
-      <button role="tab" type="button" id={`tab-${a.id}`} aria-controls={`pan-${a.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
-        <strong>{a.nom}</strong>
-        <span>{a.titre}</span>
-      </button>
+      <button role="tab" type="button" id={`tab-${a.id}`} aria-controls={`pan-${a.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{a.pill}</button>
     ))}
   </div>
-  {agents.map((a, i) => (
-    <div class="pan" role="tabpanel" id={`pan-${a.id}`} aria-labelledby={`tab-${a.id}`} hidden={i !== 0}>
-      <ol>
-        {a.etapes.map((e) => <li>{e}</li>)}
-      </ol>
-      <div class="out">
-        <div>
-          <span class="k">Livrable</span>
-          <strong>{a.livrable}</strong>
+  <div class="screen">
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>kirving · exécution d’agent</span></div>
+    {agents.map((a, i) => (
+      <div class="pan" role="tabpanel" id={`pan-${a.id}`} aria-labelledby={`tab-${a.id}`} hidden={i !== 0}>
+        <p class="who">{a.nom}</p>
+        <h3>{a.titre}</h3>
+        <ol>
+          {a.etapes.map((e, k) => <li style={`--s:${k}`}><span class="st" aria-hidden="true"></span>{e}</li>)}
+        </ol>
+        <div class="out" style={`--s:${a.etapes.length}`}>
+          <div class="file" aria-hidden="true">{a.fichier.split('.').pop()}</div>
+          <div><strong>{a.livrable}</strong><span>{a.fichier}</span></div>
+          <span class="val">Valider</span>
         </div>
-        <span class="wait">En attente de votre validation</span>
       </div>
-    </div>
-  ))}
+    ))}
+  </div>
   <p class="note">Vous gardez la main : rien ne part sans votre validation.</p>
 </div>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-demo]').forEach((root) => {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const play = (p: HTMLElement | null) => { if (!p) return; p.classList.remove('play'); void p.offsetWidth; p.classList.add('play'); };
     const select = (t: HTMLButtonElement, focus = false) => {
       tabs.forEach((x) => {
         const on = x === t;
-        x.setAttribute('aria-selected', String(on));
-        x.tabIndex = on ? 0 : -1;
+        x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
         const p = document.getElementById(x.getAttribute('aria-controls')!);
-        if (p) p.hidden = !on;
+        if (p) { p.hidden = !on; if (on) play(p); }
       });
       if (focus) t.focus();
     };
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => select(t));
       t.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); select(tabs[(i + 1) % tabs.length], true); }
-        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); select(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select(tabs[(i + 1) % tabs.length], true); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select(tabs[(i - 1 + tabs.length) % tabs.length], true); }
       });
     });
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { play(root.querySelector('.pan:not([hidden])')); o.disconnect(); } }, { threshold: 0.4 }).observe(root);
   });
 </script>
 
 <style>
-  .demo { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); border: 1px solid var(--plan-line); background: var(--plan-2); }
-  .tabs { display: grid; align-content: start; border-right: 1px solid var(--plan-line); }
-  .tabs button { all: unset; box-sizing: border-box; cursor: pointer; padding: 20px 24px; border-bottom: 1px solid var(--plan-line); display: grid; gap: 4px; border-left: 3px solid transparent; }
-  .tabs button strong { color: #8fb3cc; font-weight: 600; font-size: 0.875rem; }
-  .tabs button span { color: var(--plan-text); font-size: 1.0625rem; line-height: 1.35; }
-  .tabs button:hover { background: rgba(255,255,255,.04); }
-  .tabs button[aria-selected='true'] { background: var(--plan); border-left-color: var(--orange); }
-  .tabs button[aria-selected='true'] span { color: #fff; font-weight: 560; }
-  .tabs button:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
-  .pan { padding: 24px 28px; grid-column: 2; grid-row: 1; display: grid; align-content: space-between; gap: 24px; }
-  .pan[hidden] { display: none; }
-  ol { list-style: none; counter-reset: e; display: grid; gap: 0; }
-  ol li { counter-increment: e; position: relative; padding: 11px 0 11px 44px; border-bottom: 1px dashed var(--plan-line); color: #fff; }
-  ol li::before { content: counter(e); position: absolute; left: 0; top: 9px; width: 28px; height: 28px; border: 1px solid #7fa6c2; border-radius: 50%; display: grid; place-items: center; font-size: 0.8125rem; font-weight: 600; color: #cfe0ec; }
-  .out { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; background: #fff; color: var(--ink); padding: 14px 18px; border-left: 3px solid var(--orange); }
-  .out .k { display: block; font-size: 0.8125rem; color: var(--ink-2); }
-  .out strong { color: var(--ink) !important; }
-  .wait { font-size: 0.875rem; font-weight: 600; color: var(--orange-ink); white-space: nowrap; }
-  .note { grid-column: 1 / -1; margin: 0; padding: 12px 24px; border-top: 1px solid var(--plan-line); font-size: 0.9375rem; color: var(--plan-text); }
-  @media (max-width: 820px) {
-    .demo { grid-template-columns: 1fr; }
-    .tabs { border-right: 0; }
-    .pan { grid-column: 1; grid-row: auto; padding: 20px; }
-  }
+  .demo { display: grid; gap: 22px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pills button { font: 520 0.95rem/1 var(--f); padding: 13px 20px; border: 1px solid #72809c; border-radius: 40px; color: #fff; background: transparent; cursor: pointer; transition: background-color .25s, color .25s, border-color .25s; }
+  .pills button:hover { border-color: #fff; }
+  .pills button[aria-selected='true'] { background: #fff; color: var(--plan); border-color: #fff; }
+  .screen { background: var(--plan-2); border: 1px solid var(--plan-line); border-radius: 16px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0,0,0,.55); }
+  .bar { display: flex; align-items: center; gap: 7px; padding: 12px 18px; border-bottom: 1px solid var(--plan-line); font: 500 0.68rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #8fa1c7; }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--plan-line); }
+  .bar i:first-child { background: var(--orange); }
+  .bar span { margin-left: 10px; }
+  .pan { padding: clamp(20px, 3vw, 32px); }
+  .who { margin: 0 0 6px; font: 500 0.7rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #ffb08f; }
+  .pan h3 { color: #fff; margin-bottom: 22px; font-size: clamp(1.3rem, 2vw, 1.7rem); }
+  ol { list-style: none; display: grid; }
+  li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px dashed var(--plan-line); color: #fff; }
+  .st { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #7f8fb3; position: relative; }
+  .st::after { content: ''; position: absolute; left: 6px; top: 3px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); }
+  :global(.js) .pan li { opacity: .3; }
+  .pan.play li { animation: lit .45s var(--ease) both; animation-delay: calc(var(--s) * .75s + .25s); }
+  .pan.play li .st { animation: done .45s var(--ease) both; animation-delay: calc(var(--s) * .75s + .55s); }
+  .pan.play li .st::after { animation: tick .35s var(--ease) both; animation-delay: calc(var(--s) * .75s + .7s); }
+  @keyframes lit { from { opacity: .3; } to { opacity: 1; } }
+  @keyframes done { to { background: var(--blue); border-color: var(--blue); } }
+  @keyframes tick { to { transform: rotate(45deg) scale(1); } }
+  .out { margin-top: 18px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; background: #fff; color: var(--ink); padding: 14px 16px; border-radius: 12px; }
+  :global(.js) .pan .out { opacity: 0; transform: translateY(14px); }
+  .pan.play .out { animation: outIn .7s var(--ease) both; animation-delay: calc(var(--s) * .75s + .5s); }
+  @keyframes outIn { to { opacity: 1; transform: none; } }
+  .file { width: 40px; height: 48px; border-radius: 6px; background: var(--blue-wash); color: var(--blue); display: grid; place-items: end center; padding-bottom: 6px; font: 600 0.62rem/1 var(--mono); text-transform: uppercase; clip-path: polygon(0 0, 72% 0, 100% 22%, 100% 100%, 0 100%); }
+  .out strong { display: block; color: var(--ink) !important; }
+  .out span { font: 500 0.75rem/1.3 var(--mono); color: var(--ink-2); }
+  .val { background: var(--blue); color: #fff !important; padding: 10px 16px; border-radius: 8px; font: 600 0.875rem/1 var(--f) !important; }
+  .pan.play .val { animation: pulse 1.6s ease-in-out infinite; animation-delay: calc(var(--s) * .75s + 1.3s); }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(24, 69, 220, .5); } 50% { box-shadow: 0 0 0 8px rgba(24, 69, 220, 0); } }
+  .note { margin: 0; font-size: .9375rem; color: var(--plan-text); }
+  @media (max-width: 520px) { .out { grid-template-columns: auto 1fr; } .val { grid-column: 1 / -1; text-align: center; } }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .pan li, :global(.js) .pan .out { opacity: 1; transform: none; } .pan li .st { background: var(--blue); border-color: var(--blue); } .pan li .st::after { transform: rotate(45deg) scale(1); } }
 </style>

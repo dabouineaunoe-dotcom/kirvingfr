@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
 import { site } from '../data/site';
+import { titre } from '../lib/titre';
 
 export async function getStaticPaths() {
   const posts = await getCollection('actualites');
@@ -35,7 +36,7 @@ const schema = [{
         <div>
           <nav aria-label="Fil d’Ariane" class="bc"><a href="/">Accueil</a> / <a href="/actualites/">Actualités</a></nav>
           <p class="meta data">{d.category}, {fmt}</p>
-          <h1>{d.title}</h1>
+          <h1 data-split set:html={titre(d.title)} />
           {d.description && <p class="lead">{d.description}</p>}
         </div>
         {d.cover && <Image src={d.cover} alt="" widths={[400, 720]} sizes="(max-width: 860px) 100vw, 360px" loading="eager" />}
@@ -48,7 +49,7 @@ const schema = [{
   {others.length > 0 && (
     <section class="sec-tight bg-paper">
       <div class="wrap">
-        <h2 class="oh">À lire aussi</h2>
+        <h2 class="oh">À lire <em>aussi</em></h2>
         <ul class="ol">
           {others.map((o) => (<li><a href={`/${o.id}/`}>{o.data.title}</a><span class="data muted small">{o.data.date.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}</span></li>))}
         </ul>
@@ -61,15 +62,15 @@ const schema = [{
 <style>
   .ah { padding-block: clamp(28px, 4vw, 44px) clamp(40px, 6vw, 72px); border-bottom: 1px solid var(--line); }
   .ah-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(32px, 5vw, 72px); align-items: end; }
-  .ah-grid :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--ink); }
+  .ah-grid :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; border: 0; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); }
   .bc { font-size: 0.875rem; color: var(--ink-2); margin-bottom: clamp(28px, 5vw, 56px); }
   .bc a { color: inherit; text-decoration: none; } .bc a:hover { text-decoration: underline; }
   .meta { color: var(--orange-ink); font-weight: 600; margin-bottom: 14px; }
   h1 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 20px; }
   .body { padding-block: clamp(40px, 6vw, 80px); }
   .oh { font-size: 1.5rem; margin-bottom: 20px; }
-  .ol { list-style: none; border-top: 1px solid var(--ink); }
+  .ol { list-style: none; border-top: 1px solid var(--line); }
   .ol li { display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .ol a { color: var(--ink); font-weight: 600; text-decoration: none; } .ol a:hover { color: var(--orange-ink); }
+  .ol a { color: var(--ink); font-weight: 600; text-decoration: none; } .ol a:hover { color: var(--blue); }
   @media (max-width: 860px) { .ah-grid { grid-template-columns: 1fr; } .ah-grid :global(img) { max-width: 420px; } }
 </style>

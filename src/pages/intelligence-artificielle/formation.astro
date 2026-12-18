@@ -30,7 +30,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Course', name: 'Fo
   <section class="sec">
     <div class="wrap constat">
       <div>
-        <h2>L’IA est déjà dans vos équipes. La question est ce qu’elles en font.</h2>
+        <h2>L’IA est déjà dans vos équipes. La question est ce qu’elles <em>en font.</em></h2>
         <p>Neuf entreprises sur dix utilisent régulièrement l’IA. À peine plus d’un tiers en tirent un effet mesurable sur leur résultat. L’écart ne vient pas des outils, qui sont les mêmes pour tous : il vient de l’usage.</p>
         <p>Une équipe formée sait quoi confier à l’IA, comment vérifier ce qu’elle rend, et où s’arrêter.</p>
       </div>
@@ -48,7 +48,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Course', name: 'Fo
   <section class="sec bg-paper">
     <div class="wrap">
       <div class="cote"></div>
-      <div class="sec-head"><h2>Pas de catalogue : une formation construite pour votre équipe.</h2><p>Une journée n’apprend pas la même chose à un bureau d’études et à un service RH. Chaque formation suit quatre étapes.</p></div>
+      <div class="sec-head"><h2>Pas de catalogue : une formation construite pour <em>votre équipe.</em></h2><p>Une journée n’apprend pas la même chose à un bureau d’études et à un service RH. Chaque formation suit quatre étapes.</p></div>
       <ol class="steps">{etapes.map((e, i) => (<li><span class="data">{i + 1}</span><h3>{e[0]}</h3><p>{e[1]}</p></li>))}</ol>
     </div>
   </section>
@@ -56,7 +56,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Course', name: 'Fo
   <section class="sec">
     <div class="wrap">
       <div class="cote"></div>
-      <div class="sec-head"><h2>Un accompagnement pragmatique, au rythme de vos équipes.</h2><p>Les modalités s’adaptent à votre organisation, pas l’inverse.</p></div>
+      <div class="sec-head"><h2>Un accompagnement pragmatique, au rythme de <em>vos équipes.</em></h2><p>Les modalités s’adaptent à votre organisation, pas l’inverse.</p></div>
       <div class="grid-4">{modal.map((m) => (<div class="item"><h3>{m[0]}</h3><p>{m[1]}</p></div>))}</div>
     </div>
   </section>
@@ -64,7 +64,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Course', name: 'Fo
   <section class="sec bg-paper">
     <div class="wrap outils">
       <div>
-        <h2>Claude est toujours au programme. Les autres IA aussi, si vous en avez besoin.</h2>
+        <h2>Claude est toujours au programme. Les autres IA aussi, si vous en <em>avez besoin.</em></h2>
         <p>Claude, le modèle d’Anthropic, est celui que nous déployons chez nos clients : ce que vos équipes apprennent en salle est ce qu’elles retrouvent ensuite dans leurs outils. Si elles travaillent déjà avec une autre IA, nous l’intégrons à la formation.</p>
       </div>
       <table class="nomen">
@@ -82,7 +82,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Course', name: 'Fo
 
   <section class="sec bg-plan">
     <div class="wrap">
-      <div class="sec-head"><h2>Vos équipes sont formées. Nous construisons la suite.</h2><p>La formation rend vos équipes autonomes. Quand un cas d’usage demande du développement (connexion à votre ERP, votre GED ou votre PLM, agents supervisés, interface sécurisée), nos ingénieurs prennent en charge le déploiement de bout en bout.</p></div>
+      <div class="sec-head"><h2>Vos équipes sont formées. Nous construisons <em>la suite.</em></h2><p>La formation rend vos équipes autonomes. Quand un cas d’usage demande du développement (connexion à votre ERP, votre GED ou votre PLM, agents supervisés, interface sécurisée), nos ingénieurs prennent en charge le déploiement de bout en bout.</p></div>
       <div class="btn-row"><a class="btn btn-ghost" href="/intelligence-artificielle/ia-souveraine/">La voie souveraine</a><a class="btn btn-ghost" href="/intelligence-artificielle/claude/">La voie Claude</a></div>
     </div>
   </section>
@@ -99,7 +99,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Course', name: 'Fo
   .bars dt { color: var(--ink-2); }
   .bars dd { margin: 0; font-size: 1.75rem; font-weight: 620; }
   .bars div::after { content: ''; grid-column: 1 / -1; height: 10px; background: linear-gradient(to right, var(--blue) var(--v), var(--line-soft) var(--v)); }
-  .steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
   .steps li { padding: 20px 24px 4px; border-left: 1px solid var(--line); }
   .steps li:first-child { border-left: 0; padding-left: 0; }
   .steps span { font-size: 1.5rem; font-weight: 620; color: var(--blue-ink); }

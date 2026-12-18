@@ -3,20 +3,23 @@ import { temoignages } from '../data/site';
 ---
 <div class="tm">
   {temoignages.map((t, i) => (
-    <figure class:list={{ big: i === 0 }}>
-      <blockquote><p>{t.texte}</p></blockquote>
-      <figcaption><strong>{t.nom}</strong><span>{t.role}</span></figcaption>
+    <figure class:list={['rv', { big: i === 0 }]} style={`--d:${i}`}>
+      <blockquote><p>{i === 0 ? <><span class="q" aria-hidden="true">“</span>{t.texte}</> : t.texte}</p></blockquote>
+      <figcaption><span class="av" aria-hidden="true">{t.nom.split(' ').map((x) => x[0]).slice(0, 2).join('')}</span><span><strong>{t.nom}</strong><span>{t.role}</span></span></figcaption>
     </figure>
   ))}
 </div>
 <style>
-  .tm { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0 clamp(32px, 5vw, 72px); }
-  figure { margin: 0; border-top: 1px solid var(--line); padding-block: 28px; display: grid; gap: 18px; align-content: start; }
-  figure.big { grid-row: span 2; border-top: 2px solid var(--ink); }
+  .tm { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px clamp(32px, 5vw, 72px); }
+  figure { margin: 0; border-top: 1px solid var(--line); padding-block: 28px; display: grid; gap: 22px; align-content: start; }
+  figure.big { grid-row: span 2; border-top: 0; padding-top: 0; }
   blockquote { margin: 0; }
   blockquote p { color: var(--ink-2); }
-  .big blockquote p { font-size: clamp(1.25rem, 2.1vw, 1.7rem); line-height: 1.36; color: var(--ink); font-variation-settings: 'wdth' 104; letter-spacing: -0.008em; }
-  figcaption { display: grid; font-size: 0.9375rem; }
-  figcaption span { color: var(--ink-2); }
+  .big blockquote p { font-family: var(--serif); font-style: italic; font-size: clamp(1.6rem, 2.8vw, 2.5rem); line-height: 1.18; color: var(--ink); letter-spacing: -0.01em; }
+  .q { display: block; font-size: 5rem; line-height: .6; color: var(--orange); height: .45em; }
+  figcaption { display: flex; align-items: center; gap: 14px; font-size: 0.9375rem; }
+  figcaption > span:last-child { display: grid; }
+  figcaption span span { color: var(--ink-2); }
+  .av { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--blue-wash); color: var(--blue); display: grid; place-items: center; font: 500 .8rem/1 var(--mono); }
   @media (max-width: 820px) { .tm { grid-template-columns: 1fr; } }
 </style>

@@ -38,7 +38,7 @@ const schema = [
   <section class="sec">
     <div class="wrap grid-2 deux">
       <div>
-        <h2>Le PLM : tout le cycle de vie du produit</h2>
+        <h2>Le PLM : tout le cycle de vie <em>du produit</em></h2>
         <p>Le PLM (Product Lifecycle Management) gère l’ensemble du cycle de vie d’un produit, depuis la conception jusqu’à la fabrication, la maintenance et la fin de vie. Il devient le référentiel unique, garant de l’intégrité des données produit.</p>
         <ul class="ticks">
           <li>Centraliser les données produits : plans, modèles 3D, nomenclatures</li>
@@ -49,7 +49,7 @@ const schema = [
         </ul>
       </div>
       <div>
-        <h2>La GED : chaque document à sa place</h2>
+        <h2>La GED : chaque document à <em>sa place</em></h2>
         <p>La GED (Gestion Électronique des Documents) organise, classe et sécurise tous les documents de l’entreprise. Associée au PLM, elle donne une gestion documentaire homogène, fiable et maîtrisée.</p>
         <ul class="ticks">
           <li>Un stockage centralisé et structuré</li>
@@ -64,7 +64,7 @@ const schema = [
   <section class="sec bg-paper">
     <div class="wrap">
       <div class="cote"></div>
-      <div class="sec-head"><h2>Ce que nous prenons en charge</h2><p>Choisir un PLM, c’est aussi choisir un partenaire. Nous intervenons de l’analyse du besoin jusqu’au support, avec les mêmes interlocuteurs.</p></div>
+      <div class="sec-head"><h2>Ce que nous prenons <em>en charge</em></h2><p>Choisir un PLM, c’est aussi choisir un partenaire. Nous intervenons de l’analyse du besoin jusqu’au support, avec les mêmes interlocuteurs.</p></div>
       <div class="grid-3">{prestations.map((p) => (<div class="item"><h3>{p[0]}</h3><p>{p[1]}</p></div>))}</div>
     </div>
   </section>
@@ -72,7 +72,7 @@ const schema = [
   <section class="sec">
     <div class="wrap si">
       <div>
-        <h2>Une chaîne numérique continue</h2>
+        <h2>Une chaîne <em>numérique continue</em></h2>
         <p class="lead">PLM et GED s’intègrent au système d’information de l’entreprise en communiquant avec les systèmes existants. Cette intégration évite les ressaisies et améliore la cohérence globale des données.</p>
         <p>Kirving a mis en œuvre de nombreuses passerelles de communication avec les ERP de ses clients. Quand aucun connecteur standard ne suffit, notre <a href="/developpement-dapplications/">pôle de développement</a> le construit.</p>
       </div>
@@ -89,7 +89,7 @@ const schema = [
   <section class="sec bg-plan">
     <div class="wrap grid-2">
       <div>
-        <h2>Visiativ PLM, la continuité d’Audros</h2>
+        <h2>Visiativ PLM, la <em>continuité d’Audros</em></h2>
         <p class="lead">Visiativ PLM est l’évolution de la suite logicielle Audros, dont l’éditeur lyonnais Visiativ a fait l’acquisition en 2018 pour enrichir son offre dans le domaine du PLM.</p>
         <p>Cette continuité garantit aux clients existants la pérennité de leur solution, tout en bénéficiant des innovations du groupe. En tant qu’intégrateur de la suite et partenaire privilégié de l’éditeur, Kirving est un acteur majeur de l’écosystème Visiativ PLM.</p>
       </div>
@@ -106,7 +106,7 @@ const schema = [
   <section class="sec">
     <div class="wrap">
       <div class="cote"></div>
-      <div class="sec-head"><h2>Ils gèrent leurs données techniques avec nous</h2><p>Trois retours d’expérience publiés par nos clients.</p></div>
+      <div class="sec-head"><h2>Ils gèrent leurs données techniques <em>avec nous</em></h2><p>Trois retours d’expérience publiés par nos clients.</p></div>
       <div class="grid-3">
         <a class="ref" href="/temoignage-client-raydiall/"><h3>Raydiall Automotive</h3><p>« L’ensemble des objectifs a été atteint dans le respect des délais et du planning défini. »</p><span class="small muted">Yannick Gay, Serial Product Department Manager</span></a>
         <a class="ref" href="/le-plm-chez-cobham-slip-rings-la-polyvalence-de-la-solution-audros/"><h3>Everaxis</h3><p>« Nous avons un lien CAO, Audros, ERP qui fonctionne parfaitement, et qui facilite le travail de nos collaborateurs. »</p><span class="small muted">Gilles Gautier, responsable IT, et Anais Favrat, chef de projet R&D</span></a>
@@ -117,7 +117,7 @@ const schema = [
 
   <section class="sec bg-paper">
     <div class="wrap faqw">
-      <h2>Questions fréquentes sur le PLM et la GED</h2>
+      <h2>Questions fréquentes sur le PLM et <em>la GED</em></h2>
       <Faq items={faq} />
     </div>
   </section>
@@ -136,9 +136,9 @@ const schema = [
   .chain text { text-anchor: middle; font: 500 14px var(--f); fill: var(--ink); }
   .chain .ct { fill: #fff; font-weight: 640; font-size: 17px; } .chain .cs { fill: #d6e8f5; font-size: 12.5px; }
   .vis { align-content: center; font-size: 1.125rem; }
-  .ref { display: grid; gap: 10px; align-content: start; border-top: 2px solid var(--ink); padding-top: 16px; text-decoration: none; color: inherit; }
+  .ref { display: grid; gap: 10px; align-content: start; border-top: 1px solid var(--line); padding-top: 16px; text-decoration: none; color: inherit; }
   .ref p { margin: 0; font-size: 1.125rem; line-height: 1.45; }
-  .ref:hover { border-top-color: var(--orange); } .ref:hover h3 { color: var(--orange-ink); }
+  .ref:hover { border-top-color: var(--orange); } .ref:hover h3 { color: var(--blue); }
   .faqw { max-width: 980px; }
   .faqw h2 { margin-bottom: 32px; }
   @media (max-width: 860px) { .si { grid-template-columns: 1fr; } }

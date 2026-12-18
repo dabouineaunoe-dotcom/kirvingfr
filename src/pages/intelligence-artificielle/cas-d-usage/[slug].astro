@@ -18,11 +18,11 @@ const crumbs = [{ label: 'Intelligence artificielle', href: '/intelligence-artif
   <section class="sec">
     <div class="wrap pb">
       <div>
-        <h2>Le problème, concrètement</h2>
+        <h2>Le problème, <em>concrètement</em></h2>
         <ul class="pbs">{c.problemes.map((p) => <li>{p}</li>)}</ul>
       </div>
       <div>
-        <h2>Ce que nous mettons en place</h2>
+        <h2>Ce que nous mettons <em>en place</em></h2>
         <ul class="sols">{c.solutions.map((s) => <li>{s}</li>)}</ul>
       </div>
     </div>
@@ -31,7 +31,7 @@ const crumbs = [{ label: 'Intelligence artificielle', href: '/intelligence-artif
   <section class="sec bg-plan">
     <div class="wrap">
       <div class="cote"></div>
-      <div class="sec-head"><h2>Une exécution, du signal au livrable</h2><p>Voici ce qui se passe quand la situation se présente : chaque étape s’exécute sur vos données, et le résultat arrive dans les outils que vos équipes utilisent déjà.</p></div>
+      <div class="sec-head"><h2>Une exécution, du signal <em>au livrable</em></h2><p>Voici ce qui se passe quand la situation se présente : chaque étape s’exécute sur vos données, et le résultat arrive dans les outils que vos équipes utilisent déjà.</p></div>
       <ol class="flow">
         <li><span>Ce qui déclenche</span><h3>{c.exec.declencheur[0]}</h3><p>{c.exec.declencheur[1]}</p></li>
         <li><span>Ce qui se passe</span><h3>{c.exec.traitement[0]}</h3><p>{c.exec.traitement[1]}</p></li>
@@ -53,7 +53,7 @@ const crumbs = [{ label: 'Intelligence artificielle', href: '/intelligence-artif
   <section class="sec">
     <div class="wrap">
       <div class="cote"></div>
-      <div class="sec-head"><h2>Les capacités sur lesquelles ce cas repose</h2><p>Ce cas d’usage se construit avec Claude, le modèle d’Anthropic, ou sur une solution souveraine hébergée en France. Ce sont aussi les capacités que vos équipes apprennent à utiliser <a href="/intelligence-artificielle/formation/">en formation</a>.</p></div>
+      <div class="sec-head"><h2>Les capacités sur lesquelles ce <em>cas repose</em></h2><p>Ce cas d’usage se construit avec Claude, le modèle d’Anthropic, ou sur une solution souveraine hébergée en France. Ce sont aussi les capacités que vos équipes apprennent à utiliser <a href="/intelligence-artificielle/formation/">en formation</a>.</p></div>
       <div class="grid-3">{c.capacites.map((k) => (<div class="item"><h3>{k[0]}</h3><p>{k[1]}</p></div>))}</div>
     </div>
   </section>
@@ -61,11 +61,11 @@ const crumbs = [{ label: 'Intelligence artificielle', href: '/intelligence-artif
   <section class="sec bg-paper">
     <div class="wrap pb">
       <div>
-        <h2>Ce que vous y gagnez</h2>
+        <h2>Ce que vous <em>y gagnez</em></h2>
         <ul class="ticks big">{c.benefices.map((b) => <li>{b}</li>)}</ul>
       </div>
       <div>
-        <h2>Comment on y arrive</h2>
+        <h2>Comment on <em>y arrive</em></h2>
         <p>Ce cas d’usage se construit comme les autres : un cadrage court pour valider l’intérêt et les critères de réussite, un prototype sur vos vraies données, puis la mise en production si les résultats sont là. Les délais sont fixés au cadrage, selon le cas d’usage et l’infrastructure.</p>
         <p class="small muted">Les ordres de grandeur cités viennent de périmètres comparables. Les vôtres sont chiffrés avec vos équipes pendant le cadrage, avant tout développement.</p>
         <p><a class="link" href="/methode/">Voir notre méthode</a></p>
@@ -74,14 +74,14 @@ const crumbs = [{ label: 'Intelligence artificielle', href: '/intelligence-artif
   </section>
 
   <section class="sec">
-    <div class="wrap"><h2 class="autres">Autres cas d’usage</h2><CasListe exclude={c.slug} /></div>
+    <div class="wrap"><h2 class="autres">Autres cas <em>d’usage</em></h2><CasListe exclude={c.slug} /></div>
   </section>
   <Cta />
 </Base>
 <style>
   .pb { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 96px); }
   .pb h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-bottom: 24px; }
-  .pbs, .sols { list-style: none; border-top: 1px solid var(--ink); }
+  .pbs, .sols { list-style: none; border-top: 1px solid var(--line); }
   .pbs li, .sols li { padding: 16px 0; border-bottom: 1px solid var(--line); }
   .pbs li { color: var(--ink-2); }
   .sols li { padding-left: 26px; position: relative; }
@@ -93,7 +93,7 @@ const crumbs = [{ label: 'Intelligence artificielle', href: '/intelligence-artif
   .flow span { font-size: 0.8125rem; font-weight: 600; color: #8fb3cc; }
   .flow h3 { margin: 6px 0 8px; font-size: 1.2rem; }
   .flow p { margin: 0; }
-  .run { background: #fff; color: var(--ink); }
+  .run { background: #fff; color: var(--ink); border-radius: 16px; overflow: hidden; }
   .run-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 12px 22px; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
   .run-h strong { color: var(--ink) !important; } .run-h span { color: var(--ok); font-weight: 600; }
   .run-b { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); }

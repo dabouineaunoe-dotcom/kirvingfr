@@ -1,0 +1,126 @@
+---
+import { Image } from 'astro:assets';
+import industrie from '../assets/carrousel/industrie.webp';
+import donnees from '../assets/carrousel/Environnement-industriel.webp';
+import numerique from '../assets/carrousel/Innovation-industriel.webp';
+import collectif from '../assets/carrousel/Ekiden-Grenoble-2026.jpg';
+// Les quatre diapositives du carrousel de kirving.fr, avec leurs titres d'origine
+const slides = [
+  { img: donnees, fig: 'Données techniques', titre: 'Vos données techniques, enfin maîtrisées', href: '/integration-plm-ged/', alt: 'Pièces mécaniques usinées posées sur des plans techniques' },
+  { img: industrie, fig: 'Industrie et IA', titre: 'L’industrie de demain, entre intelligence humaine et artificielle', href: '/intelligence-artificielle/', alt: 'Ligne de production industrielle automatisée' },
+  { img: numerique, fig: 'Applications métier', titre: 'Le numérique au service de l’industrie', href: '/developpement-dapplications/', alt: 'Atelier de fabrication équipé de machines automatisées' },
+  { img: collectif, fig: 'L’équipe', titre: 'L’engagement et le sens du collectif', href: '/a-propos/', alt: 'Départ de l’Ekiden de Grenoble 2026, auquel l’équipe Kirving a participé' },
+];
+---
+<figure class="car" data-car aria-roledescription="carrousel" aria-label="Kirving en images">
+  <div class="frame">
+    {slides.map((s, i) => (
+      <a class:list={['slide', { on: i === 0 }]} href={s.href} aria-hidden={i !== 0 ? 'true' : undefined} tabindex={i !== 0 ? -1 : undefined} aria-label={`${s.titre} : en savoir plus`}>
+        <Image src={s.img} alt={s.alt} widths={[560, 900, 1300]} sizes="(max-width: 960px) 92vw, 48vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+        <span class="cap"><span class="cap-t">{s.titre}</span><span class="cap-go" aria-hidden="true">↗</span></span>
+      </a>
+    ))}
+    <svg class="marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M3 9V3h6M91 3h6v6M97 91v6h-6M9 97H3v-6" />
+    </svg>
+    <svg class="target" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="44" /><circle cx="60" cy="60" r="28" class="d" />
+      <path d="M60 4v24M60 92v24M4 60h24M92 60h24" /><circle cx="60" cy="60" r="3" class="c" />
+    </svg>
+  </div>
+  <figcaption>
+    <span class="fig"><b>FIG.&nbsp;<span data-n>01</span></b>&nbsp;&nbsp;/&nbsp;&nbsp;<span data-f>{slides[0].fig}</span></span>
+    <span class="ctrl">
+      <span class="dots" role="group" aria-label="Choisir une image">
+        {slides.map((s, i) => (<button type="button" aria-label={`Image ${i + 1} : ${s.fig}`} aria-current={i === 0 ? 'true' : undefined}><i></i></button>))}
+      </span>
+      <button type="button" class="pause" aria-label="Mettre le défilement en pause" aria-pressed="false"><i></i><i></i></button>
+    </span>
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-car]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLAnchorElement>('.slide')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dots button')];
+    const pause = root.querySelector<HTMLButtonElement>('.pause')!;
+    const figs = dots.map((d) => d.getAttribute('aria-label')!.split(' : ')[1]);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0; let timer = 0; let paused = reduce; let hover = false;
+    const DUR = 6500;
+    root.style.setProperty('--dur', `${DUR}ms`);
+    const go = (n: number) => {
+      const prev = cur; cur = (n + slides.length) % slides.length;
+      if (prev === cur) return;
+      slides.forEach((s, i) => {
+        s.classList.toggle('on', i === cur); s.classList.toggle('off', i === prev);
+        if (i === cur) { s.removeAttribute('aria-hidden'); s.removeAttribute('tabindex'); }
+        else { s.setAttribute('aria-hidden', 'true'); s.tabIndex = -1; }
+      });
+      dots.forEach((d, i) => d.toggleAttribute('aria-current', i === cur));
+      root.querySelector('[data-n]')!.textContent = String(cur + 1).padStart(2, '0');
+      root.querySelector('[data-f]')!.textContent = figs[cur];
+      schedule();
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      root.classList.remove('run'); void root.offsetWidth;
+      if (paused || hover) return;
+      root.classList.add('run');
+      timer = window.setTimeout(() => go(cur + 1), DUR);
+    };
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    pause.addEventListener('click', () => {
+      paused = !paused; pause.setAttribute('aria-pressed', String(paused));
+      pause.setAttribute('aria-label', paused ? 'Reprendre le défilement' : 'Mettre le défilement en pause');
+      schedule();
+    });
+    if (reduce) { pause.setAttribute('aria-pressed', 'true'); pause.setAttribute('aria-label', 'Reprendre le défilement'); }
+    root.addEventListener('mouseenter', () => { hover = true; schedule(); });
+    root.addEventListener('mouseleave', () => { hover = false; schedule(); });
+    root.addEventListener('focusin', () => { hover = true; schedule(); });
+    root.addEventListener('focusout', () => { hover = false; schedule(); });
+    document.addEventListener('visibilitychange', () => { hover = document.hidden; schedule(); });
+    schedule();
+  });
+</script>
+
+<style>
+  .car { margin: 0; position: relative; }
+  .frame { position: relative; aspect-ratio: 5 / 4.4; border-radius: 18px; overflow: hidden; background: var(--plan); isolation: isolate; box-shadow: 0 40px 80px -50px rgba(16, 30, 59, .55); animation: frameIn 1.3s var(--ease) .15s both; }
+  @keyframes frameIn { from { clip-path: inset(0 0 100% 0 round 18px); } to { clip-path: inset(0 0 0 0 round 18px); } }
+  .slide { position: absolute; inset: 0; display: block; color: #fff; text-decoration: none; clip-path: inset(0 0 0 100%); z-index: 1; transition: clip-path 1.1s var(--ease); }
+  .slide.on { clip-path: inset(0 0 0 0); z-index: 2; }
+  .slide.off { clip-path: inset(0 0 0 0); z-index: 1; transition: none; }
+  .slide :global(img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); transition: transform 1.4s var(--ease); }
+  .slide.on :global(img) { transform: scale(1.02); animation: kb calc(var(--dur, 6500ms) + 1400ms) linear both; }
+  @keyframes kb { from { transform: scale(1.14) translateX(1.5%); } to { transform: scale(1.02) translateX(0); } }
+  .slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,30,59,0) 45%, rgba(16,30,59,.78) 100%); }
+  .cap { position: absolute; left: clamp(18px, 3vw, 34px); right: clamp(18px, 3vw, 34px); bottom: clamp(18px, 3vw, 30px); z-index: 2; display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+  .cap-t { font-size: clamp(1.3rem, 2.1vw, 2rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 520; max-width: 22ch; transform: translateY(24px); opacity: 0; transition: transform .9s var(--ease) .35s, opacity .9s var(--ease) .35s; }
+  .slide.on .cap-t { transform: none; opacity: 1; }
+  .cap-go { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--blue); display: grid; place-items: center; font-size: 1.2rem; transition: transform .35s var(--ease), background-color .25s; }
+  .slide:hover .cap-go { transform: rotate(45deg); background: var(--orange); color: #fff; }
+  .marks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; fill: none; stroke: rgba(255,255,255,.85); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .marks path { vector-effect: non-scaling-stroke; }
+  .target { position: absolute; z-index: 3; top: 6%; right: 6%; width: clamp(64px, 9vw, 112px); pointer-events: none; fill: none; stroke: rgba(255,255,255,.75); stroke-width: 1; animation: spin 40s linear infinite; }
+  .target .d { stroke-dasharray: 3 5; stroke: var(--orange); }
+  .target .c { fill: var(--orange); stroke: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  figcaption { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 16px; font: 500 0.7rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #415275; }
+  figcaption b { color: var(--blue); font-weight: 500; }
+  .ctrl { display: flex; align-items: center; gap: 14px; }
+  .dots { display: flex; gap: 8px; }
+  .dots button { all: unset; cursor: pointer; width: clamp(28px, 4vw, 48px); height: 20px; display: flex; align-items: center; }
+  .dots i { position: relative; display: block; width: 100%; height: 2px; background: var(--line); overflow: hidden; border-radius: 2px; }
+  .dots i::after { content: ''; position: absolute; inset: 0; background: var(--blue); transform: scaleX(0); transform-origin: left; }
+  .dots button[aria-current] i::after { transform: scaleX(1); }
+  :global(.run) .dots button[aria-current] i::after { animation: prog var(--dur, 6500ms) linear both; }
+  @keyframes prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .dots button:focus-visible, .pause:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .pause { all: unset; cursor: pointer; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 50%; display: flex; justify-content: center; align-items: center; gap: 3px; }
+  .pause i { width: 2px; height: 10px; background: var(--ink); }
+  .pause[aria-pressed='true'] i:first-child { width: 0; height: 0; background: none; border-left: 8px solid var(--ink); border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 2px; }
+  .pause[aria-pressed='true'] i:last-child { display: none; }
+  @media (max-width: 560px) { .fig { max-width: 50%; } .frame { aspect-ratio: 4 / 4.2; } }
+</style>

@@ -22,7 +22,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'S
     <div class="wrap">
       <div class="cote"></div>
       <div class="sec-head">
-        <h2>Quatre portes d’entrée</h2>
+        <h2>Quatre portes <em>d’entrée</em></h2>
         <p>Vous arrivez avec une tâche à automatiser, une contrainte sur vos données, un outil déjà choisi ou une équipe à former. Chaque entrée mène à la même méthode.</p>
       </div>
       <div class="portes">
@@ -38,7 +38,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'S
     <div class="wrap">
       <div class="cote"></div>
       <div class="sec-head">
-        <h2>Des tâches complètes, pas seulement des réponses.</h2>
+        <h2>Des tâches complètes, pas seulement <em>des réponses.</em></h2>
         <p>Un assistant répond quand on l’interroge. Un agent reçoit un objectif, choisit ses outils, enchaîne les étapes et vous rend un travail fini, que vous validez.</p>
       </div>
       <AgentDemo />
@@ -49,7 +49,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'S
     <div class="wrap">
       <div class="cote"></div>
       <div class="sec-head">
-        <h2>Voici ce que l’IA change, métier par métier.</h2>
+        <h2>Voici ce que l’IA change, métier <em>par métier.</em></h2>
         <p>Selon le besoin, nous mettons en place un assistant qui répond sur vos documents, une automatisation de processus ou un agent qui agit pour vous.</p>
       </div>
       <CasListe />
@@ -60,7 +60,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'S
     <div class="wrap">
       <div class="cote"></div>
       <div class="sec-head">
-        <h2>Souverain ou Claude : comment choisir</h2>
+        <h2>Souverain ou Claude : <em>comment choisir</em></h2>
         <p>La réponse dépend des données concernées, pas d’une préférence technique. Voici ce qui distingue les deux voies.</p>
       </div>
       <Voies />
@@ -71,7 +71,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'S
     <div class="wrap">
       <div class="cote"></div>
       <div class="sec-head">
-        <h2>Vos données techniques, nous les connaissons depuis quinze ans.</h2>
+        <h2>Vos données techniques, nous les connaissons depuis <em>quinze ans.</em></h2>
         <p>PLM, nomenclatures, plans, procédures qualité : nous parlons déjà la langue de vos équipes. Sans données fiables, aucun modèle ne tient ses promesses. Or les données, c’est notre terrain.</p>
       </div>
       <Methode />
@@ -81,11 +81,11 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'S
   <Cta title="Dites-nous quelle tâche automatiser, ou qui former." text="Quelques lignes suffisent : la tâche qui vous fait perdre du temps, ou les métiers à former et leur niveau avec l’IA. Réponse sous 24 h, par une personne de l’équipe qui connaît le sujet." primary={{ label: 'Écrire à l’équipe', href: '/contact/?sujet=ia' }} />
 </Base>
 <style>
-  .portes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--line); }
-  .portes a { display: grid; gap: 12px; align-content: start; padding: 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .portes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .portes a { display: grid; gap: 12px; align-content: start; padding: 32px; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); text-decoration: none; color: inherit; transition: transform .45s var(--ease), box-shadow .45s; }
   .portes h3 { font-size: 1.5rem; }
   .portes p { color: var(--ink-2); margin: 0; max-width: 52ch; }
   .portes .link { justify-self: start; }
-  .portes a:hover { background: var(--blue-wash); }
+  .portes a:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px var(--blue), 0 30px 50px -30px rgba(24,69,220,.4); }
   @media (max-width: 720px) { .portes { grid-template-columns: 1fr; } }
 </style>

@@ -48,13 +48,13 @@ const fmt = (d: Date) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 
   .filtres button { font: inherit; font-size: 0.9375rem; font-weight: 520; padding: 8px 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 4px; cursor: pointer; }
   .filtres button:hover { border-color: var(--ink); }
   .filtres button[aria-pressed='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .liste { list-style: none; border-top: 1px solid var(--ink); }
+  .liste { list-style: none; border-top: 1px solid var(--line); }
   .liste li[hidden] { display: none; }
   .liste a { display: grid; grid-template-columns: 148px 1fr; gap: clamp(20px, 3vw, 40px); align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
   .liste :global(img) { width: 148px; height: 148px; object-fit: cover; border: 1px solid var(--line); }
   .meta { color: var(--orange-ink); font-weight: 600; }
   .liste h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); margin: 6px 0 8px; }
   .liste p { margin: 0; color: var(--ink-2); max-width: 70ch; }
-  .liste a:hover h2 { color: var(--orange-ink); }
+  .liste a:hover h2 { color: var(--blue); }
   @media (max-width: 560px) { .liste a { grid-template-columns: 84px 1fr; align-items: start; } .liste :global(img) { width: 84px; height: 84px; } .liste p { display: none; } }
 </style>

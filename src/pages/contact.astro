@@ -39,7 +39,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url:
         <p class="ok" role="status" hidden>Message envoyé. Nous revenons vers vous sous 24 h.</p>
       </form>
       <aside>
-        <h2>Nous joindre directement</h2>
+        <h2>Nous joindre <em>directement</em></h2>
         <dl>
           <div><dt>Téléphone</dt><dd><a href={site.phoneHref} class="data">{site.phone}</a></dd></div>
           <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
@@ -100,7 +100,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url:
   .err { margin: 0; color: #a3261a; font-weight: 600; }
   .ok { margin: 0; color: var(--ok); font-weight: 600; }
   aside h2 { font-size: 1.5rem; margin-bottom: 16px; }
-  aside dl { margin: 0; border-top: 1px solid var(--ink); }
+  aside dl { margin: 0; border-top: 1px solid var(--line); }
   aside dl div { padding: 14px 0; border-bottom: 1px solid var(--line); }
   aside dt { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); margin-bottom: 2px; }
   aside dd { margin: 0; }
