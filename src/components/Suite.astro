@@ -1,6 +1,7 @@
 ---
 interface Props { items: { t: string; d: string; h: string }[]; title?: string }
-const { items, title = 'Pour aller plus loin' } = Astro.props;
+import { dict, langOf } from '../i18n';
+const { items, title = dict(langOf(Astro.url.pathname), 'common').suiteTitle } = Astro.props;
 ---
 <section class="sec-tight bg-paper">
   <div class="wrap">

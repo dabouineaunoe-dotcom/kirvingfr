@@ -1,43 +1,65 @@
 ---
 import { site } from '../data/site';
+import { dict, lp, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = dict(lang, 'common');
+const f = c.footer;
 const year = new Date().getFullYear();
 ---
 <footer class="ft">
   <div class="wrap">
     <div class="ft-grid">
       <div>
-        <h2>Offre</h2>
+        <h2>{f.offer}</h2>
         <ul>
-          <li><a href="/integration-plm-ged/">Intégration PLM et GED</a></li>
-          <li><a href="/developpement-dapplications/">Applications métier</a></li>
-          <li><a href="/intelligence-artificielle/">Intelligence artificielle</a></li>
-          <li><a href="/kad4all/">KAD4ALL</a></li>
-          <li><a href="/methode/">Méthode</a></li>
+          <li><a href={lp(lang, '/integration-plm-ged/')}>{f.plm}</a></li>
+          <li><a href={lp(lang, '/developpement-dapplications/')}>{f.apps}</a></li>
+          <li><a href={lp(lang, '/intelligence-artificielle/')}>{f.ia}</a></li>
+          <li><a href={lp(lang, '/kad4all/')}>KAD4ALL</a></li>
+          <li><a href={lp(lang, '/methode/')}>{f.method}</a></li>
         </ul>
       </div>
       <div>
-        <h2>Entreprise</h2>
+        <h2>{f.company}</h2>
         <ul>
-          <li><a href="/a-propos/">À propos</a></li>
-          <li><a href="/references/">Références</a></li>
-          <li><a href="/actualites/">Actualités</a></li>
-          <li><a href={site.support}>Support client</a></li>
+          <li><a href={lp(lang, '/a-propos/')}>{f.about}</a></li>
+          <li><a href={lp(lang, '/references/')}>{f.refs}</a></li>
+          <li><a href={lp(lang, '/actualites/')}>{f.news}</a></li>
+          <li><a href={site.support}>{c.support}</a></li>
           <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
       <div>
-        <h2>Contact</h2>
+        <h2>{f.contact}</h2>
         <address>{site.address.line1}<br />{site.address.line2}<br />{site.address.zip} {site.address.city}</address>
         <p><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
       </div>
     </div>
     <div class="ft-word rv" aria-hidden="true"><span>KIRVING</span></div>
     <div class="legal">
-      <span>© {year} Kirving · Grenoble, France · SARL au capital de 10 000 €, RCS Grenoble 752 478 560</span>
-      <span><a href="/mentions-legales/">Mentions légales</a><a href="/politique-de-confidentialite/">Confidentialité</a><a href="#contenu">Haut de page ↑</a></span>
+      <span>© {year} Kirving · {f.legalLine}</span>
+      <span>
+        <button type="button" class="motion" data-motion data-on={f.motionOn} data-off={f.motionOff}>{f.motion} : <b>{f.motionOn}</b></button>
+        <a href={lp(lang, '/mentions-legales/')}>{f.legal}</a><a href={lp(lang, '/politique-de-confidentialite/')}>{f.privacy}</a><a href="#contenu">{f.top} ↑</a>
+      </span>
     </div>
   </div>
 </footer>
+
+<script>
+  // Interrupteur d'animations : le choix est mémorisé, et suit par défaut le réglage du système
+  const btn = document.querySelector<HTMLButtonElement>('[data-motion]');
+  if (btn) {
+    const off = document.documentElement.classList.contains('no-motion');
+    btn.querySelector('b')!.textContent = off ? btn.dataset.off! : btn.dataset.on!;
+    btn.setAttribute('aria-pressed', String(!off));
+    btn.addEventListener('click', () => {
+      try { localStorage.setItem('kv-motion', off ? 'on' : 'off'); } catch { /* stockage indisponible */ }
+      location.reload();
+    });
+  }
+</script>
 
 <style>
   .ft { background: var(--plan); color: var(--plan-text); padding-top: clamp(24px, 3vw, 40px); overflow: hidden; font-size: 0.9375rem; }
@@ -57,6 +79,9 @@ const year = new Date().getFullYear();
   .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-block: 22px; border-top: 1px solid var(--plan-line); font: 500 0.7rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #8fa1c7; }
   .legal span:last-child { display: flex; gap: 22px; }
   .legal a { color: #c9d4ec; }
+  .motion { font: inherit; letter-spacing: inherit; text-transform: inherit; color: #c9d4ec; background: none; border: 0; padding: 0; cursor: pointer; }
+  .motion b { font-weight: 500; color: #fff; }
+  .motion:hover { color: #fff; }
   @media (max-width: 900px) { .ft-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .ft-grid { grid-template-columns: 1fr; } .legal { flex-direction: column; } .legal span:last-child { flex-wrap: wrap; gap: 10px 22px; } }
 </style>

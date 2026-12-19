@@ -32,3 +32,11 @@ export function titre(src: string): string {
 }
 
 export const plain = (src: string) => src.replace(/[*~|]/g, '');
+
+/** Titre simple (sans animation mot à mot) : « Texte *accent* » → Texte <em>accent</em> */
+export function em(src: string): string {
+  return src
+    .split('|')
+    .map((line) => esc(line.trim()).replace(/\*~?([^*]+?)~?\*/g, '<em>$1</em>'))
+    .join('<br />');
+}

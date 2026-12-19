@@ -1,21 +1,25 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import Carrousel from '../components/Carrousel.astro';
-import Schema from '../components/Schema.astro';
-import Logos from '../components/Logos.astro';
-import Temoignages from '../components/Temoignages.astro';
-import Methode from '../components/Methode.astro';
-import Cta from '../components/Cta.astro';
-import { offres, site } from '../data/site';
-import { titre } from '../lib/titre';
-import equipe from '../assets/img/equipe-ekiden.jpg';
-import kad from '../assets/img/kad4all-ecran.png';
-import Bandeau from '../components/Bandeau.astro';
-import ph1 from '../assets/carrousel/Environnement-industriel.webp';
-import ph2 from '../assets/carrousel/Innovation-industriel.webp';
-import ph3 from '../assets/carrousel/industrie.webp';
+import Base from '../../layouts/Base.astro';
+import Carrousel from '../../components/Carrousel.astro';
+import Schema from '../../components/Schema.astro';
+import Logos from '../../components/Logos.astro';
+import Temoignages from '../../components/Temoignages.astro';
+import Methode from '../../components/Methode.astro';
+import Cta from '../../components/Cta.astro';
+import { offreSlugs, site } from '../../data/site';
+import { dict, lp, DEFAULT_LANG, type Lang } from '../../i18n';
+const lang = (Astro.params.lang ?? DEFAULT_LANG) as Lang;
+const c = dict(lang, 'common');
+const offres = c.offres.map((o: { titre: string; resume: string; pour: string }, i: number) => ({ ...o, rep: i + 1, slug: lp(lang, offreSlugs[i]) }));
+import { titre } from '../../lib/titre';
+import equipe from '../../assets/img/equipe-ekiden.jpg';
+import kad from '../../assets/img/kad4all-ecran.png';
+import Bandeau from '../../components/Bandeau.astro';
+import ph1 from '../../assets/carrousel/Environnement-industriel.webp';
+import ph2 from '../../assets/carrousel/Innovation-industriel.webp';
+import ph3 from '../../assets/carrousel/industrie.webp';
 const apercus = [ph1, ph2, ph3];
 
 const posts = (await getCollection('actualites')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
@@ -36,6 +40,7 @@ const schema = [
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Offre Kirving', itemListElement: offres.map((o) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o.titre, description: o.resume, url: site.url + o.slug } })) },
   },
 ];
+export { getStaticPaths } from '../../i18n';
 ---
 <Base
   title="Kirving | Intégrateur PLM, GED et IA pour l’industrie à Grenoble"

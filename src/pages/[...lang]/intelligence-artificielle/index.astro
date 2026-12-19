@@ -1,8 +1,9 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { titre } from '../../lib/titre';
-import { site } from '../../data/site';
+import Base from '../../../layouts/Base.astro';
+import { titre } from '../../../lib/titre';
+import { site } from '../../../data/site';
 const crumbs = [{ label: 'Intelligence artificielle', href: '/intelligence-artificielle/' }];
+export { getStaticPaths } from '../../../i18n';
 ---
 <Base title="Intelligence artificielle : rendez-vous sur Kirving IA | Kirving" description="L’offre d’intelligence artificielle de Kirving (agents IA, automatisation, IA souveraine, formation) est présentée sur son site dédié, kirvingia.fr." crumbs={crumbs}>
   <section class="relais bg-plan" data-anim>

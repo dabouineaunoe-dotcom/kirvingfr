@@ -14,6 +14,7 @@ export const onRequest = defineMiddleware(async (_ctx, next) => {
   const res = await next();
   if (!res.headers.get('content-type')?.includes('text/html')) return res;
   const html = await res.text();
+  if (!/<html[^>]*\blang="fr"/.test(html)) return new Response(html, { status: res.status, headers: res.headers });
   const parts = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>)/);
   const out = parts.map((p, i) => (i % 2 === 1 || !p ? p : fix(p))).join('');
   return new Response(out, { status: res.status, headers: res.headers });

@@ -227,3 +227,9 @@ h2 + .lead { margin-top: 18px; }
 .is-in > .rubans i, .rubans.is-in i { transform: skewX(-32deg) translateY(0); }
 @media (max-width: 860px) { .rubans { opacity: .14; } }
 @media (prefers-reduced-motion: reduce) { .trait > svg path { stroke-dashoffset: 0 !important; } .rubans i { transform: skewX(-32deg) !important; } }
+
+/* Animations coupées par l'interrupteur du pied de page */
+.no-motion *, .no-motion *::before, .no-motion *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+.no-motion .rv, .no-motion .w > span { opacity: 1 !important; transform: none !important; }
+.no-motion .trait > svg path { stroke-dashoffset: 0 !important; }
+.no-motion .rubans i { transform: skewX(-32deg) !important; }

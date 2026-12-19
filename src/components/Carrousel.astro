@@ -5,18 +5,22 @@ import donnees from '../assets/carrousel/Environnement-industriel.webp';
 import numerique from '../assets/carrousel/Innovation-industriel.webp';
 import collectif from '../assets/carrousel/Ekiden-Grenoble-2026.jpg';
 import symbole from '../assets/symbole.png';
+import { dict, langOf, lp } from '../i18n';
+const lang = langOf(Astro.url.pathname);
+const k = dict(lang, 'common').carrousel;
 // Les quatre diapositives du carrousel de kirving.fr, avec leurs titres d'origine
-const slides = [
-  { img: donnees, fig: 'Données techniques', titre: 'Vos données techniques, enfin maîtrisées', href: '/integration-plm-ged/', alt: 'Pièces mécaniques usinées posées sur des plans techniques' },
-  { img: industrie, fig: 'Industrie et IA', titre: 'L’industrie de demain, entre intelligence humaine et artificielle', href: '/intelligence-artificielle/', alt: 'Ligne de production industrielle automatisée' },
-  { img: numerique, fig: 'Applications métier', titre: 'Le numérique au service de l’industrie', href: '/developpement-dapplications/', alt: 'Atelier de fabrication équipé de machines automatisées' },
-  { img: collectif, fig: 'L’équipe', titre: 'L’engagement et le sens du collectif', href: '/a-propos/', alt: 'Départ de l’Ekiden de Grenoble 2026, auquel l’équipe Kirving a participé' },
+const media = [
+  { img: donnees, href: '/integration-plm-ged/' },
+  { img: industrie, href: '/intelligence-artificielle/' },
+  { img: numerique, href: '/developpement-dapplications/' },
+  { img: collectif, href: '/a-propos/' },
 ];
+const slides = media.map((m, i) => ({ ...m, ...k.slides[i], href: lp(lang, m.href) }));
 ---
-<figure class="car" data-car aria-roledescription="carrousel" aria-label="Kirving en images">
+<figure class="car" data-car aria-roledescription={k.roledescription} aria-label={k.label} data-pause={k.pause} data-play={k.play}>
   <div class="frame">
     {slides.map((s, i) => (
-      <a class:list={['slide', { on: i === 0 }]} href={s.href} aria-hidden={i !== 0 ? 'true' : undefined} tabindex={i !== 0 ? -1 : undefined} aria-label={`${s.titre} : en savoir plus`}>
+      <a class:list={['slide', { on: i === 0 }]} href={s.href} aria-hidden={i !== 0 ? 'true' : undefined} tabindex={i !== 0 ? -1 : undefined} aria-label={`${s.titre} : ${k.more}`}>
         <Image src={s.img} alt={s.alt} widths={[560, 900, 1300]} sizes="(max-width: 960px) 92vw, 48vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
         <span class="cap"><span class="cap-t">{s.titre}</span><span class="cap-go" aria-hidden="true">↗</span></span>
       </a>
@@ -27,16 +31,16 @@ const slides = [
   </div>
   <div class="medal" aria-hidden="true">
     <svg viewBox="0 0 120 120"><defs><path id="mc" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" /></defs>
-      <text><textPath href="#mc" startOffset="0" textLength="282" lengthAdjust="spacing">PLM · GED · APPLICATIONS · IA · GRENOBLE ·</textPath></text></svg>
+      <text><textPath href="#mc" startOffset="0" textLength="282" lengthAdjust="spacing">{k.medal}</textPath></text></svg>
     <Image src={symbole} alt="" width={96} height={96} />
   </div>
   <figcaption>
     <span class="fig"><b>FIG.&nbsp;<span data-n>01</span></b><span class="sep">&nbsp;&nbsp;/&nbsp;&nbsp;</span><span data-f>{slides[0].fig}</span></span>
     <span class="ctrl">
-      <span class="dots" role="group" aria-label="Choisir une image">
-        {slides.map((s, i) => (<button type="button" aria-label={`Image ${i + 1} : ${s.fig}`} aria-current={i === 0 ? 'true' : undefined}><i></i></button>))}
+      <span class="dots" role="group" aria-label={k.choose}>
+        {slides.map((s, i) => (<button type="button" aria-label={`${k.image} ${i + 1} : ${s.fig}`} data-fig={s.fig} aria-current={i === 0 ? 'true' : undefined}><i></i></button>))}
       </span>
-      <button type="button" class="pause" aria-label="Mettre le défilement en pause" aria-pressed="false"><i></i><i></i></button>
+      <button type="button" class="pause" aria-label={k.pause} aria-pressed="false"><i></i><i></i></button>
     </span>
   </figcaption>
 </figure>
@@ -46,8 +50,8 @@ const slides = [
     const slides = [...root.querySelectorAll<HTMLAnchorElement>('.slide')];
     const dots = [...root.querySelectorAll<HTMLButtonElement>('.dots button')];
     const pause = root.querySelector<HTMLButtonElement>('.pause')!;
-    const figs = dots.map((d) => d.getAttribute('aria-label')!.split(' : ')[1]);
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const figs = dots.map((d) => d.dataset.fig!);
+    const reduce = document.documentElement.classList.contains('no-motion');
     let cur = 0; let timer = 0; let paused = reduce; let hover = false;
     const DUR = 6500;
     root.style.setProperty('--dur', `${DUR}ms`);
@@ -74,10 +78,10 @@ const slides = [
     dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
     pause.addEventListener('click', () => {
       paused = !paused; pause.setAttribute('aria-pressed', String(paused));
-      pause.setAttribute('aria-label', paused ? 'Reprendre le défilement' : 'Mettre le défilement en pause');
+      pause.setAttribute('aria-label', paused ? root.dataset.play! : root.dataset.pause!);
       schedule();
     });
-    if (reduce) { pause.setAttribute('aria-pressed', 'true'); pause.setAttribute('aria-label', 'Reprendre le défilement'); }
+    if (reduce) { pause.setAttribute('aria-pressed', 'true'); pause.setAttribute('aria-label', root.dataset.play!); }
     root.addEventListener('mouseenter', () => { hover = true; schedule(); });
     root.addEventListener('mouseleave', () => { hover = false; schedule(); });
     root.addEventListener('focusin', () => { hover = true; schedule(); });

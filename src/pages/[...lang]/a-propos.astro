@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import Logos from '../components/Logos.astro';
-import Temoignages from '../components/Temoignages.astro';
-import Cta from '../components/Cta.astro';
-import rafting from '../assets/img/equipe-rafting.jpg';
-import ekiden from '../assets/img/equipe-ekiden.jpg';
-import glace from '../assets/img/mer-de-glace.jpg';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Logos from '../../components/Logos.astro';
+import Temoignages from '../../components/Temoignages.astro';
+import Cta from '../../components/Cta.astro';
+import rafting from '../../assets/img/equipe-rafting.jpg';
+import ekiden from '../../assets/img/equipe-ekiden.jpg';
+import glace from '../../assets/img/mer-de-glace.jpg';
 const crumbs = [{ label: 'À propos', href: '/a-propos/' }];
 const histoire = [
   ['2012', 'Création de l’entreprise', 'Fondation de Kirving, avec une expertise dédiée à l’intégration et au déploiement de solutions PLM pour les industriels.'],
@@ -28,6 +28,7 @@ const adn = [
   ['Honnêteté', 'Des relations durables, fondées sur le besoin réel, sans usine à projet.'],
   ['Sur mesure', 'Chaque entreprise a ses contraintes et ses processus. Nous intégrons, nous ne remplaçons pas.'],
 ];
+export { getStaticPaths } from '../../i18n';
 ---
 <Base title="À propos de Kirving : quinze ans de donnée technique industrielle" description="Kirving, c’est quatorze collaborateurs près de Grenoble. PLM et GED depuis 2012, applications métier depuis 2021, intelligence artificielle depuis 2023." crumbs={crumbs}>
   <PageHead crumbs={crumbs} title="Avant de faire de l’IA, nous avons passé quinze ans dans vos données."

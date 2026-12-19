@@ -1,11 +1,12 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import Faq from '../components/Faq.astro';
-import Suite from '../components/Suite.astro';
-import Cta from '../components/Cta.astro';
-import { L } from '../data/liens';
-import { site } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import Suite from '../../components/Suite.astro';
+import Cta from '../../components/Cta.astro';
+import { liens } from '../../data/liens';
+const L = liens('fr');
+import { site } from '../../data/site';
 const crumbs = [{ label: 'Intégration PLM et GED', href: '/integration-plm-ged/' }];
 const prestations = [
   ['Audit et cadrage', 'État des lieux de vos données, de vos processus et de vos outils. Nous définissons un périmètre de départ maîtrisé plutôt que de vouloir tout gérer dès le premier jour.'],
@@ -26,6 +27,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Service', name: 'Intégration PLM et GED (Visiativ PLM)', serviceType: 'Intégration PLM, GED, migration CAO, connecteurs ERP', provider: { '@id': `${site.url}/#organisation` }, areaServed: 'FR', url: `${site.url}/integration-plm-ged/` },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
+export { getStaticPaths } from '../../i18n';
 ---
 <Base title="Intégrateur PLM et GED, Visiativ PLM (Audros) | Kirving" description="Kirving intègre Visiativ PLM (ex-Audros) et la GED : audit, déploiement, migration CAO, connecteurs ERP, formation et support. Partenaire de l’éditeur." crumbs={crumbs} schema={schema}>
   <PageHead crumbs={crumbs} title="Intégration PLM et GED : un référentiel unique pour vos données techniques"

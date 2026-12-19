@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { clients } from '../data/site';
+import { dict, langOf } from '../i18n';
+const clientsLabel = dict(langOf(Astro.url.pathname), 'common').clientsLabel;
 const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/clients/*', { eager: true });
 const get = (f: string) => Object.entries(imgs).find(([k]) => k.includes(`/${f}.`))![1].default;
 // Équilibre optique : chaque logo occupe à peu près la même surface, quel que soit son format
@@ -13,7 +15,7 @@ const list = clients.map((c) => {
 ---
 <div class="mq no-rv">
   {[0, 1, 2, 3].map((k) => (
-    <ul class="track" aria-label={k === 0 ? 'Clients de Kirving' : undefined} aria-hidden={k > 0 ? 'true' : undefined}>
+    <ul class="track" aria-label={k === 0 ? clientsLabel : undefined} aria-hidden={k > 0 ? 'true' : undefined}>
       {list.map((c) => (<li><Image src={c.img} alt={k === 0 ? c.name : ''} width={c.w * 2} height={c.h * 2} style={`height:${c.h}px;width:${c.w}px`} /></li>))}
     </ul>
   ))}

@@ -1,11 +1,12 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import Methode from '../components/Methode.astro';
-import Faq from '../components/Faq.astro';
-import Suite from '../components/Suite.astro';
-import Cta from '../components/Cta.astro';
-import { L } from '../data/liens';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Methode from '../../components/Methode.astro';
+import Faq from '../../components/Faq.astro';
+import Suite from '../../components/Suite.astro';
+import Cta from '../../components/Cta.astro';
+import { liens } from '../../data/liens';
+const L = liens('fr');
 const crumbs = [{ label: 'Méthode', href: '/methode/' }];
 const engagements = [
   ['On part de votre cas d’usage', 'Pas d’une technologie à caser. Nous commençons par comprendre où vous perdez du temps, quelle information est difficile à retrouver, quelle tâche se répète. La solution découle de là.'],
@@ -20,6 +21,7 @@ const faq = [
   { q: 'Travaillez-vous seulement avec l’industrie ?', a: 'Non. Notre héritage est industriel (PLM, bureaux d’études, données techniques) et c’est là que nous sommes les plus à l’aise. Mais nos applications et nos projets de gestion documentaire concernent toute entreprise qui produit et consomme beaucoup de documents.' },
 ];
 const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+export { getStaticPaths } from '../../i18n';
 ---
 <Base title="Notre méthode : du cas d’usage à la solution en production | Kirving" description="Cadrage, prototype sur vos données, mise en production, suivi : la méthode Kirving, avec une durée, un livrable et des critères de réussite à chaque étape." crumbs={crumbs} schema={schema}>
   <PageHead crumbs={crumbs} title="Un accompagnement en quatre étapes, avec un livrable à chacune"

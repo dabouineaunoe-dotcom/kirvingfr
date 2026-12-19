@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Suite from '../../components/Suite.astro';
+import Cta from '../../components/Cta.astro';
+import { liens } from '../../data/liens';
+import { site } from '../../data/site';
+import { em } from '../../lib/titre';
+import { dict, lp, DEFAULT_LANG, type Lang } from '../../i18n';
+import type fr from '../../i18n/fr/kad4all';
+import ecran from '../../assets/img/kad4all-ecran.png';
+import fiche from '../../assets/img/kad4all-fiche.png';
+export { getStaticPaths } from '../../i18n';
+
+const lang = (Astro.params.lang ?? DEFAULT_LANG) as Lang;
+const t = dict<typeof fr>(lang, 'kad4all');
+const L = liens(lang);
+const url = lp(lang, '/kad4all/');
+const crumbs = [{ label: t.crumb, href: url }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'KAD4ALL', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: t.schemaDescription, url: site.url + url, inLanguage: lang, publisher: { '@id': `${site.url}/#organisation` } }];
+---
+<Base title={t.metaTitle} description={t.metaDescription} crumbs={crumbs} schema={schema}>
+  <PageHead crumbs={crumbs} title={t.h1} lead={t.lead} facts={t.facts}>
+    <a class="btn btn-primary" href={site.kad4allDemo} rel="noopener">{t.tryDemo}</a>
+    <a class="btn btn-ghost" href="/flyer-kad4all.pdf" hreflang="fr">{t.flyer}</a>
+  </PageHead>
+
+  <section class="sec">
+    <div class="wrap shot">
+      <Image src={ecran} alt={t.search.alt} widths={[480, 800, 1000]} sizes="(max-width: 900px) 100vw, 56vw" loading="eager" />
+      <div>
+        <h2 set:html={em(t.search.h2)} />
+        <p>{t.search.p}</p>
+        <ul class="ticks">{t.search.items.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-paper">
+    <div class="wrap shot rev">
+      <div>
+        <h2 set:html={em(t.results.h2)} />
+        <ul class="ticks">{t.results.items.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <Image src={fiche} alt={t.results.alt} widths={[480, 800, 1024]} sizes="(max-width: 900px) 100vw, 56vw" />
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2 set:html={em(t.light.h2)} /><p>{t.light.p}</p></div>
+      <div class="grid-3">{t.light.blocs.map((b) => (<div class="item"><h3>{b.t}</h3><ul class="ticks">{b.items.map((x) => <li>{x}</li>)}</ul></div>))}</div>
+    </div>
+  </section>
+
+  <section class="sec bg-plan">
+    <div class="wrap grid-2">
+      <div>
+        <h2 set:html={em(t.next.h2)} />
+        <ul class="ticks nx">{t.next.items.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div>
+        <h2 set:html={em(t.free.h2)} />
+        <p class="lead">{t.free.p}</p>
+        <div class="btn-row"><a class="btn btn-primary" href={site.kad4allDemo} rel="noopener">{t.free.open}</a><a class="btn btn-ghost" href={`${lp(lang, '/contact/')}?sujet=kad4all`}>{t.free.ask}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <Suite items={[L.plm, L.apps, { ...t.announce, h: '/kad4all-est-desormais-disponible/' }]} />
+  <Cta />
+</Base>
+
+<style>
+  .shot { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .shot.rev { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .shot :global(img) { width: 100%; height: auto; }
+  .shot.rev :global(img) { border: 0; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); }
+  .shot h2 { font-size: clamp(1.7rem, 1.1rem + 1.5vw, 2.5rem); margin-bottom: 20px; }
+  .shot .ticks { margin-top: 20px; }
+  .item .ticks { color: var(--ink-2); margin-top: 14px; }
+  .bg-plan h2 { font-size: clamp(1.7rem, 1.1rem + 1.5vw, 2.5rem); margin-bottom: 20px; }
+  .nx { font-size: 1.125rem; }
+  .bg-plan .btn-row { margin-top: 24px; }
+  @media (max-width: 900px) { .shot, .shot.rev { grid-template-columns: 1fr; } .shot.rev :global(img) { order: -1; } }
+</style>

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import { LANGS, OG_LOCALES, dict, langOf, lp, stripLang } from '../i18n';
 
 interface Crumb { label: string; href: string }
 interface Props {
@@ -13,8 +14,14 @@ interface Props {
   ogImage?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
+  /** false pour les pages qui n'existent qu'en français (articles) */
+  translated?: boolean;
 }
-const { title, description, crumbs = [], schema = [], ogImage = '/og.png', ogType = 'website', noindex = false } = Astro.props;
+const { title, description, crumbs = [], schema = [], ogImage = '/og.png', ogType = 'website', noindex = false, translated = true } = Astro.props;
+const lang = translated ? langOf(Astro.url.pathname) : 'fr';
+const c = dict(lang, 'common');
+const basePath = stripLang(Astro.url.pathname);
+const alternates = translated && !noindex ? LANGS.map((l) => ({ l, href: new URL(lp(l, basePath), Astro.site).href })) : [];
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL(ogImage, Astro.site).href;
 
@@ -42,7 +49,7 @@ const breadcrumb = crumbs.length
   ? {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: [{ label: 'Accueil', href: '/' }, ...crumbs].map((c, i) => ({
+      itemListElement: [{ label: c.home, href: lp(lang, '/') }, ...crumbs].map((c, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: c.label,
@@ -53,22 +60,25 @@ const breadcrumb = crumbs.length
 const all = [org, ...(breadcrumb ? [breadcrumb] : []), ...schema];
 ---
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.l} href={a.href} />)}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#faf9f4" />
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline>(function(d){d.classList.add('js');try{var v=localStorage.getItem('kv-motion');if(v==='off'||(v!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('no-motion')}catch(e){}})(document.documentElement)</script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title="Actualités Kirving" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={c.rssTitle} href="/rss.xml" hreflang="fr" />
     <meta property="og:site_name" content="Kirving" />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={OG_LOCALES[lang]} />
+    {alternates.filter((a) => a.l !== lang).map((a) => <meta property="og:locale:alternate" content={OG_LOCALES[a.l]} />)}
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -78,16 +88,16 @@ const all = [org, ...(breadcrumb ? [breadcrumb] : []), ...schema];
     {all.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>
-    <a class="skip" href="#contenu">Aller au contenu</a>
+    <a class="skip" href="#contenu">{c.skip}</a>
     <div class="progress" aria-hidden="true"></div>
-    <Header />
+    <Header lang={lang} translated={translated} />
     <main id="contenu">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
     <script>
       // Apparitions au défilement : un seul observateur pour tout le site
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduce = document.documentElement.classList.contains('no-motion');
       const auto = '.sec-head, .cote, .label, .item, .grid-3 > *, .grid-4 > *, .nomen, .prose > *, [data-rv]';
       document.querySelectorAll<HTMLElement>(auto).forEach((el) => {
         if (el.closest('.no-rv') || el.classList.contains('rv')) return;

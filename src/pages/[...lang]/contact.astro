@@ -1,12 +1,13 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import { site } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { site } from '../../data/site';
 const crumbs = [{ label: 'Contact', href: '/contact/' }];
 // Adresse du service qui reçoit le formulaire (à définir dans .env : PUBLIC_FORM_ENDPOINT).
 // Sans cette adresse, le formulaire ouvre la messagerie du visiteur avec le message prérempli.
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url: `${site.url}/contact/`, about: { '@id': `${site.url}/#organisation` } }];
+export { getStaticPaths } from '../../i18n';
 ---
 <Base title="Contact : parler de votre projet PLM, application ou IA | Kirving" description="Décrivez votre projet en quelques lignes. Réponse sous 24 h par un membre de l’équipe Kirving. Seyssinet-Pariset, près de Grenoble, et à distance." crumbs={crumbs} schema={schema}>
   <PageHead crumbs={crumbs} title="Dites-nous ce qui vous fait perdre du temps."

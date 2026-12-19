@@ -1,17 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
+import { LANGS, dict } from '../i18n';
+const c = dict('fr', 'common');
+const t = c.notFound;
+// Cloudflare sert la même page 404 pour toutes les langues : les textes des autres langues sont embarqués
+const all = Object.fromEntries(LANGS.map((l) => { const d = dict(l, 'common'); return [l, { ...d.notFound, plm: d.nav.plm, apps: d.nav.apps }]; }));
 ---
-<Base title="Page introuvable | Kirving" description="Cette page n’existe pas ou a été déplacée." noindex>
+<Base title={t.title} description={t.description} noindex translated={false}>
   <section class="sec bg-paper">
     <div class="wrap">
-      <h1>Cette page n’existe pas, ou elle a changé d’adresse.</h1>
-      <p class="lead" style="margin-block: 24px 32px">Le site a été réorganisé. Voici les entrées principales.</p>
+      <h1 data-k="h1">{t.h1}</h1>
+      <p class="lead" data-k="lead" style="margin-block: 24px 32px">{t.lead}</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="/">Retour à l’accueil</a>
-        <a class="btn btn-ghost" href="/integration-plm-ged/">PLM et GED</a>
-        <a class="btn btn-ghost" href="/developpement-dapplications/">Applications métier</a>
-        <a class="btn btn-ghost" href="/contact/">Contact</a>
+        <a class="btn btn-primary" href="/" data-k="back">{t.back}</a>
+        <a class="btn btn-ghost" href="/integration-plm-ged/" data-k="plm">{c.nav.plm}</a>
+        <a class="btn btn-ghost" href="/developpement-dapplications/" data-k="apps">{c.nav.apps}</a>
+        <a class="btn btn-ghost" href="/contact/" data-k="contact">{t.contact}</a>
       </div>
     </div>
   </section>
+  <script type="application/json" id="nf" set:html={JSON.stringify(all)} />
 </Base>
+<script>
+  const all = JSON.parse(document.getElementById('nf')!.textContent!);
+  const lang = location.pathname.split('/')[1];
+  if (all[lang] && lang !== 'fr') {
+    document.documentElement.lang = lang;
+    document.title = all[lang].title;
+    document.querySelectorAll<HTMLElement>('[data-k]').forEach((el) => {
+      el.textContent = all[lang][el.dataset.k!];
+      if (el instanceof HTMLAnchorElement) el.href = `/${lang}${el.getAttribute('href')}`;
+    });
+  }
+</script>

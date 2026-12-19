@@ -1,6 +1,7 @@
 ---
 // Bande de mots-clés en défilement continu
-const mots = ['PLM', 'GED', 'CAO', 'ERP', 'Applications métier', 'Nomenclatures', 'Visiativ PLM', 'KAD4ALL'];
+import { dict, langOf } from '../i18n';
+const mots: string[] = dict(langOf(Astro.url.pathname), 'common').bandeau;
 ---
 <div class="bd no-rv" aria-hidden="true">
   {[0, 1, 2].map(() => (

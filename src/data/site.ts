@@ -19,15 +19,6 @@ export const site = {
   founded: 2012,
 };
 
-export const nav = [
-  { label: 'PLM et GED', href: '/integration-plm-ged/' },
-  { label: 'Applications métier', href: '/developpement-dapplications/' },
-  { label: 'Intelligence artificielle', href: '/intelligence-artificielle/' },
-  { label: 'KAD4ALL', href: '/kad4all/' },
-  { label: 'Références', href: '/references/' },
-  { label: 'À propos', href: '/a-propos/' },
-];
-
 export const clients = [
   { name: 'Petzl', file: 'petzl' },
   { name: 'KUKA', file: 'kuka' },
@@ -38,47 +29,4 @@ export const clients = [
   { name: 'TESA Technology', file: 'tesa' },
 ];
 
-export const temoignages = [
-  {
-    nom: 'Anais Favrat Lavy',
-    role: 'Cliente, gestion documentaire',
-    texte:
-      'Nous travaillons avec Kirving depuis plusieurs années pour la gestion de notre GED, et nous en sommes pleinement satisfaits. L’équipe est toujours disponible, réactive et efficace, que ce soit pour le suivi au quotidien ou pour des projets plus conséquents. C’est un partenaire de confiance que nous recommandons sans hésiter !',
-  },
-  {
-    nom: 'Valérie Berthet',
-    role: 'Consultante en stratégie, mission IA',
-    texte:
-      'Je suis intervenue auprès de Kirving dans le cadre d’une mission de stratégie, notamment autour de leurs activités PLM, du développement de nouvelles applications IA et de la gestion de la dette technique. J’ai particulièrement apprécié leur expertise, leur réactivité et leur capacité à s’adapter aux enjeux opérationnels. Les échanges ont été fluides et orientés solutions.',
-  },
-  {
-    nom: 'Pascal Bonnard',
-    role: 'Partenaire, projets d’intégration',
-    texte:
-      'Je travaille en partenariat avec Kirving sur quelques projets chez des clients communs, où ils interviennent majoritairement sur des sujets PLM. L’équipe est vraiment compétente sur ses domaines d’intervention, et Kirving a toujours fait en sorte de se rendre disponible pour répondre aux demandes et gérer les priorités.',
-  },
-];
-
-export const offres = [
-  {
-    rep: 1,
-    slug: '/integration-plm-ged/',
-    titre: 'Intégration PLM et GED',
-    resume: 'Nous relions vos plans, nomenclatures et documents pour que le bureau d’études et l’atelier travaillent sur la même version. Visiativ PLM (ex-Audros).',
-    pour: 'Bureaux d’études, méthodes, qualité',
-  },
-  {
-    rep: 2,
-    slug: '/developpement-dapplications/',
-    titre: 'Applications métier',
-    resume: 'Nous concevons des applications web et mobiles et les connectons à votre PLM et votre ERP pour éviter les doubles saisies.',
-    pour: 'Services non équipés du PLM, DSI',
-  },
-  {
-    rep: 3,
-    slug: '/intelligence-artificielle/',
-    titre: 'Intelligence artificielle',
-    resume: 'Agents IA, automatisation et formation des équipes : notre offre IA est présentée sur son site dédié, Kirving IA.',
-    pour: 'Achats, qualité, avant-vente, RH, juridique',
-  },
-];
+export const offreSlugs = ['/integration-plm-ged/', '/developpement-dapplications/', '/intelligence-artificielle/'];

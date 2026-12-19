@@ -1,12 +1,15 @@
 ---
 import { site } from '../data/site';
 import { titre } from '../lib/titre';
+import { dict, langOf, lp } from '../i18n';
 interface Props { title?: string; text?: string; primary?: { label: string; href: string }; secondary?: { label: string; href: string } }
+const lang = langOf(Astro.url.pathname);
+const c = dict(lang, 'common');
 const {
-  title = 'Parlons de votre *projet.*',
-  text = 'Décrivez-nous la situation en quelques lignes. Une personne de l’équipe qui connaît le sujet vous répond sous 24 h, sans engagement.',
-  primary = { label: 'Écrire à l’équipe', href: '/contact/' },
-  secondary = { label: 'Réserver un échange', href: site.booking },
+  title = c.cta.title,
+  text = c.cta.text,
+  primary = { label: c.cta.primary, href: lp(lang, '/contact/') },
+  secondary = { label: c.cta.secondary, href: site.booking },
 } = Astro.props;
 const t = title.includes('*') ? title : title.replace(/(\S+\.?)$/, '*$1*');
 ---
@@ -15,14 +18,14 @@ const t = title.includes('*') ? title : title.replace(/(\S+\.?)$/, '*$1*');
     <div class="cta bg-plan" data-anim>
       <div class="rubans" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="cta-in">
-        <div class="label no-rv">Contact</div>
+        <div class="label no-rv">{c.cta.label}</div>
         <h2 data-split set:html={titre(t)} />
         <p class="cta-p">{text}</p>
         <div class="btn-row">
           <a class="btn btn-primary" href={primary.href}>{primary.label}</a>
           <a class="link" href={secondary.href}>{secondary.label}</a>
         </div>
-        <p class="small">Ou par téléphone au <a href={site.phoneHref}>{site.phone}</a></p>
+        <p class="small">{c.cta.phone} <a href={site.phoneHref}>{site.phone}</a></p>
       </div>
     </div>
   </div>

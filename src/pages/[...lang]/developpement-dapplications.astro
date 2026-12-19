@@ -1,10 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import Suite from '../components/Suite.astro';
-import Cta from '../components/Cta.astro';
-import { L } from '../data/liens';
-import { site } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Suite from '../../components/Suite.astro';
+import Cta from '../../components/Cta.astro';
+import { liens } from '../../data/liens';
+const L = liens('fr');
+import { site } from '../../data/site';
 const crumbs = [{ label: 'Applications métier', href: '/developpement-dapplications/' }];
 const types = [
   ['Applications intranet', 'Connectées à votre système d’information, pour les services qui n’ont pas accès au PLM.'],
@@ -21,6 +22,7 @@ const agile = [
   ['Des livraisons progressives', 'Les fonctionnalités arrivent étape par étape.'],
 ];
 const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Développement d’applications métier sur mesure', serviceType: 'Développement web, intégration ERP et PLM', provider: { '@id': `${site.url}/#organisation` }, areaServed: 'FR', url: `${site.url}/developpement-dapplications/` }];
+export { getStaticPaths } from '../../i18n';
 ---
 <Base title="Applications métier connectées au PLM et à l’ERP | Kirving" description="Applications web sur mesure, portails et tableaux de bord intégrés à votre système d’information, à Visiativ PLM et à votre ERP. Approche agile, à Grenoble." crumbs={crumbs} schema={schema}>
   <PageHead crumbs={crumbs} title="Des applications métier sur mesure, branchées sur votre PLM et votre ERP"

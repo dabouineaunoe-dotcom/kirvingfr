@@ -1,10 +1,8 @@
 ---
-const etapes = [
-  { t: 'Cadrer', d: '1 à 2 semaines', p: 'Une demi-journée avec vos équipes : où part le temps, quelles données existent, quel gain viser. Les critères de réussite sont chiffrés avant tout développement.', l: 'Un cas d’usage retenu, les critères de réussite, le budget et le calendrier.' },
-  { t: 'Prototyper', d: 'Durée fixée au cadrage', p: 'Une première version branchée sur vos documents et vos outils réels, utilisée par vos équipes. Le résultat se mesure face aux critères fixés.', l: 'Un prototype utilisable et une mesure honnête des résultats.' },
-  { t: 'Déployer', d: 'Selon le périmètre', p: 'Si les résultats sont là, nous industrialisons : intégration au système d’information, droits d’accès, hébergement, formation des utilisateurs.', l: 'Une solution en service, intégrée, documentée, avec vos équipes formées.' },
-  { t: 'Suivre', d: 'En continu', p: 'Les documents changent, les usages se déplacent. Nous suivons l’usage réel, corrigeons ce qui dérive et faisons évoluer la solution.', l: 'Un suivi d’usage, des évolutions régulières, un interlocuteur qui connaît votre dossier.' },
-];
+import { dict, langOf, lp } from '../i18n';
+const lang = langOf(Astro.url.pathname);
+const c = dict(lang, 'common');
+const etapes = c.methode.etapes;
 ---
 <ol class="mt">
   {etapes.map((e, i) => (
@@ -12,7 +10,7 @@ const etapes = [
       <div class="hd"><span class="n">0{i + 1}</span><span class="d">{e.d}</span></div>
       <h3>{e.t}</h3>
       <p>{e.p}</p>
-      <p class="liv"><span>Livré</span>{e.l}</p>
+      <p class="liv"><span>{c.methode.delivered}</span>{e.l}</p>
     </li>
   ))}
 </ol>
