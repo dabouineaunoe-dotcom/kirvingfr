@@ -79,6 +79,7 @@ const all = [org, ...(breadcrumb ? [breadcrumb] : []), ...schema];
   </head>
   <body>
     <a class="skip" href="#contenu">Aller au contenu</a>
+    <div class="progress" aria-hidden="true"></div>
     <Header />
     <main id="contenu">
       <slot />
@@ -108,7 +109,20 @@ const all = [org, ...(breadcrumb ? [breadcrumb] : []), ...schema];
       else { addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onS); requestAnimationFrame(check); }
       // En-tête compact au défilement
       const hd = document.querySelector('.hd');
-      const onScroll = () => hd?.classList.toggle('scrolled', scrollY > 24);
+      const bar = document.querySelector<HTMLElement>('.progress');
+      const plx = reduce ? [] : [...document.querySelectorAll<HTMLElement>('[data-plx]')];
+      const onScroll = () => {
+        hd?.classList.toggle('scrolled', scrollY > 24);
+        const max = document.documentElement.scrollHeight - innerHeight;
+        if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+        // Parallaxe : l'image glisse doucement dans son cadre pendant le défilement
+        plx.forEach((el) => {
+          const r = el.parentElement!.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > innerHeight) return;
+          const k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+          el.style.transform = `translate3d(0, ${(-k * Number(el.dataset.plx || 40)).toFixed(1)}px, 0) scale(1.14)`;
+        });
+      };
       addEventListener('scroll', onScroll, { passive: true }); onScroll();
       // Compteurs
       document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {

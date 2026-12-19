@@ -13,6 +13,11 @@ import { offres, site } from '../data/site';
 import { titre } from '../lib/titre';
 import equipe from '../assets/img/equipe-ekiden.jpg';
 import kad from '../assets/img/kad4all-ecran.png';
+import Bandeau from '../components/Bandeau.astro';
+import ph1 from '../assets/carrousel/Environnement-industriel.webp';
+import ph2 from '../assets/carrousel/Innovation-industriel.webp';
+import ph3 from '../assets/carrousel/industrie.webp';
+const apercus = [ph1, ph2, ph3];
 
 const posts = (await getCollection('actualites')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const fmt = (d: Date) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -44,8 +49,8 @@ const schema = [
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-txt">
-        <div class="label no-rv hl">Ingénierie numérique &amp; IA<span class="hide-s">&nbsp;· Grenoble depuis 2012</span></div>
-        <h1 data-split class="is-in" set:html={titre('Le numérique au service de *l’industrie.*')} />
+        <div class="label no-rv hl"><span>Ingénierie numérique &amp; IA<span class="hide-s">, Grenoble depuis 2012</span></span></div>
+        <h1 data-split class="is-in" set:html={titre('Le numérique|au service|de *~l’industrie.~*')} />
         <p class="lead hl2">Kirving aide les industriels à organiser leurs données techniques, à développer leurs applications métier et à automatiser leurs tâches grâce à l’IA.</p>
         <div class="btn-row hl3">
           <a class="btn btn-primary" href="#expertises">Nos expertises</a>
@@ -65,9 +70,12 @@ const schema = [
     <div class="wrap">
       <div class="label">Nos expertises</div>
       <h2 class="h-big" data-split set:html={titre('De la donnée technique à *l’automatisation.*')} />
-      <div class="services">
+      <div class="services" data-services>
+        <div class="apercu" aria-hidden="true">
+          {apercus.map((img) => (<Image src={img} alt="" widths={[520]} sizes="260px" loading="lazy" />))}
+        </div>
         {offres.map((o, i) => (
-          <a class="service rv" style={`--d:${i}`} href={o.slug}>
+          <a class="service rv" style={`--d:${i}`} href={o.slug} data-i={i}>
             <b>0{o.rep}</b>
             <h3>{o.titre}</h3>
             <p>{o.resume}<span class="pour">Pour : {o.pour}</span></p>
@@ -81,7 +89,7 @@ const schema = [
   <section class="sec bg-paper fig-sec">
     <div class="wrap fig-grid">
       <div>
-        <div class="label">Une offre, quatre couches</div>
+        <div class="label">Une offre, trois couches</div>
         <h2 data-split set:html={titre('Des données rangées, puis *mises au travail.*')} />
         <p class="lead">Chaque couche s’appuie sur la précédente. C’est pour cela que nous avons commencé par le PLM : sans données fiables, aucune application ni aucun agent ne tient ses promesses.</p>
         <dl class="chiffres">
@@ -119,6 +127,8 @@ const schema = [
     </div>
   </section>
 
+  <Bandeau />
+
   <section class="sec bg-plan" id="usages">
     <div class="wrap cases">
       <div>
@@ -138,16 +148,16 @@ const schema = [
     <div class="wrap split">
       <div class="rv">
         <div class="label no-rv">Déploiement</div>
-        <h2 data-split set:html={titre('IA souveraine ou *Claude ?*')} />
+        <h2 data-split set:html={titre('IA souveraine|ou *Claude ?*')} />
         <p>Pour les données sensibles, nous déployons les modèles en France ou sur vos serveurs, avec Genesis, notre plateforme en service. Si votre politique autorise le cloud, nous intégrons Claude à vos outils.</p>
         <div class="duo">
           <a href="/intelligence-artificielle/ia-souveraine/"><span>01</span><strong>IA souveraine</strong><em>Vos données ne sortent pas de chez vous</em></a>
           <a href="/intelligence-artificielle/claude/"><span>02</span><strong>Avec Claude</strong><em>Aller vite quand le cloud est acceptable</em></a>
         </div>
       </div>
-      <div class="rv" style="--d:1" id="produit">
-        <div class="label no-rv">Notre produit · KAD4ALL</div>
-        <h2 data-split set:html={titre('Retrouvez vos *fichiers CAO.*')} />
+      <div class="rv" style="--d:1" id="kad4all">
+        <div class="label no-rv">KAD4ALL</div>
+        <h2 data-split set:html={titre('Retrouvez vos|*fichiers CAO.*')} />
         <p>Avec KAD4ALL, la production, les méthodes, les achats et la qualité retrouvent un plan, une pièce ou un assemblage SolidWorks depuis leur navigateur, sans dépendre du bureau d’études.</p>
         <a class="kad" href="/kad4all/">
           <Image src={kad} alt="Écran de recherche de KAD4ALL avec des vignettes de pièces" widths={[400, 700]} sizes="(max-width: 860px) 90vw, 40vw" />
@@ -183,8 +193,8 @@ const schema = [
   <section class="sec bg-paper" id="equipe">
     <div class="wrap equipe">
       <div class="ph-wrap rv">
-        <Image src={equipe} alt="Six collaborateurs de Kirving à l’arrivée de l’Ekiden de Grenoble 2026" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 44vw" class="ph" />
-        <span class="ph-cap">FIG. 08&nbsp;&nbsp;/&nbsp;&nbsp;Ekiden de Grenoble, octobre 2026</span>
+        <Image src={equipe} alt="Six collaborateurs de Kirving à l’arrivée de l’Ekiden de Grenoble 2026" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 44vw" class="ph" data-plx="46" />
+        <span class="ph-cap">FIG. 08&nbsp;&nbsp;/&nbsp;&nbsp;Ekiden de Grenoble 2026</span>
       </div>
       <div>
         <div class="label">À propos de Kirving</div>
@@ -220,7 +230,7 @@ const schema = [
       <div class="label">Actualités</div>
       <div class="sec-head">
         <h2 data-split set:html={titre('Du côté *de Kirving.*')} />
-        <p>Conseils PLM, nouveautés produits et vie de l’équipe. <a href="/actualites/">Toutes les actualités.</a></p>
+        <p>Conseils PLM, nouveautés et vie de l’équipe. <a href="/actualites/">Toutes les actualités.</a></p>
       </div>
       <div class="grid-3">
         {posts.map((p) => (
@@ -237,6 +247,24 @@ const schema = [
   <Cta />
 </Base>
 
+<script>
+  // Aperçu photo qui suit le curseur sur la liste des expertises
+  const zone = document.querySelector<HTMLElement>('[data-services]');
+  const box = zone?.querySelector<HTMLElement>('.apercu');
+  if (zone && box && matchMedia('(hover: hover)').matches) {
+    const imgs = [...box.querySelectorAll('img')];
+    zone.querySelectorAll<HTMLElement>('.service').forEach((row) => {
+      row.addEventListener('mouseenter', () => { imgs.forEach((im, i) => im.classList.toggle('on', i === Number(row.dataset.i))); box.classList.add('on'); });
+    });
+    zone.addEventListener('mouseleave', () => box.classList.remove('on'));
+    zone.addEventListener('mousemove', (e) => {
+      const r = zone.getBoundingClientRect();
+      const x = Math.min(Math.max(e.clientX - r.left + 28, 0), r.width - 280);
+      box.style.setProperty('--x', `${x}px`); box.style.setProperty('--y', `${e.clientY - r.top - 98}px`);
+    });
+  }
+</script>
+
 <style>
   /* Hero */
   .hero { padding-block: clamp(36px, 4.5vw, 72px) clamp(56px, 6vw, 88px); overflow: hidden; }
@@ -246,7 +274,7 @@ const schema = [
   .hl2 { animation: up 1s var(--ease) .55s both; margin-bottom: 36px; }
   .hl3 { animation: up 1s var(--ease) .7s both; }
   @keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } .hero-txt h1 { font-size: clamp(3rem, 11vw, 5.6rem); } }
 
   .partners { border-block: 1px solid var(--line); padding: 30px 0 34px; }
   .small-label { text-align: center; margin: 0 0 22px; font: 500 0.72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
@@ -257,14 +285,21 @@ const schema = [
   .service { position: relative; display: grid; grid-template-columns: 7% 34% 1fr 64px; gap: 20px; align-items: center; padding: clamp(24px, 3vw, 36px) 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; isolation: isolate; }
   .service::before { content: ''; position: absolute; inset: 0 -24px; z-index: -1; background: var(--blue-wash); border-radius: 12px; transform: scaleY(0); transform-origin: bottom; transition: transform .45s var(--ease); }
   .service:hover::before { transform: scaleY(1); }
-  .service b { font: 500 .85rem/1 var(--mono); color: var(--blue); }
+  .service b { font: 500 .85rem/1 var(--mono); color: var(--orange-ink); }
   .service h3 { font-size: clamp(1.5rem, 2.4vw, 2.3rem); transition: transform .45s var(--ease); }
   .service:hover h3 { transform: translateX(10px); }
   .service p { margin: 0; color: var(--ink-2); max-width: 54ch; }
   .pour { display: block; margin-top: 8px; font: 500 .7rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
   .service i { justify-self: end; font-style: normal; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 1.3rem; transition: transform .45s var(--ease), background-color .3s, color .3s, border-color .3s; }
-  .service:hover i { background: var(--blue); color: #fff; border-color: var(--blue); transform: rotate(45deg); }
+  .service:hover i { background: var(--grad-o); color: #fff; border-color: transparent; transform: rotate(45deg); }
   @media (max-width: 860px) { .service { grid-template-columns: 40px 1fr 52px; } .service p { grid-column: 2 / 4; grid-row: 2; } .service i { grid-column: 3; grid-row: 1; } }
+
+  .services { position: relative; }
+  .apercu { position: absolute; left: 0; top: 0; z-index: 3; width: 260px; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; pointer-events: none; opacity: 0; transform: translate(var(--x, 0), var(--y, 0)) scale(.6) rotate(-4deg); transition: opacity .35s, transform .5s var(--ease); box-shadow: 0 30px 60px -30px rgba(16, 30, 59, .6); }
+  .apercu.on { opacity: 1; transform: translate(var(--x, 0), var(--y, 0)) scale(1) rotate(-3deg); }
+  .apercu :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
+  .apercu :global(img.on) { opacity: 1; }
+  @media (hover: none), (max-width: 1100px) { .apercu { display: none; } }
 
   /* Figure de l'offre */
   .fig-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
@@ -306,7 +341,7 @@ const schema = [
   .duo { display: grid; gap: 12px; }
   .duo a { display: grid; grid-template-columns: 40px 1fr; gap: 2px 12px; padding: 18px 20px; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); text-decoration: none; color: var(--ink); transition: box-shadow .3s, transform .4s var(--ease), background-color .3s; }
   .duo a:hover { box-shadow: 0 0 0 1px var(--blue); background: #fff; transform: translateX(6px); }
-  .duo span { grid-row: span 2; font: 500 .8rem/1.6 var(--mono); color: var(--blue); }
+  .duo span { grid-row: span 2; font: 500 .8rem/1.6 var(--mono); color: var(--orange-ink); }
   .duo strong { font-size: 1.15rem; letter-spacing: -0.02em; }
   .duo em { font-style: normal; color: var(--ink-2); font-size: .95rem; }
   .kad { display: block; margin-bottom: 24px; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line); }
@@ -319,9 +354,8 @@ const schema = [
   /* Équipe */
   .equipe { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
   .ph-wrap { position: relative; border-radius: 18px; overflow: hidden; }
-  .ph-wrap :global(.ph) { width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; object-position: 50% 62%; transition: transform 1.2s var(--ease); }
-  .ph-wrap:hover :global(.ph) { transform: scale(1.04); }
-  .ph-cap { position: absolute; left: 16px; bottom: 16px; background: rgba(250,249,244,.92); padding: 8px 12px; border-radius: 6px; font: 500 .66rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+  .ph-wrap :global(.ph) { width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; object-position: 50% 62%; transform: scale(1.14); will-change: transform; }
+  .ph-cap { position: absolute; left: 16px; bottom: 16px; background: rgba(250,249,244,.92); padding: 8px 12px; border-radius: 6px; font: 500 .66rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
   .equipe h2 { margin-bottom: 22px; }
   .equipe .ticks { margin-block: 26px 30px; }
   @media (max-width: 860px) { .equipe { grid-template-columns: 1fr; } .ph-wrap :global(.ph) { aspect-ratio: 4 / 3; } }
@@ -330,6 +364,9 @@ const schema = [
   .diag { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 28px; height: 100%; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); text-decoration: none; color: inherit; transition: transform .45s var(--ease), box-shadow .45s; }
   .diag:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px var(--blue), 0 30px 50px -30px rgba(24,69,220,.4); }
   .dn { font: 500 .7rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--orange-ink); }
+  .diag { position: relative; overflow: hidden; }
+  .diag::before { content: ''; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--grad-o); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+  .diag:hover::before { transform: scaleX(1); }
   .diag p { color: var(--ink-2); margin: 0; }
   
 

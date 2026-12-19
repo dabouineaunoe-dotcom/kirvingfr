@@ -42,7 +42,15 @@ const agents = [
 <script>
   document.querySelectorAll<HTMLElement>('[data-demo]').forEach((root) => {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
-    const play = (p: HTMLElement | null) => { if (!p) return; p.classList.remove('play'); void p.offsetWidth; p.classList.add('play'); };
+    let timer = 0;
+    const play = (p: HTMLElement | null) => {
+      if (!p) return;
+      clearTimeout(timer);
+      root.querySelectorAll('.pan').forEach((x) => x.classList.remove('play', 'done'));
+      void p.offsetWidth; p.classList.add('play');
+      const n = p.querySelectorAll('li').length;
+      timer = window.setTimeout(() => p.classList.add('done'), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : n * 750 + 500);
+    };
     const select = (t: HTMLButtonElement, focus = false) => {
       tabs.forEach((x) => {
         const on = x === t;
@@ -75,7 +83,7 @@ const agents = [
   .bar i:first-child { background: var(--orange); }
   .bar span { margin-left: 10px; }
   .pan { padding: clamp(20px, 3vw, 32px); }
-  .who { margin: 0 0 6px; font: 500 0.7rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #ffb08f; }
+  .who { margin: 0 0 6px; font: 500 0.7rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--orange-soft); }
   .pan h3 { color: #fff; margin-bottom: 22px; font-size: clamp(1.3rem, 2vw, 1.7rem); }
   ol { list-style: none; display: grid; }
   li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px dashed var(--plan-line); color: #fff; }
@@ -83,22 +91,30 @@ const agents = [
   .st::after { content: ''; position: absolute; left: 6px; top: 3px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); }
   :global(.js) .pan li { opacity: .3; }
   .pan.play li { animation: lit .45s var(--ease) both; animation-delay: calc(var(--s) * .75s + .25s); }
-  .pan.play li .st { animation: done .45s var(--ease) both; animation-delay: calc(var(--s) * .75s + .55s); }
+  .pan.play li .st { animation: fait .45s var(--ease) both; animation-delay: calc(var(--s) * .75s + .55s); }
   .pan.play li .st::after { animation: tick .35s var(--ease) both; animation-delay: calc(var(--s) * .75s + .7s); }
   @keyframes lit { from { opacity: .3; } to { opacity: 1; } }
-  @keyframes done { to { background: var(--blue); border-color: var(--blue); } }
+  @keyframes fait { to { background: var(--blue); border-color: var(--blue); } }
   @keyframes tick { to { transform: rotate(45deg) scale(1); } }
   .out { margin-top: 18px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; background: #fff; color: var(--ink); padding: 14px 16px; border-radius: 12px; }
-  :global(.js) .pan .out { opacity: 0; transform: translateY(14px); }
-  .pan.play .out { animation: outIn .7s var(--ease) both; animation-delay: calc(var(--s) * .75s + .5s); }
-  @keyframes outIn { to { opacity: 1; transform: none; } }
+  :global(.js) .pan .out { background: transparent; box-shadow: inset 0 0 0 1px var(--plan-line); }
+  :global(.js) .pan .out strong { color: #8fa1c7 !important; }
+  :global(.js) .pan .out .file { background: var(--plan-line); color: #8fa1c7; }
+  :global(.js) .pan .out .val { background: var(--plan-line); color: #dbe3f5 !important; }
+  :global(.js) .pan .out span:not(.val) { color: #a9b7d6; }
+  .out, .out strong, .out .file, .out .val { transition: background-color .6s var(--ease), color .6s, box-shadow .6s; }
+  .pan.done .out { background: #fff; box-shadow: none; }
+  .pan.done .out strong { color: var(--ink) !important; }
+  .pan.done .out .file { background: var(--blue-wash); color: var(--blue); }
+  .pan.done .out .val { background: var(--grad-o); color: var(--ink) !important; }
+  .pan.done .out span:not(.val) { color: var(--ink-2); }
   .file { width: 40px; height: 48px; border-radius: 6px; background: var(--blue-wash); color: var(--blue); display: grid; place-items: end center; padding-bottom: 6px; font: 600 0.62rem/1 var(--mono); text-transform: uppercase; clip-path: polygon(0 0, 72% 0, 100% 22%, 100% 100%, 0 100%); }
   .out strong { display: block; color: var(--ink) !important; }
   .out span { font: 500 0.75rem/1.3 var(--mono); color: var(--ink-2); }
   .val { background: var(--blue); color: #fff !important; padding: 10px 16px; border-radius: 8px; font: 600 0.875rem/1 var(--f) !important; }
-  .pan.play .val { animation: pulse 1.6s ease-in-out infinite; animation-delay: calc(var(--s) * .75s + 1.3s); }
-  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(24, 69, 220, .5); } 50% { box-shadow: 0 0 0 8px rgba(24, 69, 220, 0); } }
+  .pan.done .val { animation: pulse 1.8s ease-in-out infinite .4s; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(240, 131, 0, .55); } 50% { box-shadow: 0 0 0 9px rgba(240, 131, 0, 0); } }
   .note { margin: 0; font-size: .9375rem; color: var(--plan-text); }
   @media (max-width: 520px) { .out { grid-template-columns: auto 1fr; } .val { grid-column: 1 / -1; text-align: center; } }
-  @media (prefers-reduced-motion: reduce) { :global(.js) .pan li, :global(.js) .pan .out { opacity: 1; transform: none; } .pan li .st { background: var(--blue); border-color: var(--blue); } .pan li .st::after { transform: rotate(45deg) scale(1); } }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .pan li { opacity: 1; } .pan li .st { background: var(--blue); border-color: var(--blue); } .pan li .st::after { transform: rotate(45deg) scale(1); } }
 </style>

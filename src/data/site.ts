@@ -32,14 +32,7 @@ export const nav = [
       { label: "Cas d'usage par métier", href: '/intelligence-artificielle/cas-d-usage/', note: 'Six métiers, six situations concrètes' },
     ],
   },
-  {
-    label: 'Produits',
-    href: '/kad4all/',
-    children: [
-      { label: 'KAD4ALL', href: '/kad4all/', note: 'Explorateur de fichiers CAO SolidWorks' },
-      { label: 'Genesis', href: '/intelligence-artificielle/ia-souveraine/#genesis', note: 'Plateforme IA souveraine' },
-    ],
-  },
+  { label: 'KAD4ALL', href: '/kad4all/' },
   { label: 'Références', href: '/references/' },
   { label: 'À propos', href: '/a-propos/' },
 ];
@@ -96,12 +89,5 @@ export const offres = [
     titre: 'Agents IA et automatisation',
     resume: 'Nous créons des agents qui consultent vos documents et préparent des livrables à valider, en IA souveraine ou avec Claude. Et nous formons vos équipes.',
     pour: 'Achats, qualité, avant-vente, RH, juridique',
-  },
-  {
-    rep: 4,
-    slug: '/kad4all/',
-    titre: 'KAD4ALL et Genesis',
-    resume: 'KAD4ALL pour retrouver vos fichiers CAO, Genesis pour interroger toute votre documentation en IA souveraine.',
-    pour: 'PME industrielles sous SolidWorks',
   },
 ];

@@ -10,25 +10,33 @@ const {
 } = Astro.props;
 const t = title.includes('*') ? title : title.replace(/(\S+\.?)$/, '*$1*');
 ---
-<section class="cta bg-wash">
-  <div class="wrap cta-in">
-    <h2 data-split set:html={titre(t)} />
-    <div class="cta-side rv">
-      <p>{text}</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href={primary.href}>{primary.label}</a>
-        <a class="link" href={secondary.href}>{secondary.label}</a>
+<section class="cta-sec">
+  <div class="wrap">
+    <div class="cta bg-plan" data-anim>
+      <div class="rubans" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="cta-in">
+        <div class="label no-rv">Contact</div>
+        <h2 data-split set:html={titre(t)} />
+        <p class="cta-p">{text}</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={primary.href}>{primary.label}</a>
+          <a class="link" href={secondary.href}>{secondary.label}</a>
+        </div>
+        <p class="small">Ou par téléphone au <a href={site.phoneHref}>{site.phone}</a></p>
       </div>
-      <p class="small">Ou par téléphone au <a href={site.phoneHref}>{site.phone}</a></p>
     </div>
   </div>
 </section>
 <style>
-  .cta { padding-block: clamp(64px, 8vw, 120px); }
-  .cta-in { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px 80px; align-items: center; }
-  h2 { font-size: clamp(2.4rem, 5vw, 4.8rem); }
-  .cta-side { display: grid; gap: 22px; }
-  .cta-side p { margin: 0; color: var(--ink-2); font-size: 1.125rem; }
-  .cta-side .small { font-size: .9375rem; }
-  @media (max-width: 860px) { .cta-in { grid-template-columns: 1fr; } }
+  .cta-sec { padding-block: clamp(32px, 4vw, 56px) clamp(48px, 6vw, 88px); }
+  .cta { position: relative; border-radius: 28px; overflow: hidden; padding: clamp(36px, 6vw, 88px); isolation: isolate; }
+  .cta .rubans { z-index: -1; }
+  .cta-in { max-width: min(680px, 62%); display: grid; gap: 22px; justify-items: start; }
+  .cta-in .label { margin-bottom: 0; }
+  h2 { font-size: clamp(2.3rem, 4.6vw, 4.4rem); }
+  .cta-p { margin: 0; color: var(--plan-text); font-size: 1.125rem; max-width: 52ch; }
+  .btn-row { margin-top: 6px; }
+  .small { margin: 0; color: #a9b7d6; }
+  .small a { color: #fff; }
+  @media (max-width: 860px) { .cta-in { max-width: none; } .cta { border-radius: 20px; } }
 </style>

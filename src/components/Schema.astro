@@ -2,7 +2,7 @@
 // Vue éclatée de l'offre, dessinée comme un plan d'ensemble : trois plaques empilées
 // sur les outils existants du client, repérées par des bulles reprises dans la nomenclature.
 const C = 0.866, S = 0.5;
-const OX = 380, OY = 440, A = 200, T = 11;
+const OX = 300, OY = 440, A = 200, T = 11;
 const P = (x: number, y: number, z = 0) => [+(OX + (x - y) * C).toFixed(1), +(OY + (x + y) * S - z).toFixed(1)];
 const pts = (arr: number[][]) => arr.map((p) => p.join(',')).join(' ');
 const top = (z: number, x0 = 0, y0 = 0, x1 = A, y1 = A) => pts([P(x0, y0, z), P(x1, y0, z), P(x1, y1, z), P(x0, y1, z)]);
@@ -26,14 +26,7 @@ const wins = [
 // Plaque 3 : agent, un graphe de tâches
 const nodes = [[40, 100], [90, 50], [90, 150], [150, 70], [150, 140]].map(([x, y]) => P(x, y, Z[3]));
 const edges = [[0, 1], [0, 2], [1, 3], [2, 4], [1, 2], [3, 4]].map(([a, b]) => line(nodes[a], nodes[b]));
-// Pièce détachée : les produits
-const PX0 = -150, PX1 = -70, PY0 = 150, PY1 = 230, PZ = 60;
-const prod = {
-  top: pts([P(PX0, PY0, PZ), P(PX1, PY0, PZ), P(PX1, PY1, PZ), P(PX0, PY1, PZ)]),
-  left: pts([P(PX0, PY1, PZ), P(PX1, PY1, PZ), P(PX1, PY1, PZ - 26), P(PX0, PY1, PZ - 26)]),
-  right: pts([P(PX1, PY0, PZ), P(PX1, PY1, PZ), P(PX1, PY1, PZ - 26), P(PX1, PY0, PZ - 26)]),
-};
-const BX = 612;
+const BX = 532;
 const bubbles = [1, 2, 3].map((n) => {
   const a = P(A, 0, Z[n] - T / 2);
   const y = a[1] - 26;
@@ -44,11 +37,10 @@ const labels: Record<number, [string, string]> = {
   2: ['Applications métier', 'Font circuler la donnée'],
   3: ['Agents IA', 'Travaillent sur la donnée'],
 };
-const pa = P(PX0 + 10, PY1 - 10, PZ);
 ---
-<svg class="schema" data-anim viewBox="0 0 800 700" role="img" aria-labelledby="schema-t schema-d">
+<svg class="schema" data-anim viewBox="60 0 700 700" role="img" aria-labelledby="schema-t schema-d">
   <title id="schema-t">Vue éclatée de l’offre Kirving</title>
-  <desc id="schema-d">Trois couches posées sur vos outils existants : le PLM et la GED, les applications métier, puis les agents IA. Les produits KAD4ALL et Genesis sont représentés à part.</desc>
+  <desc id="schema-d">Trois couches posées sur vos outils existants : le PLM et la GED, les applications métier, puis les agents IA.</desc>
 
   <!-- axe d'assemblage -->
   <line class="axis" {...line(P(100, 100, -10), P(100, 100, Z[3] + 44))} />
@@ -75,12 +67,6 @@ const pa = P(PX0 + 10, PY1 - 10, PZ);
     </g>
   ))}
 
-  <g class="plate p4">
-    <polygon class="side" points={prod.left} />
-    <polygon class="side side-r" points={prod.right} />
-    <polygon class="face" points={prod.top} />
-  </g>
-
   <g class="reps">
     {bubbles.map((b) => (
       <g>
@@ -92,13 +78,6 @@ const pa = P(PX0 + 10, PY1 - 10, PZ);
         <text class="lbl" x={BX + 26} y={b.y + 15}>{labels[b.n][1]}</text>
       </g>
     ))}
-    <g>
-      <polyline class="leader" points={`${pa[0]},${pa[1]} ${pa[0] - 20},${pa[1] - 60} 62,${pa[1] - 60}`} />
-      <circle class="dot" cx={pa[0]} cy={pa[1]} r="2.5" />
-      <circle class="bulle" cx="46" cy={pa[1] - 60} r="16" />
-      <text class="num" x="46" y={pa[1] - 55} text-anchor="middle">4</text>
-      <text class="lbl t" x="30" y={pa[1] - 92}>Produits</text>
-    </g>
     <g>
       <polyline class="leader dash" points={`${P(A + 22, 60, 0)[0]},${P(A + 22, 60, 0)[1]} ${BX - 30},${P(A + 22, 60, 0)[1] + 28} ${BX - 4},${P(A + 22, 60, 0)[1] + 28}`} />
       <text class="lbl t" x={BX + 4} y={P(A + 22, 60, 0)[1] + 26}>Vos outils en place</text>
@@ -122,7 +101,7 @@ const pa = P(PX0 + 10, PY1 - 10, PZ);
   .tile.on { fill: var(--blue); }
   .win { fill: var(--bg); stroke: var(--ink); stroke-width: 1; }
   .thin { stroke: var(--ink); stroke-width: 1; }
-  .p3 .side { fill: #ffb394; } .p3 .side-r { fill: #ff8a5f; }
+  .p3 .side { fill: #f9b25a; } .p3 .side-r { fill: #f08300; }
   .edge { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 60; stroke-dashoffset: 60; }
   .node { fill: #fff; stroke: var(--ink); stroke-width: 1.3; }
   .node.hot { fill: var(--orange); }
@@ -130,8 +109,8 @@ const pa = P(PX0 + 10, PY1 - 10, PZ);
   .leader { fill: none; stroke: var(--ink); stroke-width: 1; }
   .leader.dash { stroke: #8b97b3; stroke-dasharray: 4 3; }
   .dot { fill: var(--ink); }
-  .bulle { fill: #fff; stroke: var(--blue); stroke-width: 1.3; }
-  .num { font: 500 14px var(--mono); fill: var(--blue); }
+  .bulle { fill: #fff; stroke: var(--orange); stroke-width: 1.6; }
+  .num { font: 500 14px var(--mono); fill: var(--orange-ink); }
   .lbl { font: 400 13.5px var(--f); fill: var(--ink-2); }
   .lbl.t { font-weight: 600; font-size: 15px; fill: var(--ink); letter-spacing: -0.01em; }
 

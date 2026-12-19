@@ -12,8 +12,8 @@ const list = clients.map((c) => {
 });
 ---
 <div class="mq no-rv">
-  {[0, 1].map((k) => (
-    <ul class="track" aria-label={k === 0 ? 'Clients de Kirving' : undefined} aria-hidden={k === 1 ? 'true' : undefined}>
+  {[0, 1, 2, 3].map((k) => (
+    <ul class="track" aria-label={k === 0 ? 'Clients de Kirving' : undefined} aria-hidden={k > 0 ? 'true' : undefined}>
       {list.map((c) => (<li><Image src={c.img} alt={k === 0 ? c.name : ''} width={c.w * 2} height={c.h * 2} style={`height:${c.h}px;width:${c.w}px`} /></li>))}
     </ul>
   ))}

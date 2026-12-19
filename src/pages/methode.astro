@@ -38,8 +38,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
   </section>
   <section class="sec">
     <div class="wrap faqw">
-      <h2>Questions <em>fréquentes</em></h2>
-      <p class="lead">Ce que les entreprises nous demandent le plus souvent avant de lancer un projet.</p>
+      <div><div class="label">Questions fréquentes</div><h2>Avant de <em>se lancer</em></h2><p class="muted">Ce que les entreprises nous demandent le plus souvent avant de lancer un projet.</p></div>
       <Faq items={faq} />
     </div>
   </section>
@@ -47,6 +46,4 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
   <Cta title="Lancer un cadrage." text="Une demi-journée avec vos équipes, et vous repartez avec un cas d’usage retenu, des critères de réussite, un budget et un calendrier." primary={{ label: 'Écrire à l’équipe', href: '/contact/?sujet=cadrage' }} />
 </Base>
 <style>
-  .faqw { max-width: 980px; }
-  .faqw h2 { margin-bottom: 14px; } .faqw .lead { margin-bottom: 32px; }
 </style>

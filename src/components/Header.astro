@@ -56,7 +56,8 @@ const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(
 </script>
 
 <style>
-  .hd { position: sticky; top: 0; z-index: 50; background: rgba(250, 249, 244, .88); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--line); transition: background-color .3s; }
+  .hd { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); transition: box-shadow .3s; }
+  :global(.hd.scrolled) { box-shadow: 0 10px 30px -22px rgba(16, 30, 59, .35); }
   .hd-in { display: flex; align-items: center; gap: 28px; height: 88px; transition: height .35s var(--ease); }
   :global(.hd.scrolled) .hd-in { height: 68px; }
   .hd-logo { flex: none; display: block; }
@@ -66,9 +67,9 @@ const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(
   .hd-nav > ul { display: flex; list-style: none; gap: clamp(4px, 1.2vw, 18px); }
   .hd-nav > ul > li { position: relative; }
   .hd-nav > ul > li > a { display: flex; align-items: center; gap: 7px; padding: 10px 6px; color: var(--ink); text-decoration: none; font-weight: 520; font-size: 0.95rem; white-space: nowrap; }
-  .hd-nav > ul > li > a > span { background: linear-gradient(var(--blue), var(--blue)) 0 100% / 0 1.5px no-repeat; padding-bottom: 2px; transition: background-size .35s var(--ease); }
+  .hd-nav > ul > li > a > span { background: var(--grad-o) 0 100% / 0 2px no-repeat; padding-bottom: 2px; transition: background-size .35s var(--ease); }
   .hd-nav > ul > li > a:hover { color: var(--blue); }
-  .hd-nav > ul > li > a:hover > span, .hd-nav > ul > li > a[aria-current='page'] > span { background-size: 100% 1.5px; }
+  .hd-nav > ul > li > a:hover > span, .hd-nav > ul > li > a[aria-current='page'] > span { background-size: 100% 2px; }
   .hd-nav > ul > li > a svg { transition: transform .3s var(--ease); }
   .has:hover > a svg, .has:focus-within > a svg { transform: rotate(180deg); }
   .sub { position: absolute; left: -16px; top: 100%; padding-top: 10px; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .25s, transform .3s var(--ease), visibility .25s; }
