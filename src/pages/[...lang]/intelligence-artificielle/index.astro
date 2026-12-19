@@ -2,25 +2,28 @@
 import Base from '../../../layouts/Base.astro';
 import { titre } from '../../../lib/titre';
 import { site } from '../../../data/site';
-const crumbs = [{ label: 'Intelligence artificielle', href: '/intelligence-artificielle/' }];
+import { dict, lp, DEFAULT_LANG, type Lang } from '../../../i18n';
+import type fr from '../../../i18n/fr/ia';
 export { getStaticPaths } from '../../../i18n';
+const lang = (Astro.params.lang ?? DEFAULT_LANG) as Lang;
+const t = dict<typeof fr>(lang, 'ia');
+const crumbs = [{ label: t.crumb, href: lp(lang, '/intelligence-artificielle/') }];
 ---
-<Base title="Intelligence artificielle : rendez-vous sur Kirving IA | Kirving" description="L’offre d’intelligence artificielle de Kirving (agents IA, automatisation, IA souveraine, formation) est présentée sur son site dédié, kirvingia.fr." crumbs={crumbs}>
+<Base title={t.metaTitle} description={t.metaDescription} crumbs={crumbs}>
   <section class="relais bg-plan" data-anim>
     <div class="rubans" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap in">
-      <div class="label no-rv">Intelligence artificielle</div>
-      <h1 data-split class="is-in" set:html={titre('Notre offre IA a|son propre site :|*~Kirving IA.~*')} />
-      <p class="lead">Agents IA, automatisation, IA souveraine et formation des équipes : tout est présenté sur kirvingia.fr.</p>
+      <div class="label no-rv">{t.crumb}</div>
+      <h1 data-split class="is-in" set:html={titre(t.h1)} />
+      <p class="lead">{t.lead}</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href={site.ia} data-go>Aller sur kirvingia.fr</a>
-        <button class="stay" type="button" data-stay hidden>Rester sur cette page</button>
+        <a class="btn btn-primary" href={site.ia} data-go>{t.go}</a>
+        <button class="stay" type="button" data-stay hidden>{t.stay}</button>
       </div>
-      <p class="count" role="status" data-count-msg hidden>Redirection automatique dans <span data-sec>6</span> s</p>
+      <p class="count" role="status" data-count-msg data-cancelled={t.cancelled} hidden>{t.count.before} <span data-sec>6</span> {t.count.after}</p>
       <div class="bar" aria-hidden="true"><span data-bar></span></div>
     </div>
   </section>
-  <noscript><meta http-equiv="refresh" content={`6;url=${site.ia}`} /></noscript>
 </Base>
 
 <script>
@@ -40,7 +43,7 @@ export { getStaticPaths } from '../../../i18n';
   }, 1000);
   stay.addEventListener('click', () => {
     clearInterval(timer);
-    msg.textContent = 'Redirection annulée.';
+    msg.textContent = msg.dataset.cancelled!;
     stay.hidden = true; bar.parentElement!.hidden = true;
   });
 </script>

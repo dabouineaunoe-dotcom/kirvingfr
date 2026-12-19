@@ -4,24 +4,29 @@ import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Cta from '../../../components/Cta.astro';
-const crumbs = [{ label: 'Actualités', href: '/actualites/' }];
+import { dict, lp, DEFAULT_LANG, DATE_LOCALES, type Lang } from '../../../i18n';
+import type fr from '../../../i18n/fr/news';
+export { getStaticPaths } from '../../../i18n';
+const lang = (Astro.params.lang ?? DEFAULT_LANG) as Lang;
+const t = dict<typeof fr>(lang, 'news');
+const crumbs = [{ label: t.crumb, href: lp(lang, '/actualites/') }];
 const posts = (await getCollection('actualites')).sort((a, b) => +b.data.date - +a.data.date);
 const cats = [...new Set(posts.map((p) => p.data.category))];
-const fmt = (d: Date) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-export { getStaticPaths } from '../../../i18n';
+const fmt = (d: Date) => d.toLocaleDateString(DATE_LOCALES[lang], { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Base title="Actualités : PLM, GED, IA et vie de l’équipe | Kirving" description="Projets clients, conseils d’experts autour du PLM, de la GED et de l’IA, nouveautés produits et temps forts de la vie de l’entreprise Kirving." crumbs={crumbs}>
-  <PageHead crumbs={crumbs} title="Actualités" lead="Projets clients, conseils d’experts autour du PLM et de la GED, nouveautés de nos produits et temps forts de la vie de l’équipe." />
+<Base title={t.metaTitle} description={t.metaDescription} crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title={t.h1} lead={t.lead} />
   <section class="sec">
     <div class="wrap">
-      <div class="filtres" role="group" aria-label="Filtrer par rubrique">
-        <button type="button" aria-pressed="true" data-cat="">Tout</button>
+      {lang !== 'fr' && <p class="muted small">{t.frenchNote}</p>}
+      <div class="filtres" role="group" aria-label={t.filterLabel}>
+        <button type="button" aria-pressed="true" data-cat="">{t.all}</button>
         {cats.map((c) => <button type="button" aria-pressed="false" data-cat={c}>{c}</button>)}
       </div>
       <ul class="liste">
         {posts.map((p) => (
           <li data-cat={p.data.category}>
-            <a href={`/${p.id}/`}>
+            <a href={`/${p.id}/`} hreflang="fr">
               {p.data.cover && <Image src={p.data.cover} alt="" width={200} height={200} />}
               <div>
                 <span class="meta">{p.data.category} · {fmt(p.data.date)}</span>

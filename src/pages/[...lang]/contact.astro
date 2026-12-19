@@ -2,49 +2,56 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { site } from '../../data/site';
-const crumbs = [{ label: 'Contact', href: '/contact/' }];
+import { em } from '../../lib/titre';
+import { dict, lp, DEFAULT_LANG, type Lang } from '../../i18n';
+import type fr from '../../i18n/fr/contact';
+export { getStaticPaths } from '../../i18n';
+const lang = (Astro.params.lang ?? DEFAULT_LANG) as Lang;
+const t = dict<typeof fr>(lang, 'contact');
+const f = t.form;
+const url = lp(lang, '/contact/');
+const crumbs = [{ label: t.crumb, href: url }];
 // Adresse du service qui reçoit le formulaire (à définir dans .env : PUBLIC_FORM_ENDPOINT).
 // Sans cette adresse, le formulaire ouvre la messagerie du visiteur avec le message prérempli.
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
-const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url: `${site.url}/contact/`, about: { '@id': `${site.url}/#organisation` } }];
-export { getStaticPaths } from '../../i18n';
+const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url: site.url + url, about: { '@id': `${site.url}/#organisation` } }];
 ---
-<Base title="Contact : parler de votre projet PLM, application ou IA | Kirving" description="Décrivez votre projet en quelques lignes. Réponse sous 24 h par un membre de l’équipe Kirving. Seyssinet-Pariset, près de Grenoble, et à distance." crumbs={crumbs} schema={schema}>
-  <PageHead crumbs={crumbs} title="Dites-nous ce qui vous fait perdre du temps."
-    lead="Quelques lignes suffisent : la situation, les outils en place, ce que vous aimeriez obtenir. Une personne de l’équipe qui connaît le sujet vous répond sous 24 h, sans engagement." />
+<Base title={t.metaTitle} description={t.metaDescription} crumbs={crumbs} schema={schema}>
+  <PageHead crumbs={crumbs} title={t.h1} lead={t.lead} />
   <section class="sec">
     <div class="wrap cz">
-      <form action={endpoint || undefined} method="post" data-mail={site.email} data-endpoint={endpoint} novalidate>
+      <form action={endpoint || undefined} method="post" data-mail={site.email} data-endpoint={endpoint} data-err-consent={f.errConsent} data-err-fields={f.errFields} data-err-send={f.errSend} data-mail-subject={f.mailSubject} novalidate>
+        <p class="req small muted">{f.requiredNote}</p>
         <div class="f2">
-          <label>Nom complet <input type="text" name="nom" autocomplete="name" required /></label>
-          <label>Email professionnel <input type="email" name="email" autocomplete="email" required /></label>
+          <label>{f.name} <input type="text" name="nom" autocomplete="name" required /></label>
+          <label>{f.email} <input type="email" name="email" autocomplete="email" required /></label>
         </div>
         <div class="f2">
-          <label><span>Entreprise <span class="opt">(facultatif)</span></span><input type="text" name="entreprise" autocomplete="organization" /></label>
-          <label>Votre demande concerne
+          <label><span>{f.company} <span class="opt">{f.optional}</span></span><input type="text" name="entreprise" autocomplete="organization" /></label>
+          <label>{f.subject}
             <select name="sujet">
-              <option value="plm">PLM et GED</option>
-              <option value="application">Application métier</option>
-              <option value="kad4all">KAD4ALL</option>
-              <option value="cadrage">Un cadrage</option>
-              <option value="autre">Autre sujet</option>
+              <option value="plm">{f.subjects.plm}</option>
+              <option value="application">{f.subjects.application}</option>
+              <option value="kad4all">{f.subjects.kad4all}</option>
+              <option value="cadrage">{f.subjects.cadrage}</option>
+              <option value="autre">{f.subjects.autre}</option>
             </select>
           </label>
         </div>
-        <label>Votre demande en quelques lignes <textarea name="message" rows="7" required></textarea></label>
-        <label class="ck"><input type="checkbox" name="consentement" required /><span>J’accepte que ces informations soient traitées par Kirving pour répondre à ma demande. Voir la <a href="/politique-de-confidentialite/">politique de confidentialité</a>.</span></label>
+        <label>{f.message} <textarea name="message" rows="7" required></textarea></label>
+        <label class="ck"><input type="checkbox" name="consentement" required /><span>{f.consent.before}<a href={lp(lang, '/politique-de-confidentialite/')}>{f.consent.link}</a>{f.consent.after}</span></label>
         <p class="err" role="alert" hidden></p>
-        <button class="btn btn-primary" type="submit">Envoyer le message</button>
-        <p class="ok" role="status" hidden>Message envoyé. Nous revenons vers vous sous 24 h.</p>
+        <button class="btn btn-primary" type="submit">{f.submit}</button>
+        <p class="ok" role="status" hidden>{f.sent}</p>
       </form>
       <aside>
-        <h2>Nous joindre <em>directement</em></h2>
+        <h2 set:html={em(t.direct.h2)} />
         <dl>
-          <div><dt>Téléphone</dt><dd><a href={site.phoneHref} class="data">{site.phone}</a></dd></div>
-          <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-          <div><dt>Adresse</dt><dd>{site.address.line1}<br />{site.address.line2}<br />{site.address.zip} {site.address.city}<br /><a href={site.maps} rel="noopener">Voir sur la carte</a></dd></div>
-          <div><dt>Prendre rendez-vous</dt><dd><a href={site.booking} rel="noopener">Réserver un échange avec un expert</a></dd></div>
-          <div><dt>Déjà client ?</dt><dd><a href={site.support}>Accéder au support</a></dd></div>
+          <div><dt>{t.direct.phone}</dt><dd><a href={site.phoneHref} class="data">{site.phone}</a></dd></div>
+          <div><dt>{t.direct.email}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div><dt>{t.direct.address}</dt><dd>{site.address.line1}<br />{site.address.line2}<br />{site.address.zip} {site.address.city}<br /><a href={site.maps} rel="noopener">{t.direct.map}</a></dd></div>
+          <div><dt>{t.direct.booking}</dt><dd><a href={site.booking} rel="noopener">{t.direct.bookingLink}</a></dd></div>
+          <div><dt>{t.direct.client}</dt><dd><a href={site.support}>{t.direct.supportLink}</a></dd></div>
         </dl>
       </aside>
     </div>
@@ -65,13 +72,13 @@ export { getStaticPaths } from '../../i18n';
     err.hidden = true;
     if (!form.checkValidity()) {
       const bad = form.querySelector<HTMLElement>(':invalid')!;
-      err.textContent = bad.getAttribute('name') === 'consentement' ? 'Cochez la case de consentement pour envoyer votre message.' : 'Renseignez votre nom, un email valide et votre demande.';
+      err.textContent = bad.getAttribute('name') === 'consentement' ? form.dataset.errConsent! : form.dataset.errFields!;
       err.hidden = false; bad.focus(); return;
     }
     const d = new FormData(form);
     const corps = `${d.get('message')}\n\n${d.get('nom')}\n${d.get('entreprise') || ''}\n${d.get('email')}`;
     if (!form.dataset.endpoint) {
-      location.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent('Demande depuis kirving.fr : ' + sel.selectedOptions[0].text)}&body=${encodeURIComponent(corps)}`;
+      location.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(form.dataset.mailSubject!.replace('{subject}', sel.selectedOptions[0].text))}&body=${encodeURIComponent(corps)}`;
       return;
     }
     try {
@@ -79,7 +86,7 @@ export { getStaticPaths } from '../../i18n';
       if (!r.ok) throw new Error();
       form.reset(); ok.hidden = false;
     } catch {
-      err.textContent = `L’envoi n’a pas abouti. Réessayez, ou écrivez-nous à ${form.dataset.mail}.`;
+      err.textContent = form.dataset.errSend!.replace('{mail}', form.dataset.mail!);
       err.hidden = false;
     }
   });
@@ -89,6 +96,7 @@ export { getStaticPaths } from '../../i18n';
   form { display: grid; gap: 20px; }
   .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   label { display: grid; gap: 6px; font-weight: 600; font-size: 0.9375rem; }
+  .req { margin: 0; }
   .opt { font-weight: 400; color: var(--ink-3); }
   input[type='text'], input[type='email'], select, textarea { font: inherit; font-weight: 400; font-size: 1.0625rem; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; transition: border-color .2s, box-shadow .2s; background: #fff; color: var(--ink); width: 100%; }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-wash); }

@@ -3,7 +3,7 @@ export const site = {
   url: 'https://www.kirving.fr',
   email: 'contact@kirving.fr',
   ia: 'https://kirvingia.fr/',
-  phone: '+33 4 76 31 18 26',
+  phone: '+33\u00a04\u00a076\u00a031\u00a018\u00a026',
   phoneHref: 'tel:+33476311826',
   address: {
     line1: 'CityParc de la Tuilerie',

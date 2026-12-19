@@ -29,7 +29,7 @@ const schema = [{
   ...(d.cover ? { image: new URL(d.cover.src, site.url).href } : {}),
 }];
 ---
-<Base title={`${d.title} | Kirving`} description={d.description ?? d.title} crumbs={crumbs} schema={schema} ogType="article" ogImage={d.cover?.src}>
+<Base title={`${d.title} | Kirving`} description={d.description ?? d.title} crumbs={crumbs} schema={schema} ogType="article" translated={false} ogImage={d.cover?.src}>
   <article>
     <header class="ah">
       <div class="wrap ah-grid">

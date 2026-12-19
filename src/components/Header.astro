@@ -42,7 +42,7 @@ const langHref = (l: Lang) => lp(l, translated ? base : '/actualites/');
       </div>
     </nav>
     <details class="lg">
-      <summary aria-label={`${c.langLabel} : ${LANG_NAMES[lang]}`}><span aria-hidden="true">{lang.toUpperCase()}</span><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></summary>
+      <summary><span class="sr-only">{c.langLabel} : </span><span>{lang.toUpperCase()}</span><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></summary>
       <ul>
         {LANGS.map((l) => (<li><a href={langHref(l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAMES[l]}</a></li>))}
       </ul>

@@ -233,3 +233,16 @@ h2 + .lead { margin-top: 18px; }
 .no-motion .rv, .no-motion .w > span { opacity: 1 !important; transform: none !important; }
 .no-motion .trait > svg path { stroke-dashoffset: 0 !important; }
 .no-motion .rubans i { transform: skewX(-32deg) !important; }
+
+/* Impression : contenu seul, tout visible, liens explicités */
+@media print {
+  .hd, .ft, .progress, .cta-sec, .skip, .mq, .bd, .medal, .car figcaption, .filtres { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .js .rv, .js .w > span { opacity: 1 !important; transform: none !important; }
+  .bg-plan, .bg-paper, .bg-wash { background: #fff !important; color: #000 !important; }
+  .bg-plan h1, .bg-plan h2, .bg-plan h3, .bg-plan strong, .bg-plan a { color: #000 !important; }
+  .sec, .sec-tight { padding-block: 18pt; }
+  h1, h2, h3 { break-after: avoid; }
+  img, figure, .item, li { break-inside: avoid; }
+  .prose a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 9pt; word-break: break-all; }
+}

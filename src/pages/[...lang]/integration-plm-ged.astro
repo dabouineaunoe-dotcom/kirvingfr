@@ -5,84 +5,65 @@ import Faq from '../../components/Faq.astro';
 import Suite from '../../components/Suite.astro';
 import Cta from '../../components/Cta.astro';
 import { liens } from '../../data/liens';
-const L = liens('fr');
 import { site } from '../../data/site';
-const crumbs = [{ label: 'Intégration PLM et GED', href: '/integration-plm-ged/' }];
-const prestations = [
-  ['Audit et cadrage', 'État des lieux de vos données, de vos processus et de vos outils. Nous définissons un périmètre de départ maîtrisé plutôt que de vouloir tout gérer dès le premier jour.'],
-  ['Déploiement et paramétrage', 'Installation de Visiativ PLM, modélisation de votre référentiel, cycles de vie, workflows de validation et gestion des droits utilisateurs.'],
-  ['Migration et reprise de données', 'Reprise du patrimoine CAO et documentaire, migration de serveurs, changement de version. Chez Everaxis, l’activité s’est poursuivie sans interruption.'],
-  ['Connecteurs CAO et ERP', 'Passerelles avec vos logiciels de CAO et votre ERP pour éviter les doubles saisies d’articles et de nomenclatures.'],
-  ['Formation des utilisateurs', 'Un PLM performant mais peu utilisé ne produit aucun bénéfice. Nous formons chaque profil à ses usages quotidiens.'],
-  ['Support et évolutions', 'Un support disponible au quotidien et des évolutions au fil de vos besoins, par les personnes qui connaissent votre installation.'],
-];
-const faq = [
-  { q: 'Quelle différence entre un PLM et une GED ?', a: 'Le PLM gère l’ensemble du cycle de vie d’un produit, de la conception à la fin de vie : plans, modèles 3D, nomenclatures, modifications. La GED organise, classe et sécurise tous les documents de l’entreprise. Associées, elles donnent une gestion documentaire homogène, fiable et maîtrisée, avec un référentiel unique pour la donnée produit.' },
-  { q: 'Audros et Visiativ PLM, est-ce la même solution ?', a: 'Oui. Visiativ PLM est l’évolution de la suite logicielle Audros, dont l’éditeur lyonnais Visiativ a fait l’acquisition en 2018. Les clients existants conservent leur solution et bénéficient des innovations du groupe Visiativ. Kirving en est intégrateur et partenaire de l’éditeur.' },
-  { q: 'Le PLM peut-il se connecter à notre ERP et à notre CAO ?', a: 'Oui. PLM et GED communiquent avec l’ERP, la GPAO, les outils de CAO et de DAO, les systèmes qualité et les bases techniques. Kirving a mis en œuvre de nombreuses passerelles avec les ERP de ses clients. Chez Raydiall par exemple, l’édition des ordres de fabrication récupère automatiquement les plans et gammes au dernier indice depuis la GED.' },
-  { q: 'Par quoi commencer quand tout est sur un serveur de fichiers ?', a: 'Par un périmètre réduit : gestion documentaire, données CAO, nomenclatures, processus de validation ou diffusion des plans. Cette approche donne des résultats concrets rapidement et le système évolue ensuite selon vos besoins.' },
-  { q: 'Faut-il un PLM pour simplement retrouver ses plans ?', a: 'Pas forcément. Si votre besoin se limite à rechercher et consulter des fichiers SolidWorks depuis toute l’entreprise, KAD4ALL s’installe sur votre environnement existant sans déplacer de fichiers ni engager un projet structurant.' },
-];
+import { em } from '../../lib/titre';
+import { dict, lp, DEFAULT_LANG, type Lang } from '../../i18n';
+import type fr from '../../i18n/fr/plm';
+export { getStaticPaths } from '../../i18n';
+const lang = (Astro.params.lang ?? DEFAULT_LANG) as Lang;
+const t = dict<typeof fr>(lang, 'plm');
+const L = liens(lang);
+const url = lp(lang, '/integration-plm-ged/');
+const crumbs = [{ label: t.crumb, href: url }];
+const faq = t.faq.items;
+// Articles publiés en français uniquement
+const refLinks = ['/temoignage-client-raydiall/', '/le-plm-chez-cobham-slip-rings-la-polyvalence-de-la-solution-audros/', '/notre-partenariat-avec-radiall/'];
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'Service', name: 'Intégration PLM et GED (Visiativ PLM)', serviceType: 'Intégration PLM, GED, migration CAO, connecteurs ERP', provider: { '@id': `${site.url}/#organisation` }, areaServed: 'FR', url: `${site.url}/integration-plm-ged/` },
+  { '@context': 'https://schema.org', '@type': 'Service', name: t.schemaName, serviceType: t.schemaType, provider: { '@id': `${site.url}/#organisation` }, areaServed: 'FR', url: site.url + url, inLanguage: lang },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
-export { getStaticPaths } from '../../i18n';
 ---
-<Base title="Intégrateur PLM et GED, Visiativ PLM (Audros) | Kirving" description="Kirving intègre Visiativ PLM (ex-Audros) et la GED : audit, déploiement, migration CAO, connecteurs ERP, formation et support. Partenaire de l’éditeur." crumbs={crumbs} schema={schema}>
-  <PageHead crumbs={crumbs} title="Intégration PLM et GED : un référentiel unique pour vos données techniques"
-    lead="Le PLM et la GED sont les deux piliers qui structurent, centralisent et sécurisent l’information technique de l’entreprise. Nous déployons Visiativ PLM, l’évolution de la suite Audros, chez les PME et ETI industrielles depuis 2012."
-    facts={[{ k: 'Solution', v: 'Visiativ PLM (ex-Audros)' }, { k: 'Pour qui', v: 'Bureaux d’études, méthodes, qualité, production' }, { k: 'Connecté à', v: 'CAO, ERP, GPAO, systèmes qualité' }]}>
-    <a class="btn btn-primary" href="/contact/?sujet=plm">Parler de votre projet</a>
-    <a class="btn btn-ghost" href="/references/">Voir les références</a>
+<Base title={t.metaTitle} description={t.metaDescription} crumbs={crumbs} schema={schema}>
+  <PageHead crumbs={crumbs} title={t.h1} lead={t.lead} facts={t.facts}>
+    <a class="btn btn-primary" href={`${lp(lang, '/contact/')}?sujet=plm`}>{t.talk}</a>
+    <a class="btn btn-ghost" href={lp(lang, '/references/')}>{t.seeRefs}</a>
   </PageHead>
 
   <section class="sec">
     <div class="wrap grid-2 deux">
       <div>
-        <h2>Le PLM : tout le cycle de vie <em>du produit</em></h2>
-        <p>Le PLM (Product Lifecycle Management) gère l’ensemble du cycle de vie d’un produit, depuis la conception jusqu’à la fabrication, la maintenance et la fin de vie. Il devient le référentiel unique, garant de l’intégrité des données produit.</p>
-        <ul class="ticks">
-          <li>Centraliser les données produits : plans, modèles 3D, nomenclatures</li>
-          <li>Assurer la cohérence et la traçabilité des informations</li>
-          <li>Faciliter la collaboration entre bureau d’études, méthodes, qualité et production</li>
-          <li>Réduire les erreurs, les doublons et les temps de recherche</li>
-          <li>Accélérer les processus d’innovation</li>
-        </ul>
+        <h2 set:html={em(t.plm.h2)} />
+        <p>{t.plm.p}</p>
+        <ul class="ticks">{t.plm.items.map((x) => <li>{x}</li>)}</ul>
       </div>
       <div>
-        <h2>La GED : chaque document à <em>sa place</em></h2>
-        <p>La GED (Gestion Électronique des Documents) organise, classe et sécurise tous les documents de l’entreprise. Associée au PLM, elle donne une gestion documentaire homogène, fiable et maîtrisée.</p>
-        <ul class="ticks">
-          <li>Un stockage centralisé et structuré</li>
-          <li>La cohérence et la traçabilité des informations</li>
-          <li>La recherche rapide de documents</li>
-          <li>Moins de risques liés aux erreurs ou aux documents obsolètes</li>
-        </ul>
+        <h2 set:html={em(t.ged.h2)} />
+        <p>{t.ged.p}</p>
+        <ul class="ticks">{t.ged.items.map((x) => <li>{x}</li>)}</ul>
       </div>
     </div>
   </section>
 
   <section class="sec bg-paper">
     <div class="wrap">
-      <div class="sec-head"><h2>Ce que nous prenons <em>en charge</em></h2><p>Choisir un PLM, c’est aussi choisir un partenaire. Nous intervenons de l’analyse du besoin jusqu’au support, avec les mêmes interlocuteurs.</p></div>
-      <div class="grid-3">{prestations.map((p) => (<div class="item"><h3>{p[0]}</h3><p>{p[1]}</p></div>))}</div>
+      <div class="sec-head"><h2 set:html={em(t.services.h2)} /><p>{t.services.p}</p></div>
+      <div class="grid-3">{t.services.items.map((p) => (<div class="item"><h3>{p.t}</h3><p>{p.d}</p></div>))}</div>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap si">
       <div>
-        <h2>Une chaîne <em>numérique continue</em></h2>
-        <p class="lead">PLM et GED s’intègrent au système d’information de l’entreprise en communiquant avec les systèmes existants. Cette intégration évite les ressaisies et améliore la cohérence globale des données.</p>
-        <p>Kirving a mis en œuvre de nombreuses passerelles de communication avec les ERP de ses clients. Quand aucun connecteur standard ne suffit, notre <a href="/developpement-dapplications/">pôle de développement</a> le construit.</p>
+        <h2 set:html={em(t.chain.h2)} />
+        <p class="lead">{t.chain.lead}</p>
+        <p>{t.chain.pBefore}<a href={lp(lang, '/developpement-dapplications/')}>{t.chain.pLink}</a>{t.chain.pAfter}</p>
       </div>
-      <svg viewBox="0 0 520 300" role="img" aria-label="Le PLM et la GED au centre, reliés à la CAO, l’ERP, la GPAO, les systèmes qualité et les bases techniques" class="chain">
+      <svg viewBox="0 0 520 300" role="img" aria-label={t.chain.svgLabel} class="chain">
         <g class="lk"><path d="M260 150 L92 56"/><path d="M260 150 L428 56"/><path d="M260 150 L70 150"/><path d="M260 150 L450 150"/><path d="M260 150 L260 262"/></g>
         <g class="nd"><rect x="32" y="36" width="120" height="40"/><rect x="368" y="36" width="120" height="40"/><rect x="10" y="130" width="120" height="40"/><rect x="390" y="130" width="120" height="40"/><rect x="190" y="244" width="140" height="40"/></g>
         <rect class="core" x="180" y="112" width="160" height="76"/>
-        <g class="tx"><text x="92" y="61">CAO et DAO</text><text x="428" y="61">ERP</text><text x="70" y="155">GPAO</text><text x="450" y="155">Systèmes qualité</text><text x="260" y="269">Bases techniques</text></g>
-        <text class="ct" x="260" y="146">PLM et GED</text><text class="cs" x="260" y="167">Référentiel unique</text>
+        <g class="tx"><text x="92" y="61">{t.chain.cad}</text><text x="428" y="61">{t.chain.erp}</text><text x="70" y="155">{t.chain.mrp}</text><text x="450" y="155">{t.chain.quality}</text><text x="260" y="269">{t.chain.bases}</text></g>
+        <text class="ct" x="260" y="146">{t.chain.core}</text><text class="cs" x="260" y="167">{t.chain.coreSub}</text>
       </svg>
     </div>
   </section>
@@ -90,41 +71,37 @@ export { getStaticPaths } from '../../i18n';
   <section class="sec bg-plan">
     <div class="wrap grid-2">
       <div>
-        <h2>Visiativ PLM, la <em>continuité d’Audros</em></h2>
-        <p class="lead">Visiativ PLM est l’évolution de la suite logicielle Audros, dont l’éditeur lyonnais Visiativ a fait l’acquisition en 2018 pour enrichir son offre dans le domaine du PLM.</p>
-        <p>Cette continuité garantit aux clients existants la pérennité de leur solution, tout en bénéficiant des innovations du groupe. En tant qu’intégrateur de la suite et partenaire privilégié de l’éditeur, Kirving est un acteur majeur de l’écosystème Visiativ PLM.</p>
+        <h2 set:html={em(t.visiativ.h2)} />
+        <p class="lead">{t.visiativ.lead}</p>
+        <p>{t.visiativ.p}</p>
       </div>
       <ul class="ticks vis">
-        <li>Une plateforme PLM moderne et évolutive</li>
-        <li>Des modules métier adaptés à l’industrie</li>
-        <li>Une meilleure interopérabilité avec les autres solutions Visiativ</li>
-        <li>Une expérience utilisateur améliorée</li>
-        <li><a href="https://www.visiativ.com/famille-produits/visiativ-plm/" rel="noopener">Visiativ PLM sur le site de l’éditeur</a></li>
+        {t.visiativ.items.map((x) => <li>{x}</li>)}
+        <li><a href="https://www.visiativ.com/famille-produits/visiativ-plm/" rel="noopener">{t.visiativ.vendorLink}</a></li>
       </ul>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><h2>Ils gèrent leurs données techniques <em>avec nous</em></h2><p>Trois retours d’expérience publiés par nos clients.</p></div>
+      <div class="sec-head"><h2 set:html={em(t.refs.h2)} /><p>{t.refs.p}</p></div>
       <div class="grid-3">
-        <a class="ref" href="/temoignage-client-raydiall/"><h3>Raydiall Automotive</h3><p>« L’ensemble des objectifs a été atteint dans le respect des délais et du planning défini. »</p><span class="small muted">Yannick Gay, Serial Product Department Manager</span></a>
-        <a class="ref" href="/le-plm-chez-cobham-slip-rings-la-polyvalence-de-la-solution-audros/"><h3>Everaxis</h3><p>« Nous avons un lien CAO, Audros, ERP qui fonctionne parfaitement, et qui facilite le travail de nos collaborateurs. »</p><span class="small muted">Gilles Gautier, responsable IT, et Anais Favrat, chef de projet R&D</span></a>
-        <a class="ref" href="/notre-partenariat-avec-radiall/"><h3>Radiall</h3><p>Retour sur un partenariat de longue durée autour de la solution PLM du groupe.</p><span class="small muted">Lire le retour d’expérience</span></a>
+        {t.refs.items.map((r, i) => (<a class="ref" href={refLinks[i]} hreflang="fr"><h3>{r.t}</h3><p>{r.p}</p><span class="small muted">{r.by}</span></a>))}
       </div>
     </div>
   </section>
 
   <section class="sec bg-paper">
     <div class="wrap faqw">
-      <div><div class="label">Questions fréquentes</div><h2>Le PLM et la GED, <em>en clair</em></h2><p class="muted">Ce que les industriels nous demandent le plus souvent avant de se lancer.</p></div>
+      <div><div class="label">{t.faq.label}</div><h2 set:html={em(t.faq.h2)} /><p class="muted">{t.faq.p}</p></div>
       <Faq items={faq} />
     </div>
   </section>
 
-  <Suite items={[L.kad, L.apps, { t: 'Comment cibler son PLM ?', d: 'Les critères pour identifier la solution adaptée à votre organisation.', h: '/comment-cibler-son-plm/' }]} />
+  <Suite items={[L.kad, L.apps, { ...t.target, h: '/comment-cibler-son-plm/' }]} />
   <Cta />
 </Base>
+
 <style>
   .deux h2 { margin-bottom: 18px; }
   .deux .ticks { margin-top: 20px; }

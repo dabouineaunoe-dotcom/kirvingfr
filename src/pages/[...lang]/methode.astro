@@ -6,43 +6,36 @@ import Faq from '../../components/Faq.astro';
 import Suite from '../../components/Suite.astro';
 import Cta from '../../components/Cta.astro';
 import { liens } from '../../data/liens';
-const L = liens('fr');
-const crumbs = [{ label: 'Méthode', href: '/methode/' }];
-const engagements = [
-  ['On part de votre cas d’usage', 'Pas d’une technologie à caser. Nous commençons par comprendre où vous perdez du temps, quelle information est difficile à retrouver, quelle tâche se répète. La solution découle de là.'],
-  ['Un process clair, étape par étape', 'Cadrage, prototype sur vos vraies données, mise en production, suivi. Vous savez à chaque étape ce qui est livré, quand, et sur quels critères on décide de continuer.'],
-  ['Une valeur que vous pouvez mesurer', 'Nous fixons ensemble les indicateurs avant de commencer : temps gagné, délais raccourcis, erreurs évitées. Chaque étape est ensuite mesurée sur ces mêmes critères.'],
-  ['Vos données restent les vôtres', 'Vos données restent votre propriété. Hébergement en France ou directement sur vos serveurs, cloisonnement strict et droits d’accès respectés : c’est écrit au contrat.'],
-];
-const faq = [
-  { q: 'Par où commencer quand on ne sait pas quel cas d’usage choisir ?', a: 'C’est la situation la plus courante, et c’est exactement l’objet du cadrage. En une demi-journée avec vos équipes, nous listons les situations où du temps se perd, nous regardons quelles données sont réellement disponibles, et nous écartons les idées qui ne tiendront pas techniquement. Vous ressortez avec un cas d’usage prioritaire, des critères de réussite chiffrés, un budget et un calendrier. Vous décidez ensuite si vous lancez le prototype.' },
-  { q: 'Et si le projet ne donne pas les résultats attendus ?', a: 'C’est pour cela que nous fixons les critères de réussite dès le cadrage, et que chaque étape se termine sur un résultat mesuré face à ces critères. Vous voyez à chaque étape ce qui fonctionne, ce qui reste à ajuster et pourquoi : les décisions se prennent sur des faits, pas sur des promesses.' },
-  { q: 'Faut-il que nos données soient déjà bien rangées pour se lancer ?', a: 'Non, et c’est rarement le cas. Une partie du travail consiste justement à remettre de l’ordre : reprise de l’existant, versions, classement, référentiels, droits. C’est notre métier, hérité de quinze ans de PLM et de gestion documentaire industrielle. Le cadrage sert notamment à mesurer l’ampleur de ce chantier et à le chiffrer honnêtement avant de s’engager.' },
-  { q: 'Travaillez-vous seulement avec l’industrie ?', a: 'Non. Notre héritage est industriel (PLM, bureaux d’études, données techniques) et c’est là que nous sommes les plus à l’aise. Mais nos applications et nos projets de gestion documentaire concernent toute entreprise qui produit et consomme beaucoup de documents.' },
-];
-const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+import { em } from '../../lib/titre';
+import { dict, lp, DEFAULT_LANG, type Lang } from '../../i18n';
+import type fr from '../../i18n/fr/methode';
 export { getStaticPaths } from '../../i18n';
+const lang = (Astro.params.lang ?? DEFAULT_LANG) as Lang;
+const t = dict<typeof fr>(lang, 'methode');
+const L = liens(lang);
+const crumbs = [{ label: t.crumb, href: lp(lang, '/methode/') }];
+const cadrage = `${lp(lang, '/contact/')}?sujet=cadrage`;
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: t.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
-<Base title="Notre méthode : du cas d’usage à la solution en production | Kirving" description="Cadrage, prototype sur vos données, mise en production, suivi : la méthode Kirving, avec une durée, un livrable et des critères de réussite à chaque étape." crumbs={crumbs} schema={schema}>
-  <PageHead crumbs={crumbs} title="Un accompagnement en quatre étapes, avec un livrable à chacune"
-    lead="Chaque étape a une durée, un livrable et des critères de réussite fixés à l’avance. Vous savez à tout moment où en est votre projet et ce qu’il vous apporte.">
-    <a class="btn btn-primary" href="/contact/?sujet=cadrage">Lancer un cadrage</a>
+<Base title={t.metaTitle} description={t.metaDescription} crumbs={crumbs} schema={schema}>
+  <PageHead crumbs={crumbs} title={t.h1} lead={t.lead}>
+    <a class="btn btn-primary" href={cadrage}>{t.start}</a>
   </PageHead>
-  <section class="sec"><div class="wrap"><Methode /></div></section>
+  <section class="sec"><div class="wrap"><h2 class="sr-only">{t.stepsTitle}</h2><Methode /></div></section>
   <section class="sec bg-paper">
     <div class="wrap">
-      <div class="sec-head"><h2>Une solution n’a de valeur que si elle règle un problème que vous <em>avez vraiment.</em></h2><p>Un projet numérique réussit rarement grâce à la technologie seule. Il se joue sur le choix du problème, la mesure du gain et l’état des données. Nos quatre engagements répondent à cela.</p></div>
-      <div class="grid-4">{engagements.map((e) => (<div class="item"><h3>{e[0]}</h3><p>{e[1]}</p></div>))}</div>
+      <div class="sec-head"><h2 set:html={em(t.commitments.h2)} /><p>{t.commitments.p}</p></div>
+      <div class="grid-4">{t.commitments.items.map((e) => (<div class="item"><h3>{e.t}</h3><p>{e.d}</p></div>))}</div>
     </div>
   </section>
   <section class="sec">
     <div class="wrap faqw">
-      <div><div class="label">Questions fréquentes</div><h2>Avant de <em>se lancer</em></h2><p class="muted">Ce que les entreprises nous demandent le plus souvent avant de lancer un projet.</p></div>
-      <Faq items={faq} />
+      <div><div class="label">{t.faq.label}</div><h2 set:html={em(t.faq.h2)} /><p class="muted">{t.faq.p}</p></div>
+      <Faq items={t.faq.items} />
     </div>
   </section>
   <Suite items={[L.plm, L.apps, L.refs]} />
-  <Cta title="Lancer un cadrage." text="Une demi-journée avec vos équipes, et vous repartez avec un cas d’usage retenu, des critères de réussite, un budget et un calendrier." primary={{ label: 'Écrire à l’équipe', href: '/contact/?sujet=cadrage' }} />
+  <Cta title={t.cta.title} text={t.cta.text} primary={{ label: t.cta.primary, href: cadrage }} />
 </Base>
 <style>
 </style>

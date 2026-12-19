@@ -4,39 +4,29 @@ import PageHead from '../../components/PageHead.astro';
 import Suite from '../../components/Suite.astro';
 import Cta from '../../components/Cta.astro';
 import { liens } from '../../data/liens';
-const L = liens('fr');
 import { site } from '../../data/site';
-const crumbs = [{ label: 'Applications métier', href: '/developpement-dapplications/' }];
-const types = [
-  ['Applications intranet', 'Connectées à votre système d’information, pour les services qui n’ont pas accès au PLM.'],
-  ['Applications métier sur mesure', 'Conçues pour vos processus quand aucune solution standard ne convient.'],
-  ['Portails métiers', 'Un point d’entrée personnalisé pour vos équipes, vos clients ou vos fournisseurs.'],
-  ['Tableaux de bord', 'Des interfaces de pilotage qui rassemblent des données dispersées dans plusieurs outils.'],
-  ['Sites web', 'Réalisés de bout en bout, de la maquette à la mise en ligne.'],
-];
-const plm = ['La consultation des données produits', 'La mise en place de workflows personnalisés', 'Un accès simplifié pour les services non équipés du PLM', 'Des tableaux de bord ou catalogues personnalisés', 'La configuration de produits selon des règles métier', 'Un contrôle documentaire lors du passage de jalons projet'];
-const agile = [
-  ['Des ateliers courts et réguliers', 'Pour recueillir vos besoins et ajuster les priorités.'],
-  ['Des maquettes et prototypes rapides', 'Pour tester et valider les fonctionnalités avant de les développer.'],
-  ['Des ajustements continus', 'En fonction des retours des utilisateurs.'],
-  ['Des livraisons progressives', 'Les fonctionnalités arrivent étape par étape.'],
-];
-const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Développement d’applications métier sur mesure', serviceType: 'Développement web, intégration ERP et PLM', provider: { '@id': `${site.url}/#organisation` }, areaServed: 'FR', url: `${site.url}/developpement-dapplications/` }];
+import { em } from '../../lib/titre';
+import { dict, lp, DEFAULT_LANG, type Lang } from '../../i18n';
+import type fr from '../../i18n/fr/apps';
 export { getStaticPaths } from '../../i18n';
+const lang = (Astro.params.lang ?? DEFAULT_LANG) as Lang;
+const t = dict<typeof fr>(lang, 'apps');
+const L = liens(lang);
+const url = lp(lang, '/developpement-dapplications/');
+const crumbs = [{ label: t.crumb, href: url }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: t.schemaName, serviceType: t.schemaType, provider: { '@id': `${site.url}/#organisation` }, areaServed: 'FR', url: site.url + url, inLanguage: lang }];
 ---
-<Base title="Applications métier connectées au PLM et à l’ERP | Kirving" description="Applications web sur mesure, portails et tableaux de bord intégrés à votre système d’information, à Visiativ PLM et à votre ERP. Approche agile, à Grenoble." crumbs={crumbs} schema={schema}>
-  <PageHead crumbs={crumbs} title="Des applications métier sur mesure, branchées sur votre PLM et votre ERP"
-    lead="Quand aucune solution standard ne répond à vos besoins, nous concevons l’application adaptée à vos processus et à vos usages réels. Elle centralise l’information, automatise les tâches à faible valeur ajoutée et réduit votre dette technique."
-    facts={[{ k: 'Pour qui', v: 'DSI, directions métier, services non équipés du PLM' }, { k: 'Intégration', v: 'API et connecteurs vers Visiativ PLM et les ERP' }, { k: 'Démarche', v: 'Agile, livraisons progressives' }]}>
-    <a class="btn btn-primary" href="/contact/?sujet=application">Parler de votre projet</a>
-    <a class="btn btn-ghost" href="/kad4all/">Voir un exemple : KAD4ALL</a>
+<Base title={t.metaTitle} description={t.metaDescription} crumbs={crumbs} schema={schema}>
+  <PageHead crumbs={crumbs} title={t.h1} lead={t.lead} facts={t.facts}>
+    <a class="btn btn-primary" href={`${lp(lang, '/contact/')}?sujet=application`}>{t.talk}</a>
+    <a class="btn btn-ghost" href={lp(lang, '/kad4all/')}>{t.seeExample}</a>
   </PageHead>
 
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><h2>Ce que réalise notre <em>pôle web</em></h2><p>Chaque solution part d’un cahier des charges, que nous pouvons rédiger avec vous. L’expérience utilisateur est notre priorité : un outil que personne n’ouvre ne vaut rien.</p></div>
+      <div class="sec-head"><h2 set:html={em(t.types.h2)} /><p>{t.types.p}</p></div>
       <div class="table-scroll">
-        <table class="nomen t"><tbody>{types.map((t) => (<tr><th scope="row">{t[0]}</th><td>{t[1]}</td></tr>))}</tbody></table>
+        <table class="nomen t"><tbody>{t.types.items.map((x) => (<tr><th scope="row">{x.t}</th><td>{x.d}</td></tr>))}</tbody></table>
       </div>
     </div>
   </section>
@@ -44,37 +34,38 @@ export { getStaticPaths } from '../../i18n';
   <section class="sec bg-paper">
     <div class="wrap grid-2">
       <div>
-        <h2 class="mb">Nativement intégré à <em>Visiativ PLM</em></h2>
-        <p class="lead">Forts de quinze ans d’expérience dans le PLM, nous concevons des applications web qui dialoguent directement avec le backend de Visiativ PLM.</p>
-        <p>Nos applications se connectent aussi à votre ERP et à vos autres logiciels métier. Cette interopérabilité assure la continuité de l’information dans l’entreprise et évite toute ressaisie manuelle, donc les erreurs et les pertes de temps.</p>
+        <h2 class="mb" set:html={em(t.plm.h2)} />
+        <p class="lead">{t.plm.lead}</p>
+        <p>{t.plm.p}</p>
       </div>
       <div>
-        <h3 class="mb2">Ce que cela permet, par exemple</h3>
-        <ul class="ticks">{plm.map((p) => <li>{p}</li>)}</ul>
+        <h3 class="mb2">{t.plm.h3}</h3>
+        <ul class="ticks">{t.plm.items.map((p) => <li>{p}</li>)}</ul>
       </div>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><h2>Agilité et <em>co-construction</em></h2><p>Nous travaillons étroitement avec les utilisateurs tout au long du projet. Le résultat : des solutions qui s’installent réellement dans les usages quotidiens.</p></div>
-      <div class="grid-4">{agile.map((a) => (<div class="item"><h3>{a[0]}</h3><p>{a[1]}</p></div>))}</div>
+      <div class="sec-head"><h2 set:html={em(t.agile.h2)} /><p>{t.agile.p}</p></div>
+      <div class="grid-4">{t.agile.items.map((a) => (<div class="item"><h3>{a.t}</h3><p>{a.d}</p></div>))}</div>
     </div>
   </section>
 
   <section class="sec bg-plan">
     <div class="wrap kad">
       <div>
-        <h2>Un exemple à essayer : <em>KAD4ALL</em></h2>
-        <p class="lead">Notre explorateur de fichiers CAO est né de cette démarche : un besoin de terrain, un portail web simple, des évolutions décidées avec les utilisateurs.</p>
+        <h2 set:html={em(t.kad.h2)} />
+        <p class="lead">{t.kad.lead}</p>
       </div>
-      <div class="btn-row"><a class="btn btn-primary" href={site.kad4allDemo} rel="noopener">Ouvrir la démonstration</a><a class="btn btn-ghost" href="/kad4all/">Découvrir KAD4ALL</a></div>
+      <div class="btn-row"><a class="btn btn-primary" href={site.kad4allDemo} rel="noopener">{t.kad.open}</a><a class="btn btn-ghost" href={lp(lang, '/kad4all/')}>{t.kad.discover}</a></div>
     </div>
   </section>
 
   <Suite items={[L.plm, L.kad, L.methode]} />
   <Cta />
 </Base>
+
 <style>
   .t tbody th { width: 32%; font-size: 1.2rem; }
   .t td { color: var(--ink-2); }

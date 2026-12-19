@@ -8,54 +8,54 @@ import Logos from '../../components/Logos.astro';
 import Temoignages from '../../components/Temoignages.astro';
 import Methode from '../../components/Methode.astro';
 import Cta from '../../components/Cta.astro';
+import Bandeau from '../../components/Bandeau.astro';
 import { offreSlugs, site } from '../../data/site';
-import { dict, lp, DEFAULT_LANG, type Lang } from '../../i18n';
-const lang = (Astro.params.lang ?? DEFAULT_LANG) as Lang;
-const c = dict(lang, 'common');
-const offres = c.offres.map((o: { titre: string; resume: string; pour: string }, i: number) => ({ ...o, rep: i + 1, slug: lp(lang, offreSlugs[i]) }));
 import { titre } from '../../lib/titre';
+import { dict, lp, DATE_LOCALES, DEFAULT_LANG, type Lang } from '../../i18n';
+import type fr from '../../i18n/fr/home';
 import equipe from '../../assets/img/equipe-ekiden.jpg';
 import kad from '../../assets/img/kad4all-ecran.png';
-import Bandeau from '../../components/Bandeau.astro';
 import ph1 from '../../assets/carrousel/Environnement-industriel.webp';
 import ph2 from '../../assets/carrousel/Innovation-industriel.webp';
 import ph3 from '../../assets/carrousel/industrie.webp';
+export { getStaticPaths } from '../../i18n';
+
+const lang = (Astro.params.lang ?? DEFAULT_LANG) as Lang;
+const t = dict<typeof fr>(lang, 'home');
+const c = dict(lang, 'common');
+const offres = c.offres.map((o: { titre: string; resume: string; pour: string }, i: number) => ({ ...o, rep: i + 1, slug: lp(lang, offreSlugs[i]) }));
 const apercus = [ph1, ph2, ph3];
 
 const posts = (await getCollection('actualites')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
-const fmt = (d: Date) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmt = (d: Date) => d.toLocaleDateString(DATE_LOCALES[lang], { day: 'numeric', month: 'long', year: 'numeric' });
 
-const besoins = [
-  { q: 'Vos équipes cherchent un plan pendant un quart d’heure', r: 'Un référentiel unique pour les plans, les nomenclatures et les documents, avec versions et droits.', l: 'Intégration PLM et GED', h: '/integration-plm-ged/' },
-  { q: 'La production demande ses plans au bureau d’études', r: 'Un portail web qui donne accès aux fichiers SolidWorks à toute l’entreprise, sans rien installer.', l: 'KAD4ALL', h: '/kad4all/' },
-  { q: 'Vos logiciels ne se parlent pas, on ressaisit', r: 'Des applications et des passerelles sur mesure entre le PLM, l’ERP et vos outils métier.', l: 'Applications métier', h: '/developpement-dapplications/' },
+const besoinLiens = [
+  { l: c.liens.plm.t, h: lp(lang, '/integration-plm-ged/') },
+  { l: c.liens.kad.t, h: lp(lang, '/kad4all/') },
+  { l: c.liens.apps.t, h: lp(lang, '/developpement-dapplications/') },
 ];
+const besoins = t.needs.items.map((b, i) => ({ ...b, ...besoinLiens[i] }));
 
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Kirving', url: site.url, inLanguage: 'fr-FR', publisher: { '@id': `${site.url}/#organisation` } },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Kirving', url: site.url, inLanguage: DATE_LOCALES[lang], publisher: { '@id': `${site.url}/#organisation` } },
   {
     '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': `${site.url}/#agence`, name: 'Kirving', url: site.url, image: `${site.url}/og.png`,
-    telephone: '+33476311826', email: site.email, priceRange: 'Sur devis', areaServed: 'FR',
+    telephone: '+33476311826', email: site.email, priceRange: t.schema.priceRange, areaServed: 'FR',
     address: { '@type': 'PostalAddress', streetAddress: 'CityParc de la Tuilerie, 38 C rue de la Tuilerie', postalCode: '38170', addressLocality: 'Seyssinet-Pariset', addressCountry: 'FR' },
-    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Offre Kirving', itemListElement: offres.map((o) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o.titre, description: o.resume, url: site.url + o.slug } })) },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: t.schema.catalog, itemListElement: offres.map((o) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o.titre, description: o.resume, url: site.url + o.slug } })) },
   },
 ];
-export { getStaticPaths } from '../../i18n';
 ---
-<Base
-  title="Kirving | Intégrateur PLM, GED et IA pour l’industrie à Grenoble"
-  description="Kirving intègre Visiativ PLM et la GED, développe vos applications métier et accompagne les industriels dans l’IA. À Grenoble, depuis 2012."
-  schema={schema}
->
+<Base title={t.metaTitle} description={t.metaDescription} schema={schema}>
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-txt">
-        <div class="label no-rv hl"><span>Ingénierie numérique &amp; IA<span class="hide-s">, Grenoble depuis 2012</span></span></div>
-        <h1 data-split class="is-in" set:html={titre('Le numérique|au service|de *~l’industrie.~*')} />
-        <p class="lead hl2">Kirving aide les industriels à organiser leurs données techniques, à développer leurs applications métier et à automatiser leurs tâches grâce à l’IA.</p>
+        <div class="label no-rv hl"><span>{t.hero.label}<span class="hide-s">{t.hero.labelMore}</span></span></div>
+        <h1 data-split class="is-in" set:html={titre(t.hero.h1)} />
+        <p class="lead hl2">{t.hero.lead}</p>
         <div class="btn-row hl3">
-          <a class="btn btn-primary" href="#expertises">Nos expertises</a>
-          <a class="link" href="/contact/">Parler de votre projet</a>
+          <a class="btn btn-primary" href="#expertises">{t.hero.primary}</a>
+          <a class="link" href={lp(lang, '/contact/')}>{t.hero.secondary}</a>
         </div>
       </div>
       <Carrousel />
@@ -63,14 +63,14 @@ export { getStaticPaths } from '../../i18n';
   </section>
 
   <section class="partners">
-    <p class="small-label">Ils nous font confiance</p>
+    <p class="small-label">{t.trust}</p>
     <Logos />
   </section>
 
   <section class="sec" id="expertises">
     <div class="wrap">
-      <div class="label">Nos expertises</div>
-      <h2 class="h-big" data-split set:html={titre('De la donnée technique à *l’automatisation.*')} />
+      <div class="label">{t.expertise.label}</div>
+      <h2 class="h-big" data-split set:html={titre(t.expertise.h2)} />
       <div class="services" data-services>
         <div class="apercu" aria-hidden="true">
           {apercus.map((img) => (<Image src={img} alt="" widths={[520]} sizes="260px" loading="lazy" />))}
@@ -79,7 +79,7 @@ export { getStaticPaths } from '../../i18n';
           <a class="service rv" style={`--d:${i}`} href={o.slug} data-i={i}>
             <b>0{o.rep}</b>
             <h3>{o.titre}</h3>
-            <p>{o.resume}<span class="pour">Pour : {o.pour}</span></p>
+            <p>{o.resume}<span class="pour">{t.expertise.forWhom} {o.pour}</span></p>
             <i aria-hidden="true">↗</i>
           </a>
         ))}
@@ -90,35 +90,35 @@ export { getStaticPaths } from '../../i18n';
   <section class="sec bg-paper fig-sec">
     <div class="wrap fig-grid">
       <div>
-        <div class="label">Une offre, trois couches</div>
-        <h2 data-split set:html={titre('Des données rangées, puis *mises au travail.*')} />
-        <p class="lead">Chaque couche s’appuie sur la précédente. C’est pour cela que nous avons commencé par le PLM : sans données fiables, aucune application ni aucun agent ne tient ses promesses.</p>
+        <div class="label">{t.layers.label}</div>
+        <h2 data-split set:html={titre(t.layers.h2)} />
+        <p class="lead">{t.layers.lead}</p>
         <dl class="chiffres">
-          <div class="rv" style="--d:0"><dt>Création de Kirving</dt><dd><span data-count="2012" data-from="1990">2012</span></dd></div>
-          <div class="rv" style="--d:1"><dt>Projets réalisés</dt><dd><span data-count="150">150</span></dd></div>
-          <div class="rv" style="--d:2"><dt>Clients accompagnés</dt><dd><span data-count="100">100</span></dd></div>
-          <div class="rv" style="--d:3"><dt>Collaborateurs</dt><dd><span data-count="14">14</span></dd></div>
+          <div class="rv" style="--d:0"><dt>{t.layers.stats.founded}</dt><dd><span data-count="2012" data-from="1990">2012</span></dd></div>
+          <div class="rv" style="--d:1"><dt>{t.layers.stats.projects}</dt><dd><span data-count="150">150</span></dd></div>
+          <div class="rv" style="--d:2"><dt>{t.layers.stats.clients}</dt><dd><span data-count="100">100</span></dd></div>
+          <div class="rv" style="--d:3"><dt>{t.layers.stats.staff}</dt><dd><span data-count="14">14</span></dd></div>
         </dl>
       </div>
       <figure class="fig">
         <Schema />
-        <figcaption><b>FIG. 05</b>&nbsp;&nbsp;/&nbsp;&nbsp;Vue éclatée de l’offre</figcaption>
+        <figcaption><b>FIG. 05</b>&nbsp;&nbsp;/&nbsp;&nbsp;{t.layers.caption}</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <div class="label">Par où commencer</div>
+      <div class="label">{t.needs.label}</div>
       <div class="sec-head">
-        <h2 data-split set:html={titre('Partez de votre situation, *pas d’un catalogue.*')} />
-        <p>Trois situations que nous rencontrons chaque semaine chez les industriels. Chacune a une réponse précise, et nous vous dirons franchement si un simple paramétrage suffit.</p>
+        <h2 data-split set:html={titre(t.needs.h2)} />
+        <p>{t.needs.p}</p>
       </div>
       <ul class="besoins">
         {besoins.map((b, i) => (
           <li class="rv" style={`--d:${i % 3}`}>
             <a href={b.h}>
-              <h3>« {b.q} »</h3>
+              <h3>{b.q}</h3>
               <p>{b.r}</p>
               <span class="tag card-foot">{b.l}<i aria-hidden="true">↗</i></span>
             </a>
@@ -135,42 +135,40 @@ export { getStaticPaths } from '../../i18n';
     <div class="wrap kadsec">
       <div>
         <div class="label">KAD4ALL</div>
-        <h2 data-split set:html={titre('Retrouvez vos|*fichiers CAO.*')} />
-        <p class="lead">Avec KAD4ALL, la production, les méthodes, les achats et la qualité retrouvent un plan, une pièce ou un assemblage SolidWorks depuis leur navigateur, sans dépendre du bureau d’études.</p>
+        <h2 data-split set:html={titre(t.kad.h2)} />
+        <p class="lead">{t.kad.lead}</p>
         <ul class="ticks rv">
-          <li>Recherche par référence, client, matière ou dimensions</li>
-          <li>Aucune installation sur les postes, aucun fichier déplacé</li>
-          <li>Démonstration en ligne, en accès immédiat</li>
+          {t.kad.items.map((x) => <li>{x}</li>)}
         </ul>
         <div class="btn-row">
-          <a class="btn btn-primary" href="/kad4all/">Découvrir KAD4ALL</a>
-          <a class="link" href={site.kad4allDemo} rel="noopener">Essayer la démonstration</a>
+          <a class="btn btn-primary" href={lp(lang, '/kad4all/')}>{t.kad.discover}</a>
+          <a class="link" href={site.kad4allDemo} rel="noopener">{t.kad.tryDemo}</a>
         </div>
       </div>
-      <a class="kad rv" href="/kad4all/" aria-label="Découvrir KAD4ALL">
-        <Image src={kad} alt="Écran de recherche de KAD4ALL avec des vignettes de pièces" widths={[500, 900]} sizes="(max-width: 860px) 90vw, 46vw" />
+      <a class="kad rv" href={lp(lang, '/kad4all/')} aria-label={t.kad.discover}>
+        <Image src={kad} alt={t.kad.alt} widths={[500, 900]} sizes="(max-width: 860px) 90vw, 46vw" />
       </a>
     </div>
   </section>
 
   <section class="sec bg-paper">
     <div class="wrap">
-      <div class="label">Méthode</div>
+      <div class="label">{t.method.label}</div>
       <div class="sec-head">
-        <h2 data-split set:html={titre('Un cas d’usage, un prototype, *puis la production.*')} />
-        <p>Nous ne partons pas d’une technologie à placer. Nous partons d’une tâche qui vous coûte du temps, et nous prouvons le gain sur vos données avant d’aller plus loin.</p>
+        <h2 data-split set:html={titre(t.method.h2)} />
+        <p>{t.method.p}</p>
       </div>
       <Methode />
-      <p class="apres"><a class="link" href="/methode/">La méthode en détail et les questions fréquentes</a></p>
+      <p class="apres"><a class="link" href={lp(lang, '/methode/')}>{t.method.more}</a></p>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <div class="label">Témoignages</div>
+      <div class="label">{t.testimonials.label}</div>
       <div class="sec-head">
-        <h2 data-split set:html={titre('Ce qu’en disent *nos clients.*')} />
-        <p>Petzl, KUKA, Crouzet, Radiall, Raydiall, Everaxis et TESA nous confient leurs données techniques. <a href="/references/">Voir les références.</a></p>
+        <h2 data-split set:html={titre(t.testimonials.h2)} />
+        <p>{t.testimonials.p} <a href={lp(lang, '/references/')}>{t.testimonials.link}</a></p>
       </div>
       <Temoignages />
     </div>
@@ -179,33 +177,31 @@ export { getStaticPaths } from '../../i18n';
   <section class="sec bg-paper" id="equipe">
     <div class="wrap equipe">
       <div class="ph-wrap rv">
-        <Image src={equipe} alt="Six collaborateurs de Kirving à l’arrivée de l’Ekiden de Grenoble 2026" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 44vw" class="ph" data-plx="46" />
-        <span class="ph-cap">FIG. 08&nbsp;&nbsp;/&nbsp;&nbsp;Ekiden de Grenoble 2026</span>
+        <Image src={equipe} alt={t.team.alt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 44vw" class="ph" data-plx="46" />
+        <span class="ph-cap">FIG. 08&nbsp;&nbsp;/&nbsp;&nbsp;{t.team.caption}</span>
       </div>
       <div>
-        <div class="label">À propos de Kirving</div>
-        <h2 data-split set:html={titre('Une équipe à *Grenoble.*')} />
-        <p class="lead">Depuis quinze ans, nous travaillons sur les données techniques des industriels. Les personnes qui cadrent votre projet sont celles qui le construisent, et celles que vous rappelez six mois plus tard.</p>
+        <div class="label">{t.team.label}</div>
+        <h2 data-split set:html={titre(t.team.h2)} />
+        <p class="lead">{t.team.lead}</p>
         <ul class="ticks rv">
-          <li>Quinze ans dans les environnements industriels : PLM, nomenclatures, plans, procédures qualité.</li>
-          <li>Des projets dimensionnés à votre besoin réel, sans usine à projet.</li>
-          <li>Un support disponible avant, pendant et après chaque déploiement.</li>
+          {t.team.items.map((x) => <li>{x}</li>)}
         </ul>
-        <a class="link" href="/a-propos/">Rencontrer l’équipe</a>
+        <a class="link" href={lp(lang, '/a-propos/')}>{t.team.link}</a>
       </div>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <div class="label">Actualités</div>
+      <div class="label">{t.news.label}</div>
       <div class="sec-head">
-        <h2 data-split set:html={titre('Du côté *de Kirving.*')} />
-        <p>Conseils PLM, nouveautés et vie de l’équipe. <a href="/actualites/">Toutes les actualités.</a></p>
+        <h2 data-split set:html={titre(t.news.h2)} />
+        <p>{t.news.p} <a href={lp(lang, '/actualites/')}>{t.news.link}</a></p>
       </div>
       <div class="grid-3">
         {posts.map((p) => (
-          <a class="post" href={`/${p.id}/`}>
+          <a class="post" href={`/${p.id}/`} hreflang="fr">
             <span class="pimg">{p.data.cover && <Image src={p.data.cover} alt="" widths={[360, 640]} sizes="(max-width: 720px) 100vw, 30vw" />}</span>
             <span class="pmeta">{p.data.category} · {fmt(p.data.date)}</span>
             <h3>{p.data.title}</h3>
