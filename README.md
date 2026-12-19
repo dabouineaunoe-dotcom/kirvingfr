@@ -20,8 +20,7 @@ npm run preview  # sert dist/ en local
 | `src/pages/intelligence-artificielle/` | Page relais vers kirvingia.fr |
 | `src/content/actualites/` | Les articles, en Markdown. Ajouter un fichier `.md` publie un article. |
 | `src/data/site.ts` | Coordonnées, menu, clients, témoignages, nomenclature de l'offre |
-| `src/data/simulation-*.json` | Questions des deux diagnostics |
-| `src/components/` | En-tête, pied de page, schéma de l'accueil, carrousel, diagnostic |
+| `src/components/` | En-tête, pied de page, schéma de l'accueil, carrousel |
 | `src/styles/global.css` | Couleurs, typographie (Inter Tight, Instrument Serif, JetBrains Mono), grilles, animations |
 | `src/components/Carrousel.astro` | Carrousel du hero, avec les photos reprises de kirving.fr |
 | `src/lib/titre.ts` | Titres animés : `*mots*` en italique, `*~mots~*` avec trait orange, `\|` pour un retour à la ligne |

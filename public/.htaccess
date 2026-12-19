@@ -9,6 +9,8 @@ RewriteRule ^intelligence-artificielle/claude/?$ https://kirvingia.fr/solutions-
 RewriteRule ^intelligence-artificielle/formation/?$ https://kirvingia.fr/formation-ia-claude/ [R=301,L]
 RewriteRule ^intelligence-artificielle/cas-d-usage/(.*)$ https://kirvingia.fr/cas-d-usage/$1 [R=301,L]
 RewriteRule ^simulation-projet-ia/?$ /intelligence-artificielle/ [R=301,L]
+RewriteRule ^simulation-projet-ged-plm/?$ /integration-plm-ged/ [R=301,L]
+RewriteRule ^simulation-projet-dev-app/?$ /developpement-dapplications/ [R=301,L]
 RewriteRule ^sitemaps?\.xml$ /sitemap-index.xml [R=301,L]
 
 <IfModule mod_expires.c>

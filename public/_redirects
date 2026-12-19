@@ -12,3 +12,7 @@
 /intelligence-artificielle/formation/      https://kirvingia.fr/formation-ia-claude/  301
 /intelligence-artificielle/cas-d-usage/*   https://kirvingia.fr/cas-d-usage/:splat    301
 /simulation-projet-ia/                     /intelligence-artificielle/                301
+
+# Diagnostics en ligne retirés
+/simulation-projet-ged-plm/                /integration-plm-ged/                      301
+/simulation-projet-dev-app/                /developpement-dapplications/              301
