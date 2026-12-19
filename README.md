@@ -16,15 +16,32 @@ npm run preview  # sert dist/ en local
 
 | Dossier | Contenu |
 | --- | --- |
-| `src/pages/` | Une page par fichier. Les adresses du site WordPress sont conservées. |
-| `src/pages/intelligence-artificielle/` | Page relais vers kirvingia.fr |
+| `src/pages/[...lang]/` | Les pages traduites. Chaque fichier produit la page française (à la racine) et ses versions `/en/`, `/es/`, `/pt/`, `/it/`, `/de/`. |
+| `src/pages/[slug].astro` | Gabarit des articles, publiés en français uniquement |
+| `src/i18n/` | Les textes, un dossier par langue et un fichier par page (`fr/` est la source) |
 | `src/content/actualites/` | Les articles, en Markdown. Ajouter un fichier `.md` publie un article. |
-| `src/data/site.ts` | Coordonnées, menu, clients, témoignages, nomenclature de l'offre |
+| `src/data/site.ts` | Coordonnées, clients, adresses des offres |
 | `src/components/` | En-tête, pied de page, schéma de l'accueil, carrousel |
-| `src/styles/global.css` | Couleurs, typographie (Inter Tight, Instrument Serif, JetBrains Mono), grilles, animations |
-| `src/components/Carrousel.astro` | Carrousel du hero, avec les photos reprises de kirving.fr |
-| `src/lib/titre.ts` | Titres animés : `*mots*` en italique, `*~mots~*` avec trait orange, `\|` pour un retour à la ligne |
-| `src/components/Bandeau.astro` | Bande de mots-clés en défilement |
+| `src/styles/global.css` | Couleurs, typographie, grilles, animations, impression |
+| `src/lib/titre.ts` | Titres : `*mots*` en italique, `*~mots~*` avec trait orange, `\|` pour un retour à la ligne |
+
+## Langues
+
+Six langues : français (langue source, à la racine), anglais, espagnol, portugais, italien, allemand.
+
+- Modifier un texte : l'éditer dans `src/i18n/fr/<page>.ts`, puis reporter le changement dans le même fichier des autres langues.
+- Les clés, l'ordre des listes et les marqueurs (`*`, `~`, `|`, `{mail}`) doivent rester identiques d'une langue à l'autre.
+- Si un fichier manque dans une langue, la page s'affiche en français.
+- Chaque page déclare ses versions dans les autres langues (`hreflang`) et le plan du site les liste.
+- Les articles restent en français ; les pages traduites le signalent.
+
+## Qualité
+
+- HTML valide, accessibilité vérifiée avec axe (WCAG 2.2 AA) et Lighthouse
+- Navigation au clavier, lien d'évitement, contrastes conformes, cibles tactiles de 24 px minimum
+- Animations coupées si le système le demande, et interrupteur « Animations » en pied de page
+- Feuille de style d'impression
+- En-têtes de sécurité et de cache dans `public/_headers` (Cloudflare Pages)
 
 ## Formulaire de contact
 

@@ -1,0 +1,120 @@
+// Gemeinsame Texte der gesamten Website (Deutsch).
+// In Titeln: *Wörter* = kursiver Akzent, *~Wörter~* = Akzent mit orangefarbenem Strich, | = Zeilenumbruch.
+import type fr from '../fr/common';
+
+const d: typeof fr = {
+  skip: 'Zum Inhalt springen',
+  home: 'Startseite',
+  breadcrumb: 'Brotkrumenpfad',
+  logoLabel: 'Kirving, Startseite',
+  navLabel: 'Hauptnavigation',
+  menu: 'Menü',
+  contactUs: 'Kontakt aufnehmen',
+  support: 'Kundensupport',
+  langLabel: 'Sprache',
+  frenchOnly: 'auf Französisch',
+  rssTitle: 'Neuigkeiten von Kirving',
+  nav: {
+    plm: 'PLM und DMS',
+    apps: 'Fachanwendungen',
+    ia: 'Künstliche Intelligenz',
+    kad: 'KAD4ALL',
+    refs: 'Referenzen',
+    about: 'Über uns',
+  },
+  footer: {
+    offer: 'Angebot',
+    company: 'Unternehmen',
+    contact: 'Kontakt',
+    plm: 'PLM- und DMS-Integration',
+    apps: 'Fachanwendungen',
+    ia: 'Künstliche Intelligenz',
+    method: 'Vorgehen',
+    about: 'Über uns',
+    refs: 'Referenzen',
+    news: 'Aktuelles',
+    legalLine: 'Grenoble, Frankreich · SARL mit einem Stammkapital von 10.000 €, RCS Grenoble 752 478 560',
+    legal: 'Impressum',
+    privacy: 'Datenschutz',
+    top: 'Nach oben',
+    motion: 'Animationen',
+    motionOn: 'eingeschaltet',
+    motionOff: 'ausgeschaltet',
+  },
+  cta: {
+    label: 'Kontakt',
+    title: 'Sprechen wir über Ihr *Projekt.*',
+    text: 'Schildern Sie uns Ihre Situation in ein paar Zeilen. Innerhalb von 24 Stunden antwortet Ihnen jemand aus dem Team, der das Thema kennt. Unverbindlich.',
+    primary: 'Dem Team schreiben',
+    secondary: 'Gespräch vereinbaren',
+    phone: 'Oder telefonisch unter',
+  },
+  suiteTitle: 'Mehr erfahren',
+  clientsLabel: 'Kunden von Kirving',
+  // Angebote (Liste der Fachgebiete, Katalog)
+  offres: [
+    { titre: 'PLM- und DMS-Integration', resume: 'Wir verknüpfen Ihre Zeichnungen, Stücklisten und Dokumente, damit Konstruktionsbüro und Fertigung mit derselben Version arbeiten. Visiativ PLM (früher Audros).', pour: 'Konstruktion, Arbeitsvorbereitung, Qualität' },
+    { titre: 'Fachanwendungen', resume: 'Wir entwickeln Web- und Mobilanwendungen und binden sie an Ihr PLM und Ihr ERP an. So entfallen Doppelerfassungen.', pour: 'Abteilungen ohne PLM-Zugang, IT-Leitung' },
+    { titre: 'Künstliche Intelligenz', resume: 'KI-Agenten, Automatisierung und Schulung der Teams: Unser KI-Angebot finden Sie auf der eigenen Website Kirving IA.', pour: 'Einkauf, Qualität, Presales, Personal, Recht' },
+  ],
+  // Links „Mehr erfahren“
+  liens: {
+    ia: { t: 'Künstliche Intelligenz', d: 'KI-Agenten, Automatisierung und Schulung: unser KI-Angebot auf eigener Website.' },
+    methode: { t: 'Vorgehen', d: 'Die vier Schritte, ihre Dauer und was Sie jeweils erhalten.' },
+    plm: { t: 'PLM- und DMS-Integration', d: 'Visiativ PLM: die zentrale Datenbasis für Ihre technischen Daten.' },
+    apps: { t: 'Fachanwendungen', d: 'Portale und Werkzeuge nach Maß, angebunden an Ihr PLM und Ihr ERP.' },
+    kad: { t: 'KAD4ALL', d: 'Der Explorer für SolidWorks-CAD-Dateien, für das ganze Unternehmen.' },
+    refs: { t: 'Referenzen', d: 'Erfahrungsberichte von Raydiall, Everaxis und Radiall.' },
+  },
+  methode: {
+    delivered: 'Ergebnis',
+    etapes: [
+      { t: 'Scoping', d: '1 bis 2 Wochen', p: 'Ein halber Tag mit Ihren Teams: Wo geht Zeit verloren, welche Daten gibt es, welcher Gewinn ist das Ziel? Die Erfolgskriterien stehen in Zahlen fest, bevor entwickelt wird.', l: 'Ein ausgewählter Anwendungsfall, die Erfolgskriterien, das Budget und der Zeitplan.' },
+      { t: 'Prototyp', d: 'Dauer im Scoping festgelegt', p: 'Eine erste Version, angebunden an Ihre echten Dokumente und Werkzeuge und von Ihren Teams genutzt. Das Ergebnis wird an den vereinbarten Kriterien gemessen.', l: 'Ein nutzbarer Prototyp und eine ehrliche Messung der Ergebnisse.' },
+      { t: 'Einführung', d: 'Je nach Umfang', p: 'Stimmen die Ergebnisse, machen wir daraus eine belastbare Lösung: Einbindung in die IT-Landschaft, Zugriffsrechte, Hosting, Schulung der Anwender.', l: 'Eine Lösung im Betrieb, integriert und dokumentiert, mit geschulten Teams.' },
+      { t: 'Betreuung', d: 'Fortlaufend', p: 'Dokumente ändern sich, die Nutzung verschiebt sich. Wir beobachten die tatsächliche Nutzung, korrigieren Abweichungen und entwickeln die Lösung weiter.', l: 'Nutzungsauswertung, regelmäßige Weiterentwicklung und ein Ansprechpartner, der Ihr Projekt kennt.' },
+    ],
+  },
+  temoignages: [
+    { nom: 'Anais Favrat Lavy', role: 'Kundin, Dokumentenmanagement', texte: 'Wir arbeiten seit mehreren Jahren mit Kirving an unserem Dokumentenmanagement und sind rundum zufrieden. Das Team ist immer erreichbar, reagiert schnell und arbeitet effizient, ob im Tagesgeschäft oder bei größeren Projekten. Ein verlässlicher Partner, den wir ohne Zögern empfehlen!' },
+    { nom: 'Valérie Berthet', role: 'Strategieberaterin, KI-Projekt', texte: 'Ich habe Kirving im Rahmen eines Strategieauftrags begleitet, vor allem zu den PLM-Aktivitäten, zur Entwicklung neuer KI-Anwendungen und zum Umgang mit technischen Schulden. Besonders geschätzt habe ich die Fachkompetenz, die schnelle Reaktion und die Fähigkeit, sich auf die operativen Anforderungen einzustellen. Die Zusammenarbeit war reibungslos und lösungsorientiert.' },
+    { nom: 'Pascal Bonnard', role: 'Partner, Integrationsprojekte', texte: 'Ich arbeite mit Kirving partnerschaftlich an einigen Projekten bei gemeinsamen Kunden, bei denen das Team überwiegend PLM-Themen betreut. Das Team ist auf seinen Gebieten wirklich kompetent, und Kirving hat stets dafür gesorgt, erreichbar zu sein, um Anfragen zu beantworten und Prioritäten zu steuern.' },
+  ],
+  carrousel: {
+    label: 'Kirving in Bildern',
+    roledescription: 'Karussell',
+    more: 'mehr erfahren',
+    choose: 'Bild auswählen',
+    image: 'Bild',
+    pause: 'Wiedergabe anhalten',
+    play: 'Wiedergabe fortsetzen',
+    medal: 'PLM · DMS · ANWENDUNGEN · KI · GRENOBLE ·',
+    slides: [
+      { fig: 'Technische Daten', titre: 'Ihre technischen Daten, endlich im Griff', alt: 'Gefräste mechanische Teile auf technischen Zeichnungen' },
+      { fig: 'Industrie und KI', titre: 'Die Industrie von morgen: Mensch und KI gemeinsam', alt: 'Automatisierte industrielle Fertigungslinie' },
+      { fig: 'Fachanwendungen', titre: 'Digitale Lösungen im Dienst der Industrie', alt: 'Fertigungshalle mit automatisierten Maschinen' },
+      { fig: 'Das Team', titre: 'Einsatz und Teamgeist', alt: 'Start des Ekiden de Grenoble 2026, an dem das Kirving-Team teilgenommen hat' },
+    ],
+  },
+  schema: {
+    title: 'Explosionsdarstellung des Kirving-Angebots',
+    desc: 'Drei Ebenen, die auf Ihren vorhandenen Werkzeugen aufsetzen: PLM und DMS, Fachanwendungen, dann KI-Agenten.',
+    layers: [
+      ['PLM und DMS', 'Die zentrale Datenbasis'],
+      ['Fachanwendungen', 'Bringen Daten in Fluss'],
+      ['Künstliche Intelligenz', 'Auf kirvingia.fr'],
+    ],
+    tools: ['Ihre vorhandenen Werkzeuge', 'CAD, ERP, Dateien'],
+  },
+  bandeau: ['PLM', 'DMS', 'CAD', 'ERP', 'Fachanwendungen', 'Stücklisten', 'Visiativ PLM', 'KAD4ALL'],
+  notFound: {
+    title: 'Seite nicht gefunden | Kirving',
+    description: 'Diese Seite gibt es nicht oder sie wurde verschoben.',
+    h1: 'Diese Seite gibt es nicht, oder sie hat eine neue Adresse.',
+    lead: 'Die Website wurde neu aufgebaut. Hier sind die wichtigsten Einstiege.',
+    back: 'Zur Startseite',
+    contact: 'Kontakt',
+  },
+};
+
+export default d;

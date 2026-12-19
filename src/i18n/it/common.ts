@@ -1,0 +1,120 @@
+// Testi comuni a tutto il sito (italiano).
+// Nei titoli: *parole* = corsivo d'accento, *~parole~* = accento con tratto arancione, | = a capo.
+import type fr from '../fr/common';
+
+const d: typeof fr = {
+  skip: 'Passare al contenuto',
+  home: 'Home',
+  breadcrumb: 'Percorso di navigazione',
+  logoLabel: 'Kirving, home',
+  navLabel: 'Navigazione principale',
+  menu: 'Menu',
+  contactUs: 'Contattateci',
+  support: 'Assistenza clienti',
+  langLabel: 'Lingua',
+  frenchOnly: 'in francese',
+  rssTitle: 'Notizie Kirving',
+  nav: {
+    plm: 'PLM e GED',
+    apps: 'Applicazioni aziendali',
+    ia: 'Intelligenza artificiale',
+    kad: 'KAD4ALL',
+    refs: 'Referenze',
+    about: 'Chi siamo',
+  },
+  footer: {
+    offer: 'Offerta',
+    company: 'Azienda',
+    contact: 'Contatti',
+    plm: 'Integrazione PLM e GED',
+    apps: 'Applicazioni aziendali',
+    ia: 'Intelligenza artificiale',
+    method: 'Metodo',
+    about: 'Chi siamo',
+    refs: 'Referenze',
+    news: 'Notizie',
+    legalLine: 'Grenoble, Francia · SARL con capitale di 10.000 €, RCS Grenoble 752 478 560',
+    legal: 'Note legali',
+    privacy: 'Privacy',
+    top: 'Inizio pagina',
+    motion: 'Animazioni',
+    motionOn: 'attive',
+    motionOff: 'disattivate',
+  },
+  cta: {
+    label: 'Contatti',
+    title: 'Parliamo del vostro *progetto.*',
+    text: 'Descriveteci la situazione in poche righe. Vi risponde entro 24 ore una persona del team che conosce l’argomento, senza impegno.',
+    primary: 'Scrivere al team',
+    secondary: 'Prenotare un colloquio',
+    phone: 'Oppure per telefono al',
+  },
+  suiteTitle: 'Per approfondire',
+  clientsLabel: 'Clienti di Kirving',
+  // Offerte (elenco delle competenze, catalogo)
+  offres: [
+    { titre: 'Integrazione PLM e GED', resume: 'Colleghiamo disegni, distinte base e documenti, così ufficio tecnico e officina lavorano sulla stessa versione. Visiativ PLM (ex Audros).', pour: 'Uffici tecnici, industrializzazione, qualità' },
+    { titre: 'Applicazioni aziendali', resume: 'Progettiamo applicazioni web e mobile e le colleghiamo al vostro PLM e al vostro ERP, per evitare i doppi inserimenti.', pour: 'Reparti senza accesso al PLM, IT' },
+    { titre: 'Intelligenza artificiale', resume: 'Agenti IA, automazione e formazione dei team: la nostra offerta IA è presentata sul sito dedicato, Kirving IA.', pour: 'Acquisti, qualità, prevendita, risorse umane, legale' },
+  ],
+  // Link «Per approfondire»
+  liens: {
+    ia: { t: 'Intelligenza artificiale', d: 'Agenti IA, automazione e formazione: la nostra offerta IA sul sito dedicato.' },
+    methode: { t: 'Metodo', d: 'Le quattro fasi, la loro durata e che cosa vi viene consegnato in ciascuna.' },
+    plm: { t: 'Integrazione PLM e GED', d: 'Visiativ PLM: l’archivio unico dei vostri dati tecnici.' },
+    apps: { t: 'Applicazioni aziendali', d: 'Portali e strumenti su misura, collegati al vostro PLM e al vostro ERP.' },
+    kad: { t: 'KAD4ALL', d: 'L’esplora file CAD SolidWorks per tutta l’azienda.' },
+    refs: { t: 'Referenze', d: 'Le esperienze di Raydiall, Everaxis e Radiall.' },
+  },
+  methode: {
+    delivered: 'Consegnato',
+    etapes: [
+      { t: 'Inquadrare', d: 'Da 1 a 2 settimane', p: 'Mezza giornata con i vostri team: dove se ne va il tempo, quali dati esistono, quale risultato puntare. I criteri di successo sono quantificati prima di qualsiasi sviluppo.', l: 'Un caso d’uso scelto, i criteri di successo, il budget e il calendario.' },
+      { t: 'Prototipare', d: 'Durata definita nell’analisi iniziale', p: 'Una prima versione collegata ai vostri documenti e ai vostri strumenti reali, usata dai vostri team. Il risultato si misura sui criteri stabiliti.', l: 'Un prototipo utilizzabile e una misura onesta dei risultati.' },
+      { t: 'Mettere in produzione', d: 'In base al perimetro', p: 'Se i risultati ci sono, industrializziamo: integrazione nel sistema informativo, diritti di accesso, hosting, formazione degli utenti.', l: 'Una soluzione in esercizio, integrata e documentata, con i vostri team formati.' },
+      { t: 'Seguire', d: 'In modo continuativo', p: 'I documenti cambiano, le abitudini si spostano. Seguiamo l’uso reale, correggiamo ciò che devia e facciamo evolvere la soluzione.', l: 'Un monitoraggio dell’uso, evoluzioni regolari, un referente che conosce il vostro progetto.' },
+    ],
+  },
+  temoignages: [
+    { nom: 'Anais Favrat Lavy', role: 'Cliente, gestione documentale', texte: 'Lavoriamo con Kirving da diversi anni per la gestione della nostra GED e ne siamo pienamente soddisfatti. Il team è sempre disponibile, reattivo ed efficiente, sia per l’assistenza quotidiana sia per i progetti più impegnativi. È un partner di fiducia che raccomandiamo senza esitazione!' },
+    { nom: 'Valérie Berthet', role: 'Consulente di strategia, incarico IA', texte: 'Ho lavorato con Kirving nell’ambito di un incarico di strategia, in particolare sulle loro attività PLM, sullo sviluppo di nuove applicazioni IA e sulla gestione del debito tecnico. Ho apprezzato in modo particolare la loro competenza, la loro reattività e la capacità di adattarsi alle esigenze operative. Il confronto è stato scorrevole e orientato alle soluzioni.' },
+    { nom: 'Pascal Bonnard', role: 'Partner, progetti di integrazione', texte: 'Lavoro in partnership con Kirving su alcuni progetti presso clienti comuni, dove intervengono soprattutto su temi PLM. Il team è davvero competente nei suoi ambiti di intervento, e Kirving ha sempre fatto in modo di rendersi disponibile per rispondere alle richieste e gestire le priorità.' },
+  ],
+  carrousel: {
+    label: 'Kirving in immagini',
+    roledescription: 'carosello',
+    more: 'per saperne di più',
+    choose: 'Scegliere un’immagine',
+    image: 'Immagine',
+    pause: 'Mettere in pausa lo scorrimento',
+    play: 'Riprendere lo scorrimento',
+    medal: 'PLM · GED · APPLICAZIONI · IA · GRENOBLE ·',
+    slides: [
+      { fig: 'Dati tecnici', titre: 'I vostri dati tecnici, finalmente sotto controllo', alt: 'Pezzi meccanici lavorati appoggiati su disegni tecnici' },
+      { fig: 'Industria e IA', titre: 'L’industria di domani, tra intelligenza umana e artificiale', alt: 'Linea di produzione industriale automatizzata' },
+      { fig: 'Applicazioni aziendali', titre: 'Il digitale al servizio dell’industria', alt: 'Officina di produzione con macchine automatizzate' },
+      { fig: 'Il team', titre: 'Impegno e spirito di squadra', alt: 'Partenza dell’Ekiden de Grenoble 2026, a cui ha partecipato il team Kirving' },
+    ],
+  },
+  schema: {
+    title: 'Vista esplosa dell’offerta Kirving',
+    desc: 'Tre livelli che poggiano sui vostri strumenti esistenti: il PLM e la GED, le applicazioni aziendali, poi gli agenti IA.',
+    layers: [
+      ['PLM e GED', 'L’archivio unico'],
+      ['Applicazioni aziendali', 'Fanno circolare il dato'],
+      ['Intelligenza artificiale', 'Su kirvingia.fr'],
+    ],
+    tools: ['I vostri strumenti attuali', 'CAD, ERP, file'],
+  },
+  bandeau: ['PLM', 'GED', 'CAD', 'ERP', 'Applicazioni aziendali', 'Distinte base', 'Visiativ PLM', 'KAD4ALL'],
+  notFound: {
+    title: 'Pagina non trovata | Kirving',
+    description: 'Questa pagina non esiste o è stata spostata.',
+    h1: 'Questa pagina non esiste, oppure ha cambiato indirizzo.',
+    lead: 'Il sito è stato riorganizzato. Ecco le sezioni principali.',
+    back: 'Tornare alla home',
+    contact: 'Contatti',
+  },
+};
+
+export default d;

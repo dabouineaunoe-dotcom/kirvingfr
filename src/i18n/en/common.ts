@@ -1,0 +1,120 @@
+// Site-wide strings (British English).
+// In titles: *words* = accent italic, *~words~* = accent with orange stroke, | = line break.
+import type fr from '../fr/common';
+
+const d: typeof fr = {
+  skip: 'Skip to content',
+  home: 'Home',
+  breadcrumb: 'Breadcrumb',
+  logoLabel: 'Kirving, home',
+  navLabel: 'Main navigation',
+  menu: 'Menu',
+  contactUs: 'Contact us',
+  support: 'Customer support',
+  langLabel: 'Language',
+  frenchOnly: 'in French',
+  rssTitle: 'Kirving news',
+  nav: {
+    plm: 'PLM and EDM',
+    apps: 'Business applications',
+    ia: 'Artificial intelligence',
+    kad: 'KAD4ALL',
+    refs: 'Customers',
+    about: 'About',
+  },
+  footer: {
+    offer: 'Services',
+    company: 'Company',
+    contact: 'Contact',
+    plm: 'PLM and EDM integration',
+    apps: 'Business applications',
+    ia: 'Artificial intelligence',
+    method: 'Method',
+    about: 'About',
+    refs: 'Customers',
+    news: 'News',
+    legalLine: 'Grenoble, France · SARL with share capital of €10,000, RCS Grenoble 752 478 560',
+    legal: 'Legal notice',
+    privacy: 'Privacy',
+    top: 'Back to top',
+    motion: 'Animations',
+    motionOn: 'on',
+    motionOff: 'off',
+  },
+  cta: {
+    label: 'Contact',
+    title: 'Let’s talk about your *project.*',
+    text: 'Tell us about your situation in a few lines. Someone on the team who knows the subject will reply within 24 hours, with no obligation.',
+    primary: 'Write to the team',
+    secondary: 'Book a call',
+    phone: 'Or call us on',
+  },
+  suiteTitle: 'Read on',
+  clientsLabel: 'Kirving customers',
+  // Services (list of expertise, catalogue)
+  offres: [
+    { titre: 'PLM and EDM integration', resume: 'We link your drawings, bills of materials and documents so that the design office and the shop floor work from the same version. Visiativ PLM (formerly Audros).', pour: 'Design offices, production engineering, quality' },
+    { titre: 'Business applications', resume: 'We design web and mobile applications and connect them to your PLM and ERP, so nothing has to be keyed in twice.', pour: 'Departments without PLM access, IT' },
+    { titre: 'Artificial intelligence', resume: 'AI agents, automation and team training: our AI services have their own dedicated site, Kirving IA.', pour: 'Purchasing, quality, pre-sales, HR, legal' },
+  ],
+  // “Read on” links
+  liens: {
+    ia: { t: 'Artificial intelligence', d: 'AI agents, automation and training: our AI services on their own dedicated site.' },
+    methode: { t: 'Method', d: 'The four stages, how long each takes and what you receive at the end of each.' },
+    plm: { t: 'PLM and EDM integration', d: 'Visiativ PLM: a single source of truth for your technical data.' },
+    apps: { t: 'Business applications', d: 'Bespoke portals and tools, plugged into your PLM and ERP.' },
+    kad: { t: 'KAD4ALL', d: 'The SolidWorks CAD file explorer for the whole company.' },
+    refs: { t: 'Customers', d: 'Case studies from Raydiall, Everaxis and Radiall.' },
+  },
+  methode: {
+    delivered: 'Delivered',
+    etapes: [
+      { t: 'Scope', d: '1 to 2 weeks', p: 'Half a day with your teams: where the time goes, what data exists, what gain to aim for. Success criteria are put into figures before any development starts.', l: 'One chosen use case, the success criteria, the budget and the schedule.' },
+      { t: 'Prototype', d: 'Duration set during scoping', p: 'A first version connected to your real documents and tools, used by your teams. The result is measured against the agreed criteria.', l: 'A usable prototype and an honest measurement of the results.' },
+      { t: 'Deploy', d: 'Depends on the scope', p: 'If the results are there, we move to production: integration with your information system, access rights, hosting and user training.', l: 'A live, integrated, documented solution, with your teams trained.' },
+      { t: 'Support', d: 'Ongoing', p: 'Documents change and working habits shift. We track real usage, correct what drifts and keep the solution moving forward.', l: 'Usage monitoring, regular improvements and a contact who knows your case.' },
+    ],
+  },
+  temoignages: [
+    { nom: 'Anais Favrat Lavy', role: 'Customer, document management', texte: 'We have worked with Kirving for several years on the management of our EDM system, and we are entirely satisfied. The team is always available, responsive and efficient, whether for day-to-day support or for larger projects. They are a trusted partner and we recommend them without hesitation!' },
+    { nom: 'Valérie Berthet', role: 'Strategy consultant, AI assignment', texte: 'I worked with Kirving on a strategy assignment, covering in particular their PLM business, the development of new AI applications and the management of technical debt. I particularly valued their expertise, their responsiveness and their ability to adapt to operational challenges. Our discussions were smooth and solution-focused.' },
+    { nom: 'Pascal Bonnard', role: 'Partner, integration projects', texte: 'I work in partnership with Kirving on a few projects for shared customers, where they mostly handle PLM matters. The team is genuinely skilled in its areas of work, and Kirving has always made itself available to answer requests and manage priorities.' },
+  ],
+  carrousel: {
+    label: 'Kirving in pictures',
+    roledescription: 'carousel',
+    more: 'find out more',
+    choose: 'Choose a picture',
+    image: 'Picture',
+    pause: 'Pause the slideshow',
+    play: 'Resume the slideshow',
+    medal: 'PLM · EDM · APPLICATIONS · AI · GRENOBLE ·',
+    slides: [
+      { fig: 'Technical data', titre: 'Your technical data, under control at last', alt: 'Machined mechanical parts laid on technical drawings' },
+      { fig: 'Industry and AI', titre: 'Tomorrow’s industry, where human and artificial intelligence meet', alt: 'Automated industrial production line' },
+      { fig: 'Business applications', titre: 'Digital tools built for industry', alt: 'Manufacturing workshop equipped with automated machines' },
+      { fig: 'The team', titre: 'Commitment and team spirit', alt: 'Start of the 2026 Ekiden de Grenoble, in which the Kirving team took part' },
+    ],
+  },
+  schema: {
+    title: 'Exploded view of what Kirving offers',
+    desc: 'Three layers that sit on top of your existing tools: PLM and EDM, business applications, then AI agents.',
+    layers: [
+      ['PLM and EDM', 'The single source of truth'],
+      ['Business applications', 'Keep the data moving'],
+      ['Artificial intelligence', 'On kirvingia.fr'],
+    ],
+    tools: ['Your existing tools', 'CAD, ERP, files'],
+  },
+  bandeau: ['PLM', 'EDM', 'CAD', 'ERP', 'Business applications', 'Bills of materials', 'Visiativ PLM', 'KAD4ALL'],
+  notFound: {
+    title: 'Page not found | Kirving',
+    description: 'This page does not exist or has been moved.',
+    h1: 'This page does not exist, or it has moved.',
+    lead: 'The site has been reorganised. Here are the main sections.',
+    back: 'Back to the home page',
+    contact: 'Contact',
+  },
+};
+
+export default d;

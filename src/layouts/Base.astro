@@ -75,7 +75,7 @@ const all = [org, ...(breadcrumb ? [breadcrumb] : []), ...schema];
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title={c.rssTitle} href="/rss.xml" hreflang="fr" />
+    <link rel="alternate" type="application/rss+xml" title={c.rssTitle} href="/rss.xml" />
     <meta property="og:site_name" content="Kirving" />
     <meta property="og:locale" content={OG_LOCALES[lang]} />
     {alternates.filter((a) => a.l !== lang).map((a) => <meta property="og:locale:alternate" content={OG_LOCALES[a.l]} />)}
