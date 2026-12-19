@@ -1,86 +1,61 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import AgentDemo from '../../components/AgentDemo.astro';
-import Voies from '../../components/Voies.astro';
-import CasListe from '../../components/CasListe.astro';
-import Methode from '../../components/Methode.astro';
-import Cta from '../../components/Cta.astro';
+import { titre } from '../../lib/titre';
 import { site } from '../../data/site';
 const crumbs = [{ label: 'Intelligence artificielle', href: '/intelligence-artificielle/' }];
-const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Solutions d’intelligence artificielle sur mesure', serviceType: 'Agents IA, automatisation, IA souveraine, intégration de Claude, formation', provider: { '@id': `${site.url}/#organisation` }, areaServed: 'FR', url: `${site.url}/intelligence-artificielle/` }];
 ---
-<Base title="Agents IA, IA souveraine et Claude pour l’industrie | Kirving" description="Agents IA et automatisations sur mesure, en IA souveraine hébergée en France ou avec Claude, et formation de vos équipes. Prototype sur vos vraies données." crumbs={crumbs} schema={schema}>
-  <PageHead tone="plan" crumbs={crumbs} title="Des solutions IA qui font le travail, en IA souveraine ou avec Claude"
-    lead="Agents, automatisations, assistants : nous construisons la solution autour de votre cas d’usage, puis nous la déployons sur la voie qui convient à vos données. Et nous formons vos équipes à s’en servir."
-    facts={[{ k: 'Pour qui', v: 'PME et ETI, industrie et services' }, { k: 'Point de départ', v: 'Un cadrage d’une à deux semaines' }, { k: 'Vos données', v: 'Hébergées en France ou chez vous, jamais réutilisées' }]}>
-    <a class="btn btn-primary" href="/contact/?sujet=ia">Parler d’un projet IA</a>
-    <a class="btn btn-ghost" href="/simulation-projet-ia/">Évaluer mon projet</a>
-  </PageHead>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Quatre portes <em>d’entrée</em></h2>
-        <p>Vous arrivez avec une tâche à automatiser, une contrainte sur vos données, un outil déjà choisi ou une équipe à former. Chaque entrée mène à la même méthode.</p>
+<Base title="Intelligence artificielle : rendez-vous sur Kirving IA | Kirving" description="L’offre d’intelligence artificielle de Kirving (agents IA, automatisation, IA souveraine, formation) est présentée sur son site dédié, kirvingia.fr." crumbs={crumbs}>
+  <section class="relais bg-plan" data-anim>
+    <div class="rubans" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap in">
+      <div class="label no-rv">Intelligence artificielle</div>
+      <h1 data-split class="is-in" set:html={titre('Notre offre IA a|son propre site :|*~Kirving IA.~*')} />
+      <p class="lead">Agents IA, automatisation, IA souveraine et formation des équipes : tout est présenté sur kirvingia.fr.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={site.ia} data-go>Aller sur kirvingia.fr</a>
+        <button class="stay" type="button" data-stay hidden>Rester sur cette page</button>
       </div>
-      <div class="portes">
-        <a href="/intelligence-artificielle/agents-ia/"><h3>Agents et automatisation</h3><p>Trier, comparer, rapprocher, pré-remplir, relancer : des tâches complètes, avec validation humaine et trace de chaque action.</p><span class="link card-foot">Voir comment fonctionnent nos agents</span></a>
-        <a href="/intelligence-artificielle/ia-souveraine/"><h3>IA souveraine et Genesis</h3><p>Des modèles hébergés en France ou sur vos serveurs, pour les données que vous ne pouvez pas confier à un cloud étranger.</p><span class="link card-foot">Découvrir l’IA souveraine</span></a>
-        <a href="/intelligence-artificielle/claude/"><h3>Intégration de Claude</h3><p>Le modèle d’Anthropic branché sur votre GED, votre ERP ou votre PLM, avec les droits de chaque utilisateur.</p><span class="link card-foot">Découvrir nos solutions Claude</span></a>
-        <a href="/intelligence-artificielle/formation/"><h3>Formation IA</h3><p>Diagnostic, programme sur mesure, 70 % de pratique sur vos documents, puis un point de suivi quelques semaines après.</p><span class="link card-foot">Construire votre formation</span></a>
-      </div>
+      <p class="count" role="status" data-count-msg hidden>Redirection automatique dans <span data-sec>6</span> s</p>
+      <div class="bar" aria-hidden="true"><span data-bar></span></div>
     </div>
   </section>
-
-  <section class="sec bg-plan">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Des tâches complètes, pas seulement <em>des réponses.</em></h2>
-        <p>Un assistant répond quand on l’interroge. Un agent reçoit un objectif, choisit ses outils, enchaîne les étapes et vous rend un travail fini, que vous validez.</p>
-      </div>
-      <AgentDemo />
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Voici ce que l’IA change, métier <em>par métier.</em></h2>
-        <p>Selon le besoin, nous mettons en place un assistant qui répond sur vos documents, une automatisation de processus ou un agent qui agit pour vous.</p>
-      </div>
-      <CasListe />
-    </div>
-  </section>
-
-  <section class="sec bg-paper">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Souverain ou Claude : <em>comment choisir</em></h2>
-        <p>La réponse dépend des données concernées, pas d’une préférence technique. Voici ce qui distingue les deux voies.</p>
-      </div>
-      <Voies />
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Vos données techniques, nous les connaissons depuis <em>quinze ans.</em></h2>
-        <p>PLM, nomenclatures, plans, procédures qualité : nous parlons déjà la langue de vos équipes. Sans données fiables, aucun modèle ne tient ses promesses. Or les données, c’est notre terrain.</p>
-      </div>
-      <Methode />
-    </div>
-  </section>
-
-  <Cta title="Dites-nous quelle tâche automatiser, ou qui former." text="Quelques lignes suffisent : la tâche qui vous fait perdre du temps, ou les métiers à former et leur niveau avec l’IA. Réponse sous 24 h, par une personne de l’équipe qui connaît le sujet." primary={{ label: 'Écrire à l’équipe', href: '/contact/?sujet=ia' }} />
+  <noscript><meta http-equiv="refresh" content={`6;url=${site.ia}`} /></noscript>
 </Base>
+
+<script>
+  // Redirection automatique vers Kirving IA, avec compte à rebours et possibilité de rester
+  const go = document.querySelector<HTMLAnchorElement>('[data-go]')!;
+  const stay = document.querySelector<HTMLButtonElement>('[data-stay]')!;
+  const msg = document.querySelector<HTMLElement>('[data-count-msg]')!;
+  const sec = document.querySelector<HTMLElement>('[data-sec]')!;
+  const bar = document.querySelector<HTMLElement>('[data-bar]')!;
+  const TOTAL = 6;
+  let left = TOTAL;
+  stay.hidden = false; msg.hidden = false;
+  requestAnimationFrame(() => { bar.style.transition = `transform ${TOTAL}s linear`; bar.style.transform = 'scaleX(1)'; });
+  const timer = setInterval(() => {
+    left -= 1; sec.textContent = String(Math.max(left, 0));
+    if (left <= 0) { clearInterval(timer); location.href = go.href; }
+  }, 1000);
+  stay.addEventListener('click', () => {
+    clearInterval(timer);
+    msg.textContent = 'Redirection annulée.';
+    stay.hidden = true; bar.parentElement!.hidden = true;
+  });
+</script>
+
 <style>
-  .portes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .portes a { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 32px; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); text-decoration: none; color: inherit; transition: transform .45s var(--ease), box-shadow .45s; }
-  .portes h3 { font-size: 1.5rem; }
-  .portes p { color: var(--ink-2); margin: 0; max-width: 52ch; }
-  
-  .portes a:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px var(--blue), 0 30px 50px -30px rgba(24,69,220,.4); }
-  @media (max-width: 720px) { .portes { grid-template-columns: 1fr; } }
+  .relais { position: relative; overflow: hidden; isolation: isolate; min-height: min(78vh, 760px); display: grid; align-items: center; padding-block: clamp(64px, 9vw, 128px); }
+  .relais .rubans { z-index: -1; }
+  .in { display: grid; gap: 26px; justify-items: start; }
+  .in > * { max-width: min(760px, 64%); }
+  .label { margin-bottom: 0; }
+  h1 { color: #fff; font-size: clamp(2.6rem, 6vw, 5.6rem); }
+  .lead { margin: 0; }
+  .stay { font: 600 .96rem/1 var(--f); color: #fff; background: none; border: 0; padding: 0 0 3px; cursor: pointer; border-bottom: 1px solid #7f8fb3; }
+  .stay:hover { border-color: #fff; }
+  .count { margin: 0; font: 500 .75rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #a9b7d6; }
+  .bar { width: min(320px, 64%); height: 3px; background: var(--plan-line); border-radius: 3px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--grad-o); transform: scaleX(0); transform-origin: left; }
+  @media (max-width: 860px) { .in > * { max-width: none; } }
 </style>

@@ -2,6 +2,7 @@ export const site = {
   name: 'Kirving',
   url: 'https://www.kirving.fr',
   email: 'contact@kirving.fr',
+  ia: 'https://kirvingia.fr/',
   phone: '+33 4 76 31 18 26',
   phoneHref: 'tel:+33476311826',
   address: {
@@ -21,17 +22,7 @@ export const site = {
 export const nav = [
   { label: 'PLM et GED', href: '/integration-plm-ged/' },
   { label: 'Applications métier', href: '/developpement-dapplications/' },
-  {
-    label: 'Intelligence artificielle',
-    href: '/intelligence-artificielle/',
-    children: [
-      { label: 'Agents IA et automatisation', href: '/intelligence-artificielle/agents-ia/', note: 'Des tâches complètes, sous votre contrôle' },
-      { label: 'IA souveraine et Genesis', href: '/intelligence-artificielle/ia-souveraine/', note: 'Hébergée en France ou sur vos serveurs' },
-      { label: 'Intégration de Claude', href: '/intelligence-artificielle/claude/', note: 'Agents et connecteurs à vos outils' },
-      { label: 'Formation IA', href: '/intelligence-artificielle/formation/', note: 'Construite pour chaque équipe' },
-      { label: "Cas d'usage par métier", href: '/intelligence-artificielle/cas-d-usage/', note: 'Six métiers, six situations concrètes' },
-    ],
-  },
+  { label: 'Intelligence artificielle', href: '/intelligence-artificielle/' },
   { label: 'KAD4ALL', href: '/kad4all/' },
   { label: 'Références', href: '/references/' },
   { label: 'À propos', href: '/a-propos/' },
@@ -86,8 +77,8 @@ export const offres = [
   {
     rep: 3,
     slug: '/intelligence-artificielle/',
-    titre: 'Agents IA et automatisation',
-    resume: 'Nous créons des agents qui consultent vos documents et préparent des livrables à valider, en IA souveraine ou avec Claude. Et nous formons vos équipes.',
+    titre: 'Intelligence artificielle',
+    resume: 'Agents IA, automatisation et formation des équipes : notre offre IA est présentée sur son site dédié, Kirving IA.',
     pour: 'Achats, qualité, avant-vente, RH, juridique',
   },
 ];

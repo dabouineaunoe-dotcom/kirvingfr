@@ -17,12 +17,11 @@ npm run preview  # sert dist/ en local
 | Dossier | Contenu |
 | --- | --- |
 | `src/pages/` | Une page par fichier. Les adresses du site WordPress sont conservées. |
-| `src/pages/intelligence-artificielle/` | L'offre IA reprise de kirvingia.fr |
+| `src/pages/intelligence-artificielle/` | Page relais vers kirvingia.fr |
 | `src/content/actualites/` | Les articles, en Markdown. Ajouter un fichier `.md` publie un article. |
 | `src/data/site.ts` | Coordonnées, menu, clients, témoignages, nomenclature de l'offre |
-| `src/data/cas.ts` | Les six cas d'usage IA |
-| `src/data/simulation-*.json` | Questions des trois diagnostics |
-| `src/components/` | En-tête, pied de page, schéma de l'accueil, démo d'agent, diagnostic |
+| `src/data/simulation-*.json` | Questions des deux diagnostics |
+| `src/components/` | En-tête, pied de page, schéma de l'accueil, carrousel, diagnostic |
 | `src/styles/global.css` | Couleurs, typographie (Inter Tight, Instrument Serif, JetBrains Mono), grilles, animations |
 | `src/components/Carrousel.astro` | Carrousel du hero, avec les photos reprises de kirving.fr |
 | `src/lib/titre.ts` | Titres animés : `*mots*` en italique, `*~mots~*` avec trait orange, `\|` pour un retour à la ligne |
@@ -50,18 +49,6 @@ Les redirections sont dans `public/_redirects` (Cloudflare, Netlify) et `public/
 - `sitemap-index.xml`, `robots.txt` et flux `rss.xml` générés au build
 - Images converties en WebP et servies à la bonne taille, police auto-hébergée
 
-### Redirections à poser sur kirvingia.fr
+### Intelligence artificielle
 
-Pour éviter le contenu dupliqué entre les deux domaines, rediriger en 301 :
-
-| kirvingia.fr | kirving.fr |
-| --- | --- |
-| `/` et `/solutions-ia/` | `/intelligence-artificielle/` |
-| `/agents-ia/` | `/intelligence-artificielle/agents-ia/` |
-| `/ia-souveraine/` | `/intelligence-artificielle/ia-souveraine/` |
-| `/solutions-claude/` | `/intelligence-artificielle/claude/` |
-| `/formation-ia-claude/` | `/intelligence-artificielle/formation/` |
-| `/cas-d-usage/` et ses six pages | `/intelligence-artificielle/cas-d-usage/` (mêmes noms de pages) |
-| `/methode/` | `/methode/` |
-| `/a-propos/` | `/a-propos/` |
-| `/contact/` | `/contact/` |
+L'offre IA vit sur kirvingia.fr. La page `/intelligence-artificielle/` y renvoie (bouton et redirection automatique après 6 secondes), et les anciennes sous-pages IA sont redirigées en 301 vers leurs équivalents sur kirvingia.fr (`public/_redirects`).

@@ -4,7 +4,6 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Carrousel from '../components/Carrousel.astro';
 import Schema from '../components/Schema.astro';
-import AgentDemo from '../components/AgentDemo.astro';
 import Logos from '../components/Logos.astro';
 import Temoignages from '../components/Temoignages.astro';
 import Methode from '../components/Methode.astro';
@@ -26,9 +25,6 @@ const besoins = [
   { q: 'Vos équipes cherchent un plan pendant un quart d’heure', r: 'Un référentiel unique pour les plans, les nomenclatures et les documents, avec versions et droits.', l: 'Intégration PLM et GED', h: '/integration-plm-ged/' },
   { q: 'La production demande ses plans au bureau d’études', r: 'Un portail web qui donne accès aux fichiers SolidWorks à toute l’entreprise, sans rien installer.', l: 'KAD4ALL', h: '/kad4all/' },
   { q: 'Vos logiciels ne se parlent pas, on ressaisit', r: 'Des applications et des passerelles sur mesure entre le PLM, l’ERP et vos outils métier.', l: 'Applications métier', h: '/developpement-dapplications/' },
-  { q: 'Lire, comparer et ressaisir prend des jours', r: 'Un agent IA prépare le travail en quelques heures et s’arrête là où votre décision commence.', l: 'Agents IA', h: '/intelligence-artificielle/agents-ia/' },
-  { q: 'Vos données ne peuvent pas sortir de l’entreprise', r: 'Des modèles hébergés en France ou sur vos serveurs, et Genesis, notre plateforme en service.', l: 'IA souveraine', h: '/intelligence-artificielle/ia-souveraine/' },
-  { q: 'L’IA est déjà là, mais chacun bricole', r: 'Une formation construite pour chaque équipe, à 70 % de pratique sur vos propres documents.', l: 'Formation IA', h: '/intelligence-artificielle/formation/' },
 ];
 
 const schema = [
@@ -43,7 +39,7 @@ const schema = [
 ---
 <Base
   title="Kirving | Intégrateur PLM, GED et IA pour l’industrie à Grenoble"
-  description="Kirving intègre Visiativ PLM et la GED, développe vos applications métier et construit des agents IA, souverains ou avec Claude. Industriels, depuis 2012."
+  description="Kirving intègre Visiativ PLM et la GED, développe vos applications métier et accompagne les industriels dans l’IA. À Grenoble, depuis 2012."
   schema={schema}
 >
   <section class="hero">
@@ -54,7 +50,7 @@ const schema = [
         <p class="lead hl2">Kirving aide les industriels à organiser leurs données techniques, à développer leurs applications métier et à automatiser leurs tâches grâce à l’IA.</p>
         <div class="btn-row hl3">
           <a class="btn btn-primary" href="#expertises">Nos expertises</a>
-          <a class="link" href="#usages">Voir les cas d’usage</a>
+          <a class="link" href="/contact/">Parler de votre projet</a>
         </div>
       </div>
       <Carrousel />
@@ -111,7 +107,7 @@ const schema = [
       <div class="label">Par où commencer</div>
       <div class="sec-head">
         <h2 data-split set:html={titre('Partez de votre situation, *pas d’un catalogue.*')} />
-        <p>Six situations que nous rencontrons chaque semaine chez les industriels. Chacune a une réponse précise, et nous vous dirons franchement si un simple paramétrage suffit.</p>
+        <p>Trois situations que nous rencontrons chaque semaine chez les industriels. Chacune a une réponse précise, et nous vous dirons franchement si un simple paramétrage suffit.</p>
       </div>
       <ul class="besoins">
         {besoins.map((b, i) => (
@@ -129,41 +125,26 @@ const schema = [
 
   <Bandeau />
 
-  <section class="sec bg-plan" id="usages">
-    <div class="wrap cases">
-      <div>
-        <div class="label">Cas d’usage · Kirving IA</div>
-        <h2 data-split set:html={titre('Que peut faire *un agent IA* pour vous ?')} />
-        <p class="lead">Un assistant répond quand on l’interroge. Un agent reçoit un objectif, choisit ses outils, enchaîne les étapes et vous rend un travail fini, que vous validez.</p>
-        <div class="btn-row cases-l">
-          <a class="link" href="/intelligence-artificielle/cas-d-usage/">Les six cas d’usage par métier</a>
-          <a class="link" href="/intelligence-artificielle/">Toute l’offre IA</a>
-        </div>
-      </div>
-      <AgentDemo />
-    </div>
-  </section>
 
-  <section class="sec split-sec">
-    <div class="wrap split">
-      <div class="rv">
-        <div class="label no-rv">Déploiement</div>
-        <h2 data-split set:html={titre('IA souveraine|ou *Claude ?*')} />
-        <p>Pour les données sensibles, nous déployons les modèles en France ou sur vos serveurs, avec Genesis, notre plateforme en service. Si votre politique autorise le cloud, nous intégrons Claude à vos outils.</p>
-        <div class="duo">
-          <a href="/intelligence-artificielle/ia-souveraine/"><span>01</span><strong>IA souveraine</strong><em>Vos données ne sortent pas de chez vous</em></a>
-          <a href="/intelligence-artificielle/claude/"><span>02</span><strong>Avec Claude</strong><em>Aller vite quand le cloud est acceptable</em></a>
+  <section class="sec" id="kad4all">
+    <div class="wrap kadsec">
+      <div>
+        <div class="label">KAD4ALL</div>
+        <h2 data-split set:html={titre('Retrouvez vos|*fichiers CAO.*')} />
+        <p class="lead">Avec KAD4ALL, la production, les méthodes, les achats et la qualité retrouvent un plan, une pièce ou un assemblage SolidWorks depuis leur navigateur, sans dépendre du bureau d’études.</p>
+        <ul class="ticks rv">
+          <li>Recherche par référence, client, matière ou dimensions</li>
+          <li>Aucune installation sur les postes, aucun fichier déplacé</li>
+          <li>Démonstration en ligne, en accès immédiat</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/kad4all/">Découvrir KAD4ALL</a>
+          <a class="link" href={site.kad4allDemo} rel="noopener">Essayer la démonstration</a>
         </div>
       </div>
-      <div class="rv" style="--d:1" id="kad4all">
-        <div class="label no-rv">KAD4ALL</div>
-        <h2 data-split set:html={titre('Retrouvez vos|*fichiers CAO.*')} />
-        <p>Avec KAD4ALL, la production, les méthodes, les achats et la qualité retrouvent un plan, une pièce ou un assemblage SolidWorks depuis leur navigateur, sans dépendre du bureau d’études.</p>
-        <a class="kad" href="/kad4all/">
-          <Image src={kad} alt="Écran de recherche de KAD4ALL avec des vignettes de pièces" widths={[400, 700]} sizes="(max-width: 860px) 90vw, 40vw" />
-        </a>
-        <a class="link" href="/kad4all/">Découvrir KAD4ALL</a>
-      </div>
+      <a class="kad rv" href="/kad4all/" aria-label="Découvrir KAD4ALL">
+        <Image src={kad} alt="Écran de recherche de KAD4ALL avec des vignettes de pièces" widths={[500, 900]} sizes="(max-width: 860px) 90vw, 46vw" />
+      </a>
     </div>
   </section>
 
@@ -217,10 +198,9 @@ const schema = [
         <h2 data-split set:html={titre('Évaluez votre projet *en deux minutes.*')} />
         <p>Quelques questions, un score par axe et les actions prioritaires. Anonyme, gratuit, sans engagement.</p>
       </div>
-      <div class="grid-3">
+      <div class="grid-2 diags">
         <a class="diag" href="/simulation-projet-ged-plm/"><span class="dn">8 questions</span><h3>Diagnostic GED et PLM</h3><p>Stockage, versions, traçabilité, intégration ERP et CAO : où en est votre gestion documentaire ?</p><span class="link card-foot">Démarrer</span></a>
         <a class="diag" href="/simulation-projet-dev-app/"><span class="dn">9 questions</span><h3>Diagnostic application métier</h3><p>Application sur mesure, intégration ou modernisation : votre projet est-il prêt à démarrer ?</p><span class="link card-foot">Démarrer</span></a>
-        <a class="diag" href="/simulation-projet-ia/"><span class="dn">10 questions</span><h3>Diagnostic IA</h3><p>Cas d’usage, données, risque, retour attendu : par quoi commencer, et sous quelle forme ?</p><span class="link card-foot">Démarrer</span></a>
       </div>
     </div>
   </section>
@@ -335,6 +315,12 @@ const schema = [
   @media (max-width: 960px) { .cases { grid-template-columns: 1fr; } }
 
   /* Souverain / KAD4ALL */
+  .kadsec { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .kadsec h2 { margin-bottom: 24px; }
+  .kadsec .ticks { margin-block: 26px 32px; }
+  .kadsec .kad { margin: 0; }
+  .diags { gap: 16px; }
+  @media (max-width: 860px) { .kadsec { grid-template-columns: 1fr; } }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 120px); }
   .split h2 { margin-bottom: 24px; font-size: clamp(2.2rem, 4vw, 3.8rem); }
   .split p { color: var(--ink-2); font-size: 1.125rem; margin-bottom: 28px; }
