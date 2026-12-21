@@ -3,6 +3,7 @@ title: "Lancement de notre nouveau site internet"
 description: "Découvrez le nouveau site internet de Kirving : une plateforme modernisée qui met en avant nos expertises, nos produits, notre vision de l’innovation et de nouveaux outils interactifs."
 date: "2026-06-17"
 category: "Communications"
+categories: ["Communications"]
 cover: "./img/lancement-nouveau-site-web.webp"
 legacySlug: "lancement-de-notre-nouveau-site-internet-2"
 ---

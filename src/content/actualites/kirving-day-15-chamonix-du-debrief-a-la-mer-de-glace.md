@@ -3,6 +3,7 @@ title: "Kirving Day #15 : Chamonix, du débrief à la Mer de Glace"
 description: "Pour ce 15ème Kirving Day, toute l'équipe s'est retrouvée à Chamonix pour une journée entre échange, convivialité et découverte de la mer de glace"
 date: "2026-06-26"
 category: "Événements"
+categories: ["Événements"]
 cover: "./img/20260626-142346-miniature.webp"
 legacySlug: "kirving-day-15-chamonix-du-debrief-a-la-mer-de-glace"
 ---

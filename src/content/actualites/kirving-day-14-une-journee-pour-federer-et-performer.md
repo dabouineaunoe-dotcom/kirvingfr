@@ -3,6 +3,7 @@ title: "Kirving Day #14 : une journée pour fédérer et performer"
 description: "Retour sur le Kirving Day #14, une journée placée sous le signe de la cohésion, du partage et de l’esprit de compétition."
 date: "2025-12-12"
 category: "Événements"
+categories: ["Événements"]
 cover: "./img/greenkart-miniature.webp"
 legacySlug: "kirving-day-14-une-journee-pour-federer-et-performer"
 ---

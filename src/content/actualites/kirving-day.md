@@ -3,6 +3,7 @@ title: "Kirving day #12 : au rythme des équipes"
 description: "Retour sur le Kirving Day 2024, une journée de cohésion placée sous le signe du partage, de la musique et de la convivialité."
 date: "2024-12-19"
 category: "Événements"
+categories: ["Événements"]
 cover: "./img/noel2-1-e1779349762276.webp"
 legacySlug: "kirving-day"
 ---

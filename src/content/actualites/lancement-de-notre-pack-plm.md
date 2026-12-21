@@ -3,6 +3,7 @@ title: "Lancement de notre Pack PLM"
 description: "Découvrez notre Pack PLM, une offre clé en main pensée pour permettre aux TPE et PME de démarrer rapidement avec un budget maîtrisé."
 date: "2020-10-22"
 category: "Communications"
+categories: ["Communications"]
 cover: "./img/lancement-pack-plm.webp"
 legacySlug: "lancement-de-notre-pack-plm"
 ---

@@ -3,6 +3,7 @@ title: "Comment cibler son PLM ?"
 description: "Choisir un PLM ne se résume pas à comparer des fonctionnalités. Découvrez les critères essentiels pour identifier la solution la plus adaptée à votre organisation et à vos objectifs industriels."
 date: "2023-04-08"
 category: "PLM"
+categories: ["PLM"]
 cover: "./img/comment-cibler-plm.webp"
 legacySlug: "comment-cibler-son-plm"
 ---

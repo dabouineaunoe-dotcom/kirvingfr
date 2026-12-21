@@ -3,6 +3,7 @@ title: "Nous recherchons un(e) consultant(e) GED / PLM"
 description: "Nous recrutons un(e) consultant(e) GED / PLM pour intervenir auprès de clients industriels sur la suite Visiativ PLM : audit, paramétrage, formation et développement. Poste basé à Grenoble."
 date: "2025-09-19"
 category: "Recrutement"
+categories: ["Recrutement"]
 cover: "./img/nous-recrutons-consultant-plm-ged.webp"
 legacySlug: "kirving-recrute"
 ---

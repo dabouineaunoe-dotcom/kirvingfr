@@ -3,6 +3,7 @@ title: "Kirving Day #11 : tous à l’eau ! 🌊"
 description: "Retour sur le Kirving Day, une journée placée sous le signe de l’aventure, de la cohésion et de la convivialité, avec une bonne dose de rafting et de bonne humeur !"
 date: "2023-06-16"
 category: "Événements"
+categories: ["Événements"]
 cover: "./img/rafting-img-20230616-162545-rognee.webp"
 legacySlug: "kirving-day-11-tous-a-leau-🌊"
 ---

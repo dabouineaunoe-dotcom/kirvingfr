@@ -3,6 +3,7 @@ title: "Témoignage Client : Raydiall"
 description: "Témoignage de Raydiall sur son utilisation de la solution Audros et la collaboration réussie avec Kirving dans le cadre de projets PLM et ERP."
 date: "2020-06-23"
 category: "Témoignages clients"
+categories: ["Témoignages clients"]
 cover: "./img/raydiall-carre-hd-ia.webp"
 legacySlug: "temoignage-client-raydiall"
 ---

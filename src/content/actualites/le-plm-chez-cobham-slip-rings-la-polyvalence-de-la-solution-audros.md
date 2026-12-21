@@ -3,6 +3,7 @@ title: "Le PLM chez EVERAXIS : la polyvalence de la solution Audros"
 description: "Retour d’expérience d’EVERAXIS sur l’utilisation du PLM Audros et la collaboration avec Kirving."
 date: "2021-01-28"
 category: "Témoignages clients"
+categories: ["Témoignages clients"]
 cover: "./img/everaxis.webp"
 legacySlug: "le-plm-chez-cobham-slip-rings-la-polyvalence-de-la-solution-audros"
 ---

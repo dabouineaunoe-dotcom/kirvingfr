@@ -3,6 +3,7 @@ title: "L'alternance chez Kirving avec Christophe Chadrin"
 description: "Retour sur le parcours et l’expérience de Christophe Chadrin, alternant consultant fonctionnel PLM chez Kirving, au sein de l’Académie du PLM de Vichy."
 date: "2020-08-24"
 category: "Interviews"
+categories: ["Interviews"]
 cover: "./img/alternance-christophe-chadrin-carre.webp"
 legacySlug: "lalternance-chez-kirving-avec-christophe-chadrin"
 ---

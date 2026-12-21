@@ -3,6 +3,7 @@ title: "Création du pôle développement d'applications"
 description: "Kirving développe son expertise avec un nouveau pôle dédié au développement d’applications web sur mesure pour les industries manufacturières."
 date: "2021-06-15"
 category: "Communications"
+categories: ["Communications"]
 cover: "./img/pole-dvp-app.webp"
 legacySlug: "pole-developpement-dapplications"
 ---

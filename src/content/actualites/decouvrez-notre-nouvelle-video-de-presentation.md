@@ -3,6 +3,7 @@ title: "Découvrez notre nouvelle vidéo de présentation"
 description: "Découvrez Kirving à travers une vidéo de présentation mettant en avant nos expertises PLM et développement d’applications, ainsi que notre engagement auprès des clients industriels."
 date: "2021-05-11"
 category: "Communications"
+categories: ["Communications"]
 cover: "./img/video-presentation.webp"
 legacySlug: "decouvrez-notre-nouvelle-video-de-presentation"
 ---

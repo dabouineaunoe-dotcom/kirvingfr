@@ -14,7 +14,21 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
 const fmt = d.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-const others = (await getCollection('actualites')).filter((p) => p.id !== post.id && p.data.category === d.category).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const cats = d.categories ?? [d.category];
+// Temps de lecture : 200 mots par minute, une minute au moins
+const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 200));
+// À lire aussi : la même catégorie d'abord, complétée par les articles les plus récents
+const tous = (await getCollection('actualites')).filter((p) => p.id !== post.id).sort((a, b) => +b.data.date - +a.data.date);
+const others = [...tous.filter((p) => p.data.category === d.category), ...tous.filter((p) => p.data.category !== d.category)].slice(0, 3);
+const url = `${site.url}/${post.id}/`;
+const u = encodeURIComponent(url), tt = encodeURIComponent(d.title);
+const partage = [
+  { nom: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+  { nom: 'X', href: `https://x.com/intent/post?url=${u}&text=${tt}` },
+  { nom: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+  { nom: 'E-mail', href: `mailto:?subject=${tt}&body=${u}` },
+];
+const auteur = d.author ?? { name: 'L’équipe Kirving', role: 'Communication' };
 const crumbs = [{ label: 'Actualités', href: '/actualites/' }, { label: d.title, href: `/${post.id}/` }];
 const schema = [{
   '@context': 'https://schema.org',
@@ -23,7 +37,7 @@ const schema = [{
   description: d.description,
   datePublished: d.date.toISOString(),
   inLanguage: 'fr-FR',
-  author: { '@id': `${site.url}/#organisation` },
+  author: d.author ? { '@type': 'Person', name: d.author.name, ...(d.author.role ? { jobTitle: d.author.role } : {}), worksFor: { '@id': `${site.url}/#organisation` } } : { '@id': `${site.url}/#organisation` },
   publisher: { '@id': `${site.url}/#organisation` },
   mainEntityOfPage: `${site.url}/${post.id}/`,
   ...(d.cover ? { image: new URL(d.cover.src, site.url).href } : {}),
@@ -35,7 +49,7 @@ const schema = [{
       <div class="wrap ah-grid">
         <div>
           <nav aria-label="Fil d’Ariane" class="bc"><ol><li><a href="/">Accueil</a></li><li><a href="/actualites/">Actualités</a></li></ol></nav>
-          <div class="label no-rv">{d.category} · {fmt}</div>
+          <div class="label no-rv">{cats.join(', ')} · {fmt} · {minutes} min de lecture</div>
           <h1 data-split set:html={titre(d.title)} />
           {d.description && <p class="lead">{d.description}</p>}
         </div>
@@ -44,6 +58,26 @@ const schema = [{
     </header>
     <div class="wrap body">
       <div class="prose"><Content /></div>
+      <footer class="af">
+        <div class="pt">
+          <h2 class="oh">Partager cet article</h2>
+          <ul>
+            {partage.map((p) => (<li><a href={p.href} target={p.href.startsWith('mailto') ? undefined : '_blank'} rel="noopener noreferrer">{p.nom}<i aria-hidden="true">↗</i></a></li>))}
+            <li><button type="button" data-copie={url} data-fait="Lien copié">Copier le lien</button></li>
+          </ul>
+        </div>
+        <div class="au">
+          <h2 class="oh">À propos de l’auteur</h2>
+          <div class="au-in">
+            {d.author?.photo ? <Image src={d.author.photo} alt="" width={72} height={72} /> : <span class="au-k" aria-hidden="true">K</span>}
+            <div>
+              <p class="au-n">{auteur.name}</p>
+              {auteur.role && <p class="au-r">{auteur.role}</p>}
+              {d.author?.bio && <p class="au-b">{d.author.bio}</p>}
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   </article>
   {others.length > 0 && (
@@ -59,6 +93,13 @@ const schema = [{
   <Cta />
 </Base>
 
+<script>
+  // Copie du lien de l'article dans le presse-papiers
+  document.querySelectorAll<HTMLButtonElement>('[data-copie]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copie!); const t = b.textContent; b.textContent = b.dataset.fait!; setTimeout(() => (b.textContent = t), 2000); } catch { /* presse-papiers indisponible */ }
+  }));
+</script>
+
 <style>
   .ah { padding-block: clamp(28px, 3.5vw, 44px) clamp(48px, 6vw, 88px); border-bottom: 1px solid var(--line); }
   .ah-grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: clamp(32px, 6vw, 96px); align-items: end; }
@@ -70,6 +111,20 @@ const schema = [{
   .lead { animation: up 1s var(--ease) .45s both; }
   @keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   .body { padding-block: clamp(48px, 7vw, 96px); }
+  .prose :global(video) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: var(--plan); margin-block: 1.6em; }
+  .prose :global(.legende) { margin-top: -1em; font: 500 0.72rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+  .af { max-width: 70ch; margin-top: clamp(40px, 6vw, 72px); border-top: 1px solid var(--line); display: grid; gap: 36px; padding-top: 36px; }
+  .af .oh { margin-bottom: 16px; }
+  .pt ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .pt a, .pt button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: 520 0.9375rem/1.2 var(--f); text-decoration: none; cursor: pointer; transition: border-color .2s, color .2s; }
+  .pt a:hover, .pt button:hover { border-color: var(--blue); color: var(--blue); }
+  .pt i { font-style: normal; color: var(--orange-2); }
+  .au-in { display: flex; gap: 18px; align-items: flex-start; }
+  .au-in :global(img), .au-k { flex: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+  .au-k { display: grid; place-items: center; background: var(--plan); color: #fff; font: 600 1.6rem/1 var(--f); }
+  .au-n { margin: 4px 0 2px; font-weight: 580; font-size: 1.125rem; letter-spacing: -0.02em; }
+  .au-r { margin: 0; font: 500 0.7rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .au-b { margin: 12px 0 0; color: var(--ink-2); line-height: 1.6; }
   .oh { font: 500 0.75rem/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 24px; display: flex; align-items: center; gap: 11px; }
   .oh::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); }
   .oh :global(em) { font: inherit; color: inherit; }

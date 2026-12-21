@@ -3,6 +3,7 @@ title: "Comment cibler sa migration CAO ?"
 description: "Découvrez pourquoi analyser son patrimoine CAO est essentiel avant une migration PLM. Identifiez doublons, incohérences et dépendances pour préparer une migration maîtrisée."
 date: "2026-09-07"
 category: "PLM"
+categories: ["PLM"]
 cover: "./img/migration-cao-1.webp"
 legacySlug: "comment-cibler-sa-migration-cao"
 ---

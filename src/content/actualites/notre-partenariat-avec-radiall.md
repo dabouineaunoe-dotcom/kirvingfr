@@ -3,6 +3,7 @@ title: "Notre partenariat avec Radiall"
 description: "Retour sur un partenariat historique entre Radiall et Kirving, fondé sur la confiance et l’expertise PLM depuis 1999."
 date: "2021-08-26"
 category: "Témoignages clients"
+categories: ["Témoignages clients"]
 cover: "./img/radiall-logo-nom-hd-ia.webp"
 legacySlug: "notre-partenariat-avec-radiall"
 ---

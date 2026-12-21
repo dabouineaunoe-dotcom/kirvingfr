@@ -3,6 +3,7 @@ title: "Nouvelle plaquette de présentation"
 description: "Découvrez la nouvelle plaquette de présentation de Kirving et explorez nos expertises, nos services et notre approche de l’accompagnement PLM."
 date: "2020-04-16"
 category: "Communications"
+categories: ["Communications", "PLM"]
 cover: "./img/nouvelle-plaquette-presentation.webp"
 legacySlug: "nouvelle-plaquette-de-presentation-kirving"
 ---

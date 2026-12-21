@@ -3,6 +3,7 @@ title: "Kirving Day #4 : le come-back"
 description: "Retour sur le Kirving Day “come-back”, un moment de convivialité et d’échanges après la période de confinement, réunissant toute l’équipe Kirving autour des perspectives de l’entreprise."
 date: "2020-07-03"
 category: "Événements"
+categories: ["Événements"]
 cover: "./img/kirving-day-le-come-back.webp"
 legacySlug: "kirving-day-le-come-back"
 ---
@@ -14,6 +15,8 @@ L’occasion de se réunir autour d’un repas, passer un moment de détente et 
 Nous restons à l’écoute de vos projets, et vous souhaitons un bel été !
 
 ![](./img/kirving-day-le-come-back.webp)
+
+<p class="legende">Voici la team Kirving «&nbsp;masquée&nbsp;».</p>
 
 **Arriverez-vous à reconnaître tous les membres de l’équipe ?**
 

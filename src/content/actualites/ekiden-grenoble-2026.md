@@ -3,6 +3,12 @@ title: "Ekiden de Grenoble 2026 : une première réussie !"
 description: "Le 11 octobre 2026, six collaborateurs ont relevé pour la première fois le défi de l’Ekiden de Grenoble, avec une belle performance collective de 3h26min27s et une 161e place sur 342 équipes !"
 date: "2026-10-19"
 category: "Communications"
+categories: ["Communications"]
+author:
+  name: "Ahmed OREIQUAT"
+  role: "Consultant senior VPLM"
+  bio: "Consultant VPLM depuis près de 5 ans, j’ai eu la chance d’évoluer dans plusieurs environnements et de participer à de nombreux projets de Kirving. Un problème avec le PLM ? Rien ne m’échappe !"
+  photo: "./img/auteur-ahmed-oreiquat.webp"
 cover: "./img/ekiden-kirving-2026-carre.webp"
 legacySlug: "ekiden-grenoble-2026"
 ---

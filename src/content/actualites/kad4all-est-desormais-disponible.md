@@ -3,6 +3,12 @@ title: "KAD4ALL est désormais disponible !"
 description: "Nous sommes heureux d’annoncer la disponibilité de KAD4ALL, un portail web conçu pour faciliter la recherche et la consultation de fichiers CAO issus de SolidWorks."
 date: "2026-04-16"
 category: "À la une"
+categories: ["À la une", "Communications", "Réalisations"]
+author:
+  name: "Ahmed OREIQUAT"
+  role: "Consultant senior VPLM"
+  bio: "Consultant VPLM depuis près de 5 ans, j’ai eu la chance d’évoluer dans plusieurs environnements et de participer à de nombreux projets de Kirving. Un problème avec le PLM ? Rien ne m’échappe !"
+  photo: "./img/auteur-ahmed-oreiquat.webp"
 cover: "./img/logo-kad4all-explorateur-de-fichiers-2-cao-1024x1024.webp"
 legacySlug: "kad4all-est-desormais-disponible"
 ---
@@ -54,6 +60,8 @@ L’approche retenue repose sur quelques principes simples :
 - consultation sécurisée pour les équipes hors bureau d’études
 
 Ainsi, le bureau d’études continue à travailler avec ses outils habituels, tandis que les autres services disposent d’un accès simplifié aux plans
+
+<video controls preload="none" playsinline width="1920" height="1080" poster="/videos/kad4all-presentation.jpg" src="/videos/kad4all-presentation.mp4" aria-label="Présentation vidéo de KAD4ALL"></video>
 
 ## Un développement guidé par les usages
 
