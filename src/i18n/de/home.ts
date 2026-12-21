@@ -8,7 +8,7 @@ const d: typeof fr = {
   hero: {
     label: 'Digital Engineering & KI',
     labelMore: ', Grenoble, seit 2012',
-    h1: 'Digitale Lösungen|für Ihr|*~Kerngeschäft.~*',
+    h1: 'Digitale Lösungen|für Ihr|*Kerngeschäft.*',
     lead: 'Kirving hilft Unternehmen, ihre technischen Daten zu ordnen, eigene Fachanwendungen zu entwickeln und Aufgaben mit KI zu automatisieren.',
     primary: 'Unsere Leistungen',
     secondary: 'Über Ihr Projekt sprechen',

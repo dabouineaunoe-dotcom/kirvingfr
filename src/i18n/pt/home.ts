@@ -8,7 +8,7 @@ const d: typeof fr = {
   hero: {
     label: 'Engenharia digital e IA',
     labelMore: ', Grenoble desde 2012',
-    h1: 'O digital|ao serviço|do *~seu negócio.~*',
+    h1: 'O digital|ao serviço|do *seu negócio.*',
     lead: 'A Kirving ajuda as empresas a organizar os seus dados técnicos, a desenvolver as suas aplicações de negócio e a automatizar tarefas com a IA.',
     primary: 'O que fazemos',
     secondary: 'Falar do seu projeto',

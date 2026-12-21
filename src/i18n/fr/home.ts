@@ -6,7 +6,7 @@ export default {
   hero: {
     label: 'Ingénierie numérique & IA',
     labelMore: ', Grenoble depuis 2012',
-    h1: 'Le numérique|au service|de *~vos métiers.~*',
+    h1: 'Le numérique|au service|de *vos métiers.*',
     lead: 'Kirving aide les entreprises à organiser leurs données techniques, à développer leurs applications métier et à automatiser leurs tâches grâce à l’IA.',
     primary: 'Nos expertises',
     secondary: 'Parler de votre projet',
