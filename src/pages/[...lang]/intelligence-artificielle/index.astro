@@ -13,7 +13,7 @@ const crumbs = [{ label: t.crumb, href: lp(lang, '/intelligence-artificielle/') 
   <section class="saut" data-saut data-href={site.ia}>
     <div class="porte">
       <div class="couloir" aria-hidden="true">
-        {Array.from({ length: 8 }, (_, i) => <i style={`--i:${i}`} class={i === 5 ? 'o' : undefined} />)}
+        {Array.from({ length: 6 }, (_, i) => <i style={`--i:${i}`} class={i === 5 ? 'o' : undefined} />)}
       </div>
       <div class="in">
         <h1><span>Kirving</span> <em>IA</em></h1>
@@ -22,6 +22,8 @@ const crumbs = [{ label: t.crumb, href: lp(lang, '/intelligence-artificielle/') 
       </div>
       <div class="trajet" aria-hidden="true"><span>Kirving</span><b><i></i></b><span>Kirving IA</span></div>
     </div>
+    <!-- Fin : un panneau clair, de la couleur du site Kirving IA, s'ouvre du centre comme la porte -->
+    <div class="sortie" aria-hidden="true"></div>
   </section>
 </Base>
 
@@ -29,9 +31,8 @@ const crumbs = [{ label: t.crumb, href: lp(lang, '/intelligence-artificielle/') 
   // location.replace : le bouton Retour ramène à la page précédente, pas à cet écran.
   const root = document.querySelector<HTMLElement>('[data-saut]')!;
   const calm = document.documentElement.classList.contains('no-motion');
-  const DUR = calm ? 1400 : 3000;
+  const DUR = calm ? 1400 : 3400;
   const go = () => location.replace(root.dataset.href!);
-  root.style.setProperty('--dur', `${DUR}ms`);
   root.classList.add('run');
   setTimeout(go, DUR);
   // Retour sur cet écran par l'historique : on repart
@@ -46,10 +47,11 @@ const crumbs = [{ label: t.crumb, href: lp(lang, '/intelligence-artificielle/') 
   /* Le couloir : des cadres au trait fin qui viennent vers nous, de plus en plus vite.
      On anime la taille et non l'échelle pour garder un trait d'un pixel net. */
   .couloir { position: absolute; inset: 0; display: grid; place-items: center; }
-  .couloir i { grid-area: 1 / 1; width: var(--w0, 27vw); height: var(--h0, 27vh); border: 1px solid rgba(157, 180, 255, .5); opacity: 0; }
+  .couloir i { position: absolute; inset: 0; margin: auto; width: var(--w0, 27vw); height: var(--h0, 27vh); border: 1px solid rgba(157, 180, 255, .5); opacity: 0; }
   .couloir i.o { border-color: var(--orange); }
-  .run .couloir i { animation: cadre 2.4s cubic-bezier(.55, 0, .9, .35) calc(.5s + var(--i) * .3s) infinite; }
+  .run .couloir i { animation: cadre 1.3s cubic-bezier(.55, 0, .9, .35) calc(.55s + var(--i) * .17s) both; }
   @media (max-width: 700px) { .couloir i { --w0: 88vw; --h0: 32vh; } }
+  .run .in { animation: quitte .45s cubic-bezier(.6, 0, .8, .3) 2.15s forwards; }
   .in { position: relative; display: grid; justify-items: center; gap: 18px; text-align: center; padding: 24px; }
   h1 { font-size: clamp(2.6rem, 5.2vw, 4.8rem); color: #fff; opacity: 0; }
   h1 em { color: var(--orange-soft); }
@@ -64,12 +66,17 @@ const crumbs = [{ label: t.crumb, href: lp(lang, '/intelligence-artificielle/') 
   .trajet span:last-child { color: var(--orange-soft); }
   .trajet b { flex: 1; height: 2px; background: rgba(255, 255, 255, .18); }
   .trajet i { display: block; height: 100%; background: var(--orange); transform: scaleX(0); transform-origin: left; }
-  .run .trajet i { animation: file var(--dur, 3000ms) cubic-bezier(.6, 0, .3, 1) forwards; }
+  .run .trajet i { animation: file 2.2s cubic-bezier(.6, 0, .3, 1) .2s forwards; }
+  .run .trajet { animation: quitte .45s ease 2.25s forwards; }
+  .sortie { position: absolute; inset: 0; background: #fbfbf9; clip-path: inset(0 50% 0 50%); }
+  .run .sortie { animation: ouvre .75s cubic-bezier(.76, 0, .18, 1) 2.6s forwards; }
   @keyframes ouvre { to { clip-path: inset(0); } }
   @keyframes cadre { 0% { width: var(--w0, 27vw); height: var(--h0, 27vh); opacity: 0; } 25% { opacity: .55; } 80% { opacity: .9; } 100% { width: 150vw; height: 150vh; opacity: 0; } }
+  @keyframes quitte { to { opacity: 0; transform: translateY(-10px); } }
   @keyframes entre { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes file { to { transform: scaleX(1); } }
   :global(.no-motion) .porte { clip-path: none; animation: none; }
-  :global(.no-motion) .couloir { display: none; }
+  :global(.no-motion) .couloir, :global(.no-motion) .sortie { display: none; }
+  :global(.no-motion) .in, :global(.no-motion) .trajet { animation: none; }
   :global(.no-motion) h1, :global(.no-motion) .etat, :global(.no-motion) .go { opacity: 1; animation: none; }
 </style>
