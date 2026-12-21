@@ -55,9 +55,21 @@ const slides = media.map((m, i) => ({ ...m, ...k.slides[i], href: lp(lang, m.hre
     let cur = 0; let timer = 0; let paused = reduce; let hover = false;
     const DUR = 6500;
     root.style.setProperty('--dur', `${DUR}ms`);
-    const go = (n: number) => {
-      const prev = cur; cur = (n + slides.length) % slides.length;
-      if (prev === cur) return;
+    // Les photos suivantes sont chargées en avance, puis décodées avant d'être montrées :
+    // sinon on verrait un instant le voile sombre de la diapositive sans sa photo.
+    const imgs = slides.map((s) => s.querySelector('img')!);
+    const ready = (i: number) => { const im = imgs[i]; im.loading = 'eager'; return im.decode().catch(() => {}); };
+    const warm = () => imgs.forEach((_, i) => ready(i));
+    if (document.readyState === 'complete') warm(); else addEventListener('load', warm, { once: true });
+    let token = 0;
+    const go = async (n: number) => {
+      const target = (n + slides.length) % slides.length;
+      if (target === cur) return;
+      const mine = ++token;
+      clearTimeout(timer);
+      await ready(target);
+      if (mine !== token) return;
+      const prev = cur; cur = target;
       slides.forEach((s, i) => {
         s.classList.toggle('on', i === cur); s.classList.toggle('off', i === prev);
         if (i === cur) { s.removeAttribute('aria-hidden'); s.removeAttribute('tabindex'); }
