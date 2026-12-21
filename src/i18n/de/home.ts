@@ -24,18 +24,24 @@ const d: typeof fr = {
     label: 'Ein Angebot, drei Ebenen',
     h2: 'Erst Ordnung in den Daten, *dann Nutzen daraus.*',
     lead: 'Jede Ebene baut auf der vorigen auf. Deshalb haben wir mit dem PLM angefangen: Ohne verlässliche Daten hält keine Anwendung und kein Agent, was er verspricht.',
+    // {n} est remplacé par le nombre
+    more: 'über {n}',
     stats: { founded: 'Gründung von Kirving', projects: 'Umgesetzte Projekte', clients: 'Betreute Kunden', staff: 'Mitarbeitende' },
     caption: 'Explosionsdarstellung des Angebots',
   },
   needs: {
     label: 'Wo anfangen',
     h2: 'Gehen Sie von Ihrer Lage aus, *nicht vom Katalog.*',
-    p: 'Drei Situationen, die uns in Industrieunternehmen jede Woche begegnen. Für jede gibt es eine klare Antwort. Und wir sagen Ihnen offen, wenn eine einfache Einstellung genügt.',
+    p: 'Sieben Situationen, die uns in Industrieunternehmen jede Woche begegnen. Für jede gibt es eine klare Antwort. Und wir sagen Ihnen offen, wenn eine einfache Einstellung genügt.',
     // q: die Situation, mit Anführungszeichen zitiert; r: die Antwort. Reihenfolge: PLM, KAD4ALL, Anwendungen
     items: [
       { q: '„Ihre Teams suchen eine Viertelstunde nach einer Zeichnung“', r: 'Eine zentrale Datenbasis für Zeichnungen, Stücklisten und Dokumente, mit Versionen und Rechten.' },
       { q: '„Die Fertigung fragt ihre Zeichnungen im Konstruktionsbüro an“', r: 'Ein Webportal, das dem ganzen Unternehmen Zugriff auf die SolidWorks-Dateien gibt, ohne Installation.' },
       { q: '„Ihre Programme sprechen nicht miteinander, alles wird doppelt erfasst“', r: 'Anwendungen und Schnittstellen nach Maß zwischen PLM, ERP und Ihren Fachsystemen.' },
+      { q: '„Sie müssen ständig Sonderfunktionen für Ihr Geschäft entwickeln“', r: 'Fachanwendungen, die auf Dauer angelegt sind: eine gepflegte Basis, die mit Ihren Prozessen wächst, statt Einzelentwicklungen anzuhäufen.' },
+      { q: '„Ihre Werkzeuge decken nur einen Teil Ihres Bedarfs ab“', r: 'Wir ergänzen Ihre vorhandene Software um Module und Schnittstellen nach Maß, ohne sie zu ersetzen.' },
+      { q: '„Ihre gewachsenen Anpassungen lähmen jede Migration“', r: 'Wir analysieren den Bestand, wählen aus, was übernommen werden soll, und migrieren schrittweise in Ihre künftigen Werkzeuge.' },
+      { q: '„Sie fühlen sich von einem Softwarehersteller abhängig“', r: 'Dokumentierte Architektur, Daten, die Ihre bleiben, und eine vorgesehene Rückführbarkeit: Sie behalten die Kontrolle.' },
     ],
   },
   kad: {

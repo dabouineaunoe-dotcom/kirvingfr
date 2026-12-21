@@ -24,18 +24,24 @@ const d: typeof fr = {
     label: 'Uma oferta, três camadas',
     h2: 'Dados arrumados e depois *postos a trabalhar.*',
     lead: 'Cada camada assenta na anterior. Foi por isso que começámos pelo PLM: sem dados fiáveis, nenhuma aplicação e nenhum agente cumpre o que promete.',
+    // {n} est remplacé par le nombre
+    more: '+ de {n}',
     stats: { founded: 'Fundação da Kirving', projects: 'Projetos realizados', clients: 'Clientes acompanhados', staff: 'Colaboradores' },
     caption: 'Vista explodida da oferta',
   },
   needs: {
     label: 'Por onde começar',
     h2: 'Parta da sua situação, *não de um catálogo.*',
-    p: 'Três situações que encontramos todas as semanas na indústria. Cada uma tem uma resposta precisa, e dizemos-lhe com franqueza quando uma simples parametrização chega.',
+    p: 'Sete situações que encontramos todas as semanas na indústria. Cada uma tem uma resposta precisa, e dizemos-lhe com franqueza quando uma simples parametrização chega.',
     // q: a situação, citada com aspas; r: a resposta. Ordem: PLM, KAD4ALL, aplicações
     items: [
       { q: '«As suas equipas passam um quarto de hora à procura de um desenho»', r: 'Um repositório único para os desenhos, as listas de materiais e os documentos, com versões e direitos de acesso.' },
       { q: '«A produção pede os desenhos ao gabinete de projeto»', r: 'Um portal web que dá a toda a empresa acesso aos ficheiros SolidWorks, sem instalar nada.' },
       { q: '«Os seus programas não comunicam entre si e os dados são reintroduzidos à mão»', r: 'Aplicações e ligações à medida entre o PLM, o ERP e as suas ferramentas de negócio.' },
+      { q: '«Está sempre a desenvolver funcionalidades à medida para o seu negócio»', r: 'Aplicações de negócio pensadas para durar: uma base mantida, que evolui com os seus processos em vez de acumular desenvolvimentos.' },
+      { q: '«As suas ferramentas só cobrem uma parte das suas necessidades»', r: 'Completamos o software que já tem com módulos e ligações à medida, sem o substituir.' },
+      { q: '«O histórico de personalizações trava cada migração»', r: 'Analisamos o que existe, escolhemos o que merece ser retomado e migramos por lotes para as suas futuras ferramentas.' },
+      { q: '«Sente-se dependente de um fornecedor de software»', r: 'Arquitetura documentada, dados que continuam a ser seus e reversibilidade prevista: mantém o controlo.' },
     ],
   },
   kad: {

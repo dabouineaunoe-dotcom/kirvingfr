@@ -9,7 +9,7 @@ import { site } from '../../data/site';
 import { em } from '../../lib/titre';
 import { dict, lp, DEFAULT_LANG, type Lang } from '../../i18n';
 import type fr from '../../i18n/fr/kad4all';
-import ecran from '../../assets/img/kad4all-ecran.png';
+import Mockup from '../../components/Mockup.astro';
 import fiche from '../../assets/img/kad4all-fiche.png';
 export { getStaticPaths } from '../../i18n';
 
@@ -28,7 +28,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplicatio
 
   <section class="sec">
     <div class="wrap shot">
-      <Image src={ecran} alt={t.search.alt} widths={[480, 800, 1000]} sizes="(max-width: 900px) 100vw, 56vw" loading="eager" />
+      <Mockup alt={t.search.alt} eager />
       <div>
         <h2 set:html={em(t.search.h2)} />
         <p>{t.search.p}</p>

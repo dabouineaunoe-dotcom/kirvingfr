@@ -34,8 +34,10 @@ const langHref = (l: Lang) => lp(l, translated ? base : '/actualites/');
       </ul>
       <div class="hd-m">
         <a class="btn btn-primary" href={lp(lang, '/contact/')}>{c.contactUs}</a>
-        <a href={site.phoneHref}>{site.phone}</a>
-        <a href={site.support}>{c.support}</a>
+        <div class="hd-c">
+          <a class="hd-tel" href={site.phoneHref}><span>{c.callUs}</span><strong>{site.phone}</strong></a>
+          <a class="hd-sup" href={site.support}>{c.support}<i aria-hidden="true">↗</i></a>
+        </div>
         <ul class="hd-ml" aria-label={c.langLabel}>
           {LANGS.map((l) => (<li><a href={langHref(l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAMES[l]}</a></li>))}
         </ul>
@@ -61,7 +63,6 @@ const langHref = (l: Lang) => lp(l, translated ? base : '/actualites/');
   // Le panneau part du bas réel de l'en-tête et descend jusqu'au bas de l'écran, où que l'on soit dans la page
   const place = () => { if (hd && m) m.style.setProperty('--hd-bottom', `${Math.round(hd.getBoundingClientRect().bottom)}px`); };
   addEventListener('resize', () => { if (m?.classList.contains('open')) place(); });
-  hd?.addEventListener('transitionend', () => { if (m?.classList.contains('open')) place(); });
   const set = (open: boolean) => {
     if (open) place();
     b?.setAttribute('aria-expanded', String(open));
@@ -81,11 +82,9 @@ const langHref = (l: Lang) => lp(l, translated ? base : '/actualites/');
 <style>
   .hd { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); transition: box-shadow .3s; }
   :global(.hd.scrolled) { box-shadow: 0 10px 30px -22px rgba(16, 30, 59, .35); }
-  .hd-in { display: flex; align-items: center; gap: 28px; height: 88px; transition: height .35s var(--ease); }
-  :global(.hd.scrolled) .hd-in { height: 68px; }
+  .hd-in { display: flex; align-items: center; gap: 28px; height: 76px; }
   .hd-logo { flex: none; display: block; }
-  .hd-logo img { width: 156px; height: auto; transition: width .35s var(--ease); }
-  :global(.hd.scrolled) .hd-logo img { width: 136px; }
+  .hd-logo img { width: 148px; height: auto; }
   .hd-nav { margin-left: auto; }
   .hd-nav > ul { display: flex; list-style: none; gap: clamp(4px, 1.2vw, 18px); }
   .hd-nav > ul > li { position: relative; }
@@ -132,11 +131,19 @@ const langHref = (l: Lang) => lp(l, translated ? base : '/actualites/');
     .sub ul { border: 0; box-shadow: none; background: none; padding: 0; min-width: 0; display: grid; gap: 2px; }
     .sub a { padding: 6px 0; } .sub a:hover { background: none; color: var(--blue); }
     .sub strong { font-weight: 450; color: var(--ink-2); } .sub span { display: none; }
-    .hd-m { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 24px; margin-top: 28px; font-family: var(--mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; }
+    .hd-m { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px; }
+    .hd-c { flex-basis: 100%; display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; }
+    .hd-tel, .hd-sup { display: grid; align-content: center; gap: 2px; min-height: 64px; padding: 10px 16px; border-radius: 12px; }
+    .hd-tel { background: #fff3e2; box-shadow: inset 0 0 0 1.5px var(--orange); }
+    .hd-tel span { font-size: .8rem; color: var(--orange-ink); font-weight: 600; }
+    .hd-tel strong { font-size: 1.15rem; font-weight: 640; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+    .hd-sup { box-shadow: inset 0 0 0 1px var(--line); background: #fff; font-weight: 600; grid-auto-flow: column; justify-content: space-between; align-items: center; }
+    .hd-sup i { font-style: normal; color: var(--orange-2); }
+    @media (max-width: 380px) { .hd-c { grid-template-columns: 1fr; } }
     .hd-m a { color: var(--ink); text-decoration: none; }
-    .hd-ml { list-style: none; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .hd-ml { list-style: none; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px 18px; padding-top: 18px; border-top: 1px solid var(--line); font: 500 .8rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .1em; }
     .hd-ml a[aria-current] { color: var(--blue); }
-    .hd-m .btn { color: #fff; font-family: var(--f); text-transform: none; letter-spacing: 0; font-size: 1rem; flex-basis: 100%; }
+    .hd-m .btn { color: #fff; font-size: 1rem; flex-basis: 100%; }
   }
   @media (max-width: 560px) { .hd-cta { display: none; } .hd-logo img { width: 132px; } }
 </style>

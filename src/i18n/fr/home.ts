@@ -22,18 +22,24 @@ export default {
     label: 'Une offre, trois couches',
     h2: 'Des données rangées, puis *mises au travail.*',
     lead: 'Chaque couche s’appuie sur la précédente. C’est pour cela que nous avons commencé par le PLM : sans données fiables, aucune application ni aucun agent ne tient ses promesses.',
+    // {n} est remplacé par le nombre
+    more: '+ de {n}',
     stats: { founded: 'Création de Kirving', projects: 'Projets réalisés', clients: 'Clients accompagnés', staff: 'Collaborateurs' },
     caption: 'Vue éclatée de l’offre',
   },
   needs: {
     label: 'Par où commencer',
     h2: 'Partez de votre situation, *pas d’un catalogue.*',
-    p: 'Trois situations que nous rencontrons chaque semaine chez les industriels. Chacune a une réponse précise, et nous vous dirons franchement si un simple paramétrage suffit.',
-    // q : la situation, citée avec ses guillemets ; r : la réponse. Ordre : PLM, KAD4ALL, applications
+    p: 'Sept situations que nous rencontrons chaque semaine chez les industriels. Chacune a une réponse précise, et nous vous dirons franchement si un simple paramétrage suffit.',
+    // q : la situation, citée avec ses guillemets ; r : la réponse. L'ordre des sept éléments est fixe (les liens sont associés par position)
     items: [
       { q: '« Vos équipes cherchent un plan pendant un quart d’heure »', r: 'Un référentiel unique pour les plans, les nomenclatures et les documents, avec versions et droits.' },
       { q: '« La production demande ses plans au bureau d’études »', r: 'Un portail web qui donne accès aux fichiers SolidWorks à toute l’entreprise, sans rien installer.' },
       { q: '« Vos logiciels ne se parlent pas, on ressaisit »', r: 'Des applications et des passerelles sur mesure entre le PLM, l’ERP et vos outils métier.' },
+      { q: '« Vous développez sans cesse du sur-mesure pour votre métier »', r: 'Des applications métier pensées pour durer : un socle maintenu, qui évolue avec vos processus au lieu d’empiler les développements.' },
+      { q: '« Vos outils ne couvrent qu’une partie de vos besoins »', r: 'Nous complétons vos logiciels en place par des modules et des passerelles sur mesure, sans les remplacer.' },
+      { q: '« Votre historique de personnalisations vous paralyse avant chaque migration »', r: 'Nous analysons l’existant, trions ce qui mérite d’être repris et migrons par lots vers vos futurs outils.' },
+      { q: '« Vous vous sentez dépendant d’un éditeur »', r: 'Architecture documentée, données qui restent les vôtres et réversibilité prévue : vous gardez la main.' },
     ],
   },
   kad: {

@@ -8,7 +8,7 @@ const d: typeof fr = {
   hero: {
     label: 'Ingegneria digitale & IA',
     labelMore: ', a Grenoble dal 2012',
-    h1: 'Il digitale|al servizio|*~della vostra attività.~*',
+    h1: 'Il digitale|al servizio dei|*~vostri mestieri.~*',
     lead: 'Kirving aiuta le imprese a organizzare i dati tecnici, a sviluppare le proprie applicazioni aziendali e ad automatizzare le attività con l’IA.',
     primary: 'Le nostre competenze',
     secondary: 'Parlare del vostro progetto',
@@ -24,18 +24,24 @@ const d: typeof fr = {
     label: 'Un’offerta, tre livelli',
     h2: 'Dati in ordine, poi *messi al lavoro.*',
     lead: 'Ogni livello poggia sul precedente. Per questo abbiamo cominciato dal PLM: senza dati affidabili, nessuna applicazione e nessun agente mantiene le promesse.',
+    // {n} est remplacé par le nombre
+    more: 'oltre {n}',
     stats: { founded: 'Nascita di Kirving', projects: 'Progetti realizzati', clients: 'Clienti seguiti', staff: 'Collaboratori' },
     caption: 'Vista esplosa dell’offerta',
   },
   needs: {
     label: 'Da dove cominciare',
     h2: 'Partite dalla vostra situazione, *non da un catalogo.*',
-    p: 'Tre situazioni che incontriamo ogni settimana nelle imprese industriali. Ciascuna ha una risposta precisa, e vi diremo con franchezza se basta una semplice configurazione.',
+    p: 'Sette situazioni che incontriamo ogni settimana nelle imprese industriali. Ciascuna ha una risposta precisa, e vi diremo con franchezza se basta una semplice configurazione.',
     // q: la situazione, citata con le sue virgolette; r: la risposta. Ordine: PLM, KAD4ALL, applicazioni
     items: [
       { q: '«I vostri team cercano un disegno per un quarto d’ora»', r: 'Un archivio unico per disegni, distinte base e documenti, con versioni e diritti di accesso.' },
       { q: '«La produzione chiede i disegni all’ufficio tecnico»', r: 'Un portale web che apre i file SolidWorks a tutta l’azienda, senza installare nulla.' },
       { q: '«I vostri software non si parlano, i dati si reinseriscono a mano»', r: 'Applicazioni e collegamenti su misura tra il PLM, l’ERP e i vostri strumenti di lavoro.' },
+      { q: '«Dovete sviluppare di continuo funzioni su misura per il vostro lavoro»', r: 'Applicazioni aziendali pensate per durare: una base mantenuta, che evolve con i vostri processi invece di accumulare sviluppi.' },
+      { q: '«I vostri strumenti coprono solo una parte delle esigenze»', r: 'Completiamo i software che avete già con moduli e collegamenti su misura, senza sostituirli.' },
+      { q: '«Lo storico di personalizzazioni vi blocca a ogni migrazione»', r: 'Analizziamo l’esistente, scegliamo ciò che merita di essere ripreso e migriamo a lotti verso i vostri futuri strumenti.' },
+      { q: '«Vi sentite dipendenti da un produttore di software»', r: 'Architettura documentata, dati che restano vostri e reversibilità prevista: il controllo rimane a voi.' },
     ],
   },
   kad: {

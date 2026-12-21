@@ -1,0 +1,30 @@
+---
+// Maquette de l'écran KAD4ALL : la capture réelle dans une fenêtre de navigateur, avec la fiche d'une pièce en surimpression
+import { Image } from 'astro:assets';
+import ecran from '../assets/img/kad4all-recherche.png';
+import fiche from '../assets/img/kad4all-fiche.png';
+interface Props { alt: string; eager?: boolean }
+const { alt, eager = false } = Astro.props;
+---
+<div class="mk">
+  <div class="win">
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>kad4all.apps.kirving.fr</span></div>
+    <div class="view"><Image src={ecran} alt={alt} widths={[520, 900, 1018]} sizes="(max-width: 860px) 92vw, 48vw" loading={eager ? 'eager' : 'lazy'} /></div>
+  </div>
+  <div class="card" aria-hidden="true"><Image src={fiche} alt="" widths={[360, 640]} sizes="(max-width: 860px) 60vw, 26vw" /></div>
+</div>
+<style>
+  .mk { position: relative; padding: clamp(20px, 3.4vw, 44px) clamp(20px, 3.4vw, 44px) clamp(34px, 5vw, 64px); border-radius: 22px; background: var(--plan); overflow: hidden; isolation: isolate; }
+  .mk::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 36px 36px; mask-image: radial-gradient(ellipse at 80% 0%, #000, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 80% 0%, #000, transparent 75%); }
+  .win { border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .6); }
+  .bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #eef0f5; border-bottom: 1px solid #dde1ea; }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: #c9cfdc; }
+  .bar i:first-child { background: var(--orange); }
+  .bar span { margin-left: 10px; flex: 1; max-width: 300px; padding: 5px 12px; border-radius: 20px; background: #fff; font: 500 .68rem/1 var(--mono); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .view { aspect-ratio: 16 / 11.5; overflow: hidden; }
+  .view :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease); }
+  .mk:hover .view :global(img) { transform: scale(1.03); }
+  .card { position: absolute; right: clamp(8px, 1.4vw, 18px); bottom: clamp(10px, 1.6vw, 22px); width: 52%; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .7), 0 0 0 1px rgba(16, 30, 59, .08); transition: transform .8s var(--ease); }
+  .card :global(img) { display: block; width: 100%; height: auto; }
+  .mk:hover .card { transform: translateY(-6px); }
+</style>

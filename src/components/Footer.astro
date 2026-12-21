@@ -36,7 +36,6 @@ const year = new Date().getFullYear();
         <p><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
       </div>
     </div>
-    <div class="ft-word rv" aria-hidden="true"><span>KIRVING</span></div>
     <div class="legal">
       <span>© {year} Kirving · {f.legalLine}</span>
       <span>
@@ -73,9 +72,6 @@ const year = new Date().getFullYear();
   a { color: #fff; text-decoration: none; background: var(--grad-o) 0 100% / 0 1.5px no-repeat; transition: background-size .35s var(--ease); }
   a:hover { color: #fff; background-size: 100% 1.5px; }
   address { font-style: normal; margin-bottom: 14px; }
-  .ft-word { font-size: clamp(4.2rem, 19.5vw, 20rem); font-weight: 700; letter-spacing: -0.045em; line-height: 0.74; text-align: center; user-select: none; height: 0.74em; overflow: hidden; white-space: nowrap; opacity: 1 !important; transform: none !important; }
-  .ft-word span { display: inline-block; color: transparent; background: var(--grad-o) no-repeat 0 0 / 0% 100%, linear-gradient(var(--plan-2), var(--plan-2)); -webkit-background-clip: text; background-clip: text; transition: background-size 2.2s var(--ease) .2s; }
-  .ft-word:global(.is-in) span { background-size: 100% 100%, 100% 100%; }
   .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-block: 22px; border-top: 1px solid var(--plan-line); font: 500 0.7rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #8fa1c7; }
   .legal span:last-child { display: flex; gap: 22px; }
   .legal a { color: #c9d4ec; }

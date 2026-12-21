@@ -24,18 +24,24 @@ const d: typeof fr = {
     label: 'Una oferta, tres capas',
     h2: 'Datos ordenados y, después, *puestos a trabajar.*',
     lead: 'Cada capa se apoya en la anterior. Por eso empezamos por el PLM: sin datos fiables, ninguna aplicación ni ningún agente cumple lo que promete.',
+    // {n} est remplacé par le nombre
+    more: '+ de {n}',
     stats: { founded: 'Fundación de Kirving', projects: 'Proyectos realizados', clients: 'Clientes atendidos', staff: 'Profesionales' },
     caption: 'Vista en despiece de la oferta',
   },
   needs: {
     label: 'Por dónde empezar',
     h2: 'Parta de su situación, *no de un catálogo.*',
-    p: 'Tres situaciones que vemos cada semana en las empresas industriales. Cada una tiene una respuesta concreta, y le diremos con franqueza si basta con un simple ajuste de configuración.',
+    p: 'Siete situaciones que vemos cada semana en las empresas industriales. Cada una tiene una respuesta concreta, y le diremos con franqueza si basta con un simple ajuste de configuración.',
     // q: la situación, citada con sus comillas; r: la respuesta. Orden: PLM, KAD4ALL, aplicaciones
     items: [
       { q: '«Sus equipos tardan un cuarto de hora en encontrar un plano»', r: 'Un repositorio único para planos, listas de materiales y documentos, con versiones y permisos.' },
       { q: '«Producción le pide los planos a la oficina técnica»', r: 'Un portal web que da acceso a los archivos de SolidWorks a toda la empresa, sin instalar nada.' },
       { q: '«Sus programas no se comunican y hay que volver a teclear»', r: 'Aplicaciones y pasarelas a medida entre el PLM, el ERP y sus herramientas de negocio.' },
+      { q: '«Tiene que desarrollar funciones a medida una y otra vez»', r: 'Aplicaciones de negocio pensadas para durar: una base mantenida que evoluciona con sus procesos en lugar de acumular desarrollos.' },
+      { q: '«Sus herramientas solo cubren una parte de sus necesidades»', r: 'Completamos el software que ya tiene con módulos y pasarelas a medida, sin sustituirlo.' },
+      { q: '«Su historial de personalizaciones le frena ante cada migración»', r: 'Analizamos lo existente, seleccionamos lo que merece conservarse y migramos por lotes a sus futuras herramientas.' },
+      { q: '«Se siente dependiente de un fabricante de software»', r: 'Arquitectura documentada, datos que siguen siendo suyos y reversibilidad prevista: usted mantiene el control.' },
     ],
   },
   kad: {

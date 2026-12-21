@@ -5,13 +5,9 @@ const d: typeof fr = {
   crumb: 'Artificial intelligence',
   metaTitle: 'Artificial intelligence: head over to Kirving IA | Kirving',
   metaDescription: 'Kirving’s artificial intelligence services (AI agents, automation, sovereign AI, training) are presented on their own dedicated site, kirvingia.fr.',
-  h1: 'Our AI services|have their own site:|*~Kirving IA.~*',
-  lead: 'AI agents, automation, sovereign AI and team training: it is all on kirvingia.fr.',
   go: 'Go to kirvingia.fr',
-  stay: 'Stay on this page',
-  // Countdown: “before” 6 “after”
-  count: { before: 'Redirecting automatically in', after: 's' },
-  cancelled: 'Redirect cancelled.',
+  // Message discret pendant la transition vers le site Kirving IA
+  loading: 'Opening the Kirving IA space',
 };
 
 export default d;

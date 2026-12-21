@@ -24,18 +24,24 @@ const d: typeof fr = {
     label: 'One offer, three layers',
     h2: 'Data put in order, then *put to work.*',
     lead: 'Each layer builds on the one below. That is why we started with PLM: without reliable data, no application and no agent delivers on its promises.',
+    // {n} est remplacé par le nombre
+    more: '{n}+',
     stats: { founded: 'Kirving founded', projects: 'Projects delivered', clients: 'Customers supported', staff: 'Staff' },
     caption: 'Exploded view of our offer',
   },
   needs: {
     label: 'Where to start',
     h2: 'Start from your situation, *not from a catalogue.*',
-    p: 'Three situations we come across every week in manufacturing companies. Each has a precise answer, and we will tell you frankly if a simple configuration change is enough.',
+    p: 'Seven situations we come across every week in manufacturing companies. Each has a precise answer, and we will tell you frankly if a simple configuration change is enough.',
     // q: the situation, quoted with its quotation marks; r: the answer. Order: PLM, KAD4ALL, applications
     items: [
       { q: '“Your teams spend fifteen minutes looking for a drawing”', r: 'A single source of truth for drawings, bills of materials and documents, with versions and access rights.' },
       { q: '“Production has to ask the design office for its drawings”', r: 'A web portal that gives the whole company access to SolidWorks files, with nothing to install.' },
       { q: '“Your systems don’t talk to each other, so data gets retyped”', r: 'Bespoke applications and gateways between your PLM, your ERP and your business tools.' },
+      { q: '“You keep having to build bespoke features for your business”', r: 'Business applications built to last: a maintained core that evolves with your processes instead of piling up one-off developments.' },
+      { q: '“Your tools only cover part of what you need”', r: 'We extend the software you already have with bespoke modules and gateways, without replacing it.' },
+      { q: '“Years of customisations hold you back before every migration”', r: 'We review what exists, sort out what is worth carrying over and migrate in batches to your future tools.' },
+      { q: '“You feel tied to a software vendor”', r: 'Documented architecture, data that stays yours and reversibility planned from the start: you stay in control.' },
     ],
   },
   kad: {
