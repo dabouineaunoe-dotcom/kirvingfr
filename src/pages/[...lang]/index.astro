@@ -15,16 +15,12 @@ import { dict, lp, DATE_LOCALES, DEFAULT_LANG, type Lang } from '../../i18n';
 import type fr from '../../i18n/fr/home';
 import equipe from '../../assets/img/equipe-ekiden.jpg';
 import kad from '../../assets/img/kad4all-ecran.png';
-import ph1 from '../../assets/carrousel/Environnement-industriel.webp';
-import ph2 from '../../assets/carrousel/Innovation-industriel.webp';
-import ph3 from '../../assets/carrousel/industrie.webp';
 export { getStaticPaths } from '../../i18n';
 
 const lang = (Astro.params.lang ?? DEFAULT_LANG) as Lang;
 const t = dict<typeof fr>(lang, 'home');
 const c = dict(lang, 'common');
 const offres = c.offres.map((o: { titre: string; resume: string; pour: string }, i: number) => ({ ...o, rep: i + 1, slug: lp(lang, offreSlugs[i]) }));
-const apercus = [ph1, ph2, ph3];
 
 const posts = (await getCollection('actualites')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const fmt = (d: Date) => d.toLocaleDateString(DATE_LOCALES[lang], { day: 'numeric', month: 'long', year: 'numeric' });
@@ -71,12 +67,10 @@ const schema = [
     <div class="wrap">
       <div class="label">{t.expertise.label}</div>
       <h2 class="h-big" data-split set:html={titre(t.expertise.h2)} />
-      <div class="services" data-services>
-        <div class="apercu" aria-hidden="true">
-          {apercus.map((img) => (<Image src={img} alt="" widths={[520]} sizes="260px" loading="lazy" />))}
-        </div>
+      <div class="services">
+        
         {offres.map((o, i) => (
-          <a class="service rv" style={`--d:${i}`} href={o.slug} data-i={i}>
+          <a class="service rv" style={`--d:${i}`} href={o.slug}>
             <b>0{o.rep}</b>
             <h3>{o.titre}</h3>
             <p>{o.resume}<span class="pour">{t.expertise.forWhom} {o.pour}</span></p>
@@ -214,24 +208,6 @@ const schema = [
   <Cta />
 </Base>
 
-<script>
-  // Aperçu photo qui suit le curseur sur la liste des expertises
-  const zone = document.querySelector<HTMLElement>('[data-services]');
-  const box = zone?.querySelector<HTMLElement>('.apercu');
-  if (zone && box && matchMedia('(hover: hover)').matches) {
-    const imgs = [...box.querySelectorAll('img')];
-    zone.querySelectorAll<HTMLElement>('.service').forEach((row) => {
-      row.addEventListener('mouseenter', () => { imgs.forEach((im, i) => im.classList.toggle('on', i === Number(row.dataset.i))); box.classList.add('on'); });
-    });
-    zone.addEventListener('mouseleave', () => box.classList.remove('on'));
-    zone.addEventListener('mousemove', (e) => {
-      const r = zone.getBoundingClientRect();
-      const x = Math.min(Math.max(e.clientX - r.left + 28, 0), r.width - 280);
-      box.style.setProperty('--x', `${x}px`); box.style.setProperty('--y', `${e.clientY - r.top - 98}px`);
-    });
-  }
-</script>
-
 <style>
   /* Hero */
   .hero { padding-block: clamp(36px, 4.5vw, 72px) clamp(56px, 6vw, 88px); overflow: hidden; }
@@ -262,11 +238,6 @@ const schema = [
   @media (max-width: 860px) { .service { grid-template-columns: 40px 1fr 52px; } .service p { grid-column: 2 / 4; grid-row: 2; } .service i { grid-column: 3; grid-row: 1; } }
 
   .services { position: relative; }
-  .apercu { position: absolute; left: 0; top: 0; z-index: 3; width: 260px; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; pointer-events: none; opacity: 0; transform: translate(var(--x, 0), var(--y, 0)) scale(.6) rotate(-4deg); transition: opacity .35s, transform .5s var(--ease); box-shadow: 0 30px 60px -30px rgba(16, 30, 59, .6); }
-  .apercu.on { opacity: 1; transform: translate(var(--x, 0), var(--y, 0)) scale(1) rotate(-3deg); }
-  .apercu :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
-  .apercu :global(img.on) { opacity: 1; }
-  @media (hover: none), (max-width: 1100px) { .apercu { display: none; } }
 
   /* Figure de l'offre */
   .fig-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
