@@ -9,82 +9,67 @@ const t = dict<typeof fr>(lang, 'ia');
 const crumbs = [{ label: t.crumb, href: lp(lang, '/intelligence-artificielle/') }];
 ---
 <Base title={t.metaTitle} description={t.metaDescription} crumbs={crumbs}>
-  <!-- Écran de transition plein écran : la page mène directement au site Kirving IA -->
+  <!-- Passage vers le site Kirving IA : une porte s'ouvre sur un couloir de cadres, puis le site s'ouvre -->
   <section class="saut" data-saut data-href={site.ia}>
-    <canvas aria-hidden="true"></canvas>
-    <div class="in">
-      <h1><span>Kirving</span> <em>IA</em></h1>
-      <p class="etat" role="status">{t.loading}<i aria-hidden="true"></i></p>
-      <div class="bar" aria-hidden="true"><span></span></div>
-      <a class="go" href={site.ia}>{t.go}</a>
+    <div class="porte">
+      <div class="couloir" aria-hidden="true">
+        {Array.from({ length: 8 }, (_, i) => <i style={`--i:${i}`} class={i === 5 ? 'o' : undefined} />)}
+      </div>
+      <div class="in">
+        <h1><span>Kirving</span> <em>IA</em></h1>
+        <p class="etat" role="status">{t.loading}</p>
+        <a class="go" href={site.ia}>{t.go}</a>
+      </div>
+      <div class="trajet" aria-hidden="true"><span>Kirving</span><b><i></i></b><span>Kirving IA</span></div>
     </div>
-    <div class="flash" aria-hidden="true"></div>
   </section>
 </Base>
 
 <script>
-  // Traversée « vitesse lumière » puis ouverture de kirvingia.fr.
   // location.replace : le bouton Retour ramène à la page précédente, pas à cet écran.
   const root = document.querySelector<HTMLElement>('[data-saut]')!;
-  const canvas = root.querySelector('canvas')!;
   const calm = document.documentElement.classList.contains('no-motion');
-  const DUR = calm ? 1200 : 2800;
+  const DUR = calm ? 1400 : 3000;
   const go = () => location.replace(root.dataset.href!);
   root.style.setProperty('--dur', `${DUR}ms`);
   root.classList.add('run');
-
-  if (!calm) {
-    const ctx = canvas.getContext('2d')!;
-    let w = 0, h = 0;
-    const size = () => { const r = Math.min(devicePixelRatio || 1, 2); w = canvas.width = innerWidth * r; h = canvas.height = innerHeight * r; };
-    size(); addEventListener('resize', size);
-    const N = 420;
-    const colors = ['#ffffff', '#ffffff', '#9db4ff', '#1845dc', '#f08300', '#ffb561'];
-    const stars = Array.from({ length: N }, () => ({ a: Math.random() * Math.PI * 2, d: Math.random() ** 0.6, z: 0.3 + Math.random() * 0.7, c: colors[(Math.random() * colors.length) | 0] }));
-    const t0 = performance.now();
-    const frame = (now: number) => {
-      const k = Math.min((now - t0) / DUR, 1);
-      const speed = 0.002 + 0.085 * k * k * k;            // accélération progressive
-      ctx.fillStyle = `rgba(18, 37, 75, ${0.34 - 0.2 * k})`; // traînées de plus en plus longues
-      ctx.fillRect(0, 0, w, h);
-      const cx = w / 2, cy = h / 2, R = Math.hypot(cx, cy);
-      for (const s of stars) {
-        const d0 = s.d; s.d += speed * s.z * (0.25 + s.d * 1.6);
-        if (s.d > 1.1) { s.d = 0.02 + Math.random() * 0.1; s.a = Math.random() * Math.PI * 2; continue; }
-        const cos = Math.cos(s.a), sin = Math.sin(s.a);
-        ctx.strokeStyle = s.c; ctx.globalAlpha = Math.min(1, 0.25 + s.d); ctx.lineWidth = (0.6 + s.d * 2.2) * s.z * (w / 1400 + 0.6);
-        ctx.beginPath(); ctx.moveTo(cx + cos * d0 * R, cy + sin * d0 * R); ctx.lineTo(cx + cos * s.d * R, cy + sin * s.d * R); ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-      if (k < 1) requestAnimationFrame(frame);
-    };
-    ctx.fillStyle = '#12254b'; ctx.fillRect(0, 0, w, h);
-    requestAnimationFrame(frame);
-  }
   setTimeout(go, DUR);
-  // Si le visiteur revient sur cet écran par l'historique, on relance
+  // Retour sur cet écran par l'historique : on repart
   addEventListener('pageshow', (e) => { if (e.persisted) go(); });
 </script>
 
 <style>
-  .saut { position: fixed; inset: 0; z-index: 200; background: var(--plan); color: #fff; display: grid; place-items: center; overflow: hidden; }
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .in { position: relative; display: grid; justify-items: center; gap: 20px; text-align: center; padding: 24px; }
-  h1 { font-size: clamp(3.2rem, 11vw, 9rem); letter-spacing: -0.06em; line-height: 1; color: #fff; animation: zoom var(--dur, 2800ms) cubic-bezier(.6, 0, .9, .4) both; text-shadow: 0 0 60px rgba(18, 37, 75, .9); }
+  .saut { position: fixed; inset: 0; z-index: 200; background: var(--bg); overflow: hidden; }
+  /* La porte : un panneau marine qui s'ouvre depuis le centre */
+  .porte { position: absolute; inset: 0; background: var(--plan); color: #fff; display: grid; place-items: center; clip-path: inset(0 50% 0 50%); }
+  .run .porte { animation: ouvre .9s cubic-bezier(.76, 0, .18, 1) .15s forwards; }
+  /* Le couloir : des cadres au trait fin qui viennent vers nous, de plus en plus vite.
+     On anime la taille et non l'échelle pour garder un trait d'un pixel net. */
+  .couloir { position: absolute; inset: 0; display: grid; place-items: center; }
+  .couloir i { grid-area: 1 / 1; width: var(--w0, 27vw); height: var(--h0, 27vh); border: 1px solid rgba(157, 180, 255, .5); opacity: 0; }
+  .couloir i.o { border-color: var(--orange); }
+  .run .couloir i { animation: cadre 2.4s cubic-bezier(.55, 0, .9, .35) calc(.5s + var(--i) * .3s) infinite; }
+  @media (max-width: 700px) { .couloir i { --w0: 88vw; --h0: 32vh; } }
+  .in { position: relative; display: grid; justify-items: center; gap: 18px; text-align: center; padding: 24px; }
+  h1 { font-size: clamp(2.6rem, 5.2vw, 4.8rem); color: #fff; opacity: 0; }
   h1 em { color: var(--orange-soft); }
-  .etat { margin: 0; font: 500 .75rem/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #c9d4ec; }
-  .etat i { display: inline-block; width: 1.4em; text-align: left; }
-  .etat i::after { content: '…'; animation: pts 1.2s steps(4, end) infinite; display: inline-block; overflow: hidden; vertical-align: bottom; width: 0; }
-  .bar { width: min(280px, 60vw); height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .16); overflow: hidden; }
-  .bar span { display: block; height: 100%; background: var(--grad-o); transform: scaleX(0); transform-origin: left; }
-  .run .bar span { animation: fill var(--dur, 2800ms) cubic-bezier(.5, 0, .8, .5) both; }
-  .go { margin-top: 6px; font-size: .9375rem; color: #c9d4ec; text-underline-offset: .25em; }
+  .run h1 { animation: entre .8s cubic-bezier(.2, .7, .2, 1) .7s forwards; }
+  .etat { margin: 0; font: 500 .72rem/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #b9c6e4; opacity: 0; }
+  .go { font-size: .875rem; color: #b9c6e4; text-underline-offset: .3em; text-decoration-color: rgba(185, 198, 228, .4); opacity: 0; }
   .go:hover { color: #fff; }
-  .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
-  .run .flash { animation: flash var(--dur, 2800ms) ease-in both; }
-  @keyframes zoom { 0% { transform: scale(.82); opacity: 0; } 18% { opacity: 1; } 78% { transform: scale(1); } 100% { transform: scale(1.5); } }
-  @keyframes fill { to { transform: scaleX(1); } }
-  @keyframes flash { 0%, 82% { opacity: 0; } 100% { opacity: 1; } }
-  @keyframes pts { to { width: 1.2em; } }
-  :global(.no-motion) h1, :global(.no-motion) .run .flash { animation: none; }
+  .run .etat { animation: entre .7s ease 1s forwards; }
+  .run .go { animation: entre .7s ease 1.3s forwards; }
+  /* Le trajet : un filet qui se remplit d'un nom à l'autre */
+  .trajet { position: absolute; left: clamp(20px, 6vw, 86px); right: clamp(20px, 6vw, 86px); bottom: clamp(24px, 5vh, 48px); display: flex; align-items: center; gap: 18px; font: 500 .68rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #8fa0c6; }
+  .trajet span:last-child { color: var(--orange-soft); }
+  .trajet b { flex: 1; height: 2px; background: rgba(255, 255, 255, .18); }
+  .trajet i { display: block; height: 100%; background: var(--orange); transform: scaleX(0); transform-origin: left; }
+  .run .trajet i { animation: file var(--dur, 3000ms) cubic-bezier(.6, 0, .3, 1) forwards; }
+  @keyframes ouvre { to { clip-path: inset(0); } }
+  @keyframes cadre { 0% { width: var(--w0, 27vw); height: var(--h0, 27vh); opacity: 0; } 25% { opacity: .55; } 80% { opacity: .9; } 100% { width: 150vw; height: 150vh; opacity: 0; } }
+  @keyframes entre { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes file { to { transform: scaleX(1); } }
+  :global(.no-motion) .porte { clip-path: none; animation: none; }
+  :global(.no-motion) .couloir { display: none; }
+  :global(.no-motion) h1, :global(.no-motion) .etat, :global(.no-motion) .go { opacity: 1; animation: none; }
 </style>
