@@ -10,6 +10,9 @@ const crumbs = [{ label: t.crumb, href: lp(lang, '/intelligence-artificielle/') 
 ---
 <Base title={t.metaTitle} description={t.metaDescription} crumbs={crumbs}>
   <!-- Passage vers le site Kirving IA : une porte s'ouvre sur un couloir de cadres, puis le site s'ouvre -->
+  <!-- Le site Kirving IA se prépare pendant l'animation : connexion ouverte et page préchargée -->
+  <link rel="preconnect" href={new URL(site.ia).origin} />
+  <script type="speculationrules" is:inline set:html={JSON.stringify({ prefetch: [{ urls: [site.ia], eagerness: 'immediate' }] })} />
   <section class="saut" data-saut data-href={site.ia}>
     <div class="porte">
       <div class="couloir" aria-hidden="true">
@@ -22,8 +25,6 @@ const crumbs = [{ label: t.crumb, href: lp(lang, '/intelligence-artificielle/') 
       </div>
       <div class="trajet" aria-hidden="true"><span>Kirving</span><b><i></i></b><span>Kirving IA</span></div>
     </div>
-    <!-- Fin : un panneau clair, de la couleur du site Kirving IA, s'ouvre du centre comme la porte -->
-    <div class="sortie" aria-hidden="true"></div>
   </section>
 </Base>
 
@@ -31,7 +32,9 @@ const crumbs = [{ label: t.crumb, href: lp(lang, '/intelligence-artificielle/') 
   // location.replace : le bouton Retour ramène à la page précédente, pas à cet écran.
   const root = document.querySelector<HTMLElement>('[data-saut]')!;
   const calm = document.documentElement.classList.contains('no-motion');
-  const DUR = calm ? 1400 : 3400;
+  // La navigation part avant la fin : le navigateur garde cet écran affiché tant que
+  // kirvingia.fr n'a pas répondu, donc l'animation se termine pendant le chargement.
+  const DUR = calm ? 900 : 1900;
   const go = () => location.replace(root.dataset.href!);
   root.classList.add('run');
   setTimeout(go, DUR);
@@ -49,34 +52,28 @@ const crumbs = [{ label: t.crumb, href: lp(lang, '/intelligence-artificielle/') 
   .couloir { position: absolute; inset: 0; display: grid; place-items: center; }
   .couloir i { position: absolute; inset: 0; margin: auto; width: var(--w0, 27vw); height: var(--h0, 27vh); border: 1px solid rgba(157, 180, 255, .5); opacity: 0; }
   .couloir i.o { border-color: var(--orange); }
-  .run .couloir i { animation: cadre 1.3s cubic-bezier(.55, 0, .9, .35) calc(.55s + var(--i) * .17s) both; }
+  .run .couloir i { animation: cadre 1.15s cubic-bezier(.55, 0, .9, .35) calc(.5s + var(--i) * .14s) both; }
   @media (max-width: 700px) { .couloir i { --w0: 88vw; --h0: 32vh; } }
-  .run .in { animation: quitte .45s cubic-bezier(.6, 0, .8, .3) 2.15s forwards; }
   .in { position: relative; display: grid; justify-items: center; gap: 18px; text-align: center; padding: 24px; }
   h1 { font-size: clamp(2.6rem, 5.2vw, 4.8rem); color: #fff; opacity: 0; }
   h1 em { color: var(--orange-soft); }
-  .run h1 { animation: entre .8s cubic-bezier(.2, .7, .2, 1) .7s forwards; }
+  .run h1 { animation: entre .7s cubic-bezier(.2, .7, .2, 1) .55s forwards; }
   .etat { margin: 0; font: 500 .72rem/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #b9c6e4; opacity: 0; }
   .go { font-size: .875rem; color: #b9c6e4; text-underline-offset: .3em; text-decoration-color: rgba(185, 198, 228, .4); opacity: 0; }
   .go:hover { color: #fff; }
-  .run .etat { animation: entre .7s ease 1s forwards; }
-  .run .go { animation: entre .7s ease 1.3s forwards; }
+  .run .etat { animation: entre .6s ease .8s forwards; }
+  .run .go { animation: entre .6s ease 1s forwards; }
   /* Le trajet : un filet qui se remplit d'un nom à l'autre */
   .trajet { position: absolute; left: clamp(20px, 6vw, 86px); right: clamp(20px, 6vw, 86px); bottom: clamp(24px, 5vh, 48px); display: flex; align-items: center; gap: 18px; font: 500 .68rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #8fa0c6; }
   .trajet span:last-child { color: var(--orange-soft); }
   .trajet b { flex: 1; height: 2px; background: rgba(255, 255, 255, .18); }
   .trajet i { display: block; height: 100%; background: var(--orange); transform: scaleX(0); transform-origin: left; }
-  .run .trajet i { animation: file 2.2s cubic-bezier(.6, 0, .3, 1) .2s forwards; }
-  .run .trajet { animation: quitte .45s ease 2.25s forwards; }
-  .sortie { position: absolute; inset: 0; background: #fbfbf9; clip-path: inset(0 50% 0 50%); }
-  .run .sortie { animation: ouvre .75s cubic-bezier(.76, 0, .18, 1) 2.6s forwards; }
+  .run .trajet i { animation: file 1.9s cubic-bezier(.6, 0, .3, 1) .2s forwards; }
   @keyframes ouvre { to { clip-path: inset(0); } }
   @keyframes cadre { 0% { width: var(--w0, 27vw); height: var(--h0, 27vh); opacity: 0; } 25% { opacity: .55; } 80% { opacity: .9; } 100% { width: 150vw; height: 150vh; opacity: 0; } }
-  @keyframes quitte { to { opacity: 0; transform: translateY(-10px); } }
   @keyframes entre { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes file { to { transform: scaleX(1); } }
   :global(.no-motion) .porte { clip-path: none; animation: none; }
-  :global(.no-motion) .couloir, :global(.no-motion) .sortie { display: none; }
-  :global(.no-motion) .in, :global(.no-motion) .trajet { animation: none; }
+  :global(.no-motion) .couloir { display: none; }
   :global(.no-motion) h1, :global(.no-motion) .etat, :global(.no-motion) .go { opacity: 1; animation: none; }
 </style>
