@@ -246,3 +246,6 @@ h2 + .lead { margin-top: 18px; }
   img, figure, .item, li { break-inside: avoid; }
   .prose a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 9pt; word-break: break-all; }
 }
+
+/* Menu mobile ouvert : la page derrière ne défile plus */
+body.menu-open { overflow: hidden; }

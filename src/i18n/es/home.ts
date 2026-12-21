@@ -8,8 +8,8 @@ const d: typeof fr = {
   hero: {
     label: 'Ingeniería digital e IA',
     labelMore: ', en Grenoble desde 2012',
-    h1: 'Tecnología digital|al servicio|de *~la industria.~*',
-    lead: 'Kirving ayuda a las empresas industriales a ordenar sus datos técnicos, desarrollar sus aplicaciones de negocio y automatizar tareas con la IA.',
+    h1: 'Tecnología digital|al servicio|de *~su negocio.~*',
+    lead: 'Kirving ayuda a las empresas a ordenar sus datos técnicos, desarrollar sus aplicaciones de negocio y automatizar tareas con la IA.',
     primary: 'Nuestras especialidades',
     secondary: 'Hablar de su proyecto',
   },

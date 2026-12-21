@@ -83,6 +83,10 @@ const labels: Record<number, [string, string]> = { 1: sc.layers[0], 2: sc.layers
     </g>
   </g>
 </svg>
+<ol class="leg" aria-hidden="true">
+  {[3, 2, 1].map((n) => (<li><span class="n">{n}</span><span><strong>{labels[n][0]}</strong>{labels[n][1]}</span></li>))}
+  <li><span class="n d"></span><span><strong>{sc.tools[0]}</strong>{sc.tools[1]}</span></li>
+</ol>
 
 <style>
   .schema { width: 100%; height: auto; overflow: visible; }
@@ -127,5 +131,14 @@ const labels: Record<number, [string, string]> = { 1: sc.layers[0], 2: sc.layers
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes draw { to { stroke-dashoffset: 0; } }
   @keyframes hot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.5); } }
-  @media (max-width: 620px) { .lbl { display: none; } }
+  .leg { display: none; }
+  @media (max-width: 620px) {
+    .lbl { display: none; }
+    .leg { list-style: none; display: grid; gap: 12px; margin: 4px 0 20px; padding: 16px 18px; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
+    .leg li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; }
+    .leg .n { width: 28px; height: 28px; border-radius: 50%; border: 1.6px solid var(--orange); display: grid; place-items: center; font: 500 .8rem/1 var(--mono); color: var(--orange-ink); }
+    .leg .n.d { border: 1.4px dashed #8b97b3; border-radius: 4px; }
+    .leg strong { display: block; font-size: .98rem; font-weight: 620; color: var(--ink); line-height: 1.25; }
+    .leg span span, .leg li > span:last-child { font-size: .875rem; color: var(--ink-2); }
+  }
 </style>

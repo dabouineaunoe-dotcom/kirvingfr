@@ -8,8 +8,8 @@ const d: typeof fr = {
   hero: {
     label: 'Digital engineering & AI',
     labelMore: ', Grenoble since 2012',
-    h1: 'Digital tools|built for|*~industry.~*',
-    lead: 'Kirving helps manufacturers organise their technical data, build their business applications and automate tasks with AI.',
+    h1: 'Digital tools|built for|*~your business.~*',
+    lead: 'Kirving helps companies organise their technical data, build their business applications and automate tasks with AI.',
     primary: 'What we do',
     secondary: 'Talk about your project',
   },

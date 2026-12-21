@@ -57,7 +57,13 @@ const langHref = (l: Lang) => lp(l, translated ? base : '/actualites/');
 <script>
   const b = document.querySelector<HTMLButtonElement>('.hd-burger');
   const m = document.getElementById('menu');
+  const hd = document.querySelector<HTMLElement>('.hd');
+  // Le panneau part du bas réel de l'en-tête et descend jusqu'au bas de l'écran, où que l'on soit dans la page
+  const place = () => { if (hd && m) m.style.setProperty('--hd-bottom', `${Math.round(hd.getBoundingClientRect().bottom)}px`); };
+  addEventListener('resize', () => { if (m?.classList.contains('open')) place(); });
+  hd?.addEventListener('transitionend', () => { if (m?.classList.contains('open')) place(); });
   const set = (open: boolean) => {
+    if (open) place();
     b?.setAttribute('aria-expanded', String(open));
     m?.classList.toggle('open', open);
     document.body.classList.toggle('menu-open', open);
@@ -116,8 +122,7 @@ const langHref = (l: Lang) => lp(l, translated ? base : '/actualites/');
   @media (max-width: 1400px) {
     .hd-burger { display: block; }
     .lg { margin-left: auto; }
-    .hd-nav { position: absolute; left: 0; right: 0; top: 100%; height: calc(100dvh - var(--hd-h, 88px)); margin: 0; border-top: 1px solid var(--line); background: var(--bg); padding: 12px var(--gut) 40px; overflow: auto; clip-path: inset(0 0 100% 0); transition: clip-path .55s var(--ease); visibility: hidden; }
-    :global(.hd.scrolled) .hd-nav { --hd-h: 68px; }
+    .hd-nav { position: fixed; left: 0; right: 0; top: var(--hd-bottom, 88px); bottom: 0; margin: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; border-top: 1px solid var(--line); background: var(--bg); padding: 12px var(--gut) 40px; overflow: auto; clip-path: inset(0 0 100% 0); transition: clip-path .55s var(--ease); visibility: hidden; }
     .hd-nav.open { clip-path: inset(0); visibility: visible; }
     .hd-nav > ul { flex-direction: column; gap: 0; }
     .hd-nav > ul > li { border-bottom: 1px solid var(--line); }
