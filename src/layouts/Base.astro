@@ -98,7 +98,7 @@ const all = [org, ...(breadcrumb ? [breadcrumb] : []), ...schema];
     <script>
       // Apparitions au défilement : un seul observateur pour tout le site
       const reduce = document.documentElement.classList.contains('no-motion');
-      const auto = '.sec-head, .cote, .label, .item, .grid-3 > *, .grid-4 > *, .nomen, .prose > *, [data-rv]';
+      const auto = '.sec-head, .cote, .label, .item, .grid-3 > *, .grid-4 > *, .nomen, [data-rv]';
       document.querySelectorAll<HTMLElement>(auto).forEach((el) => {
         if (el.closest('.no-rv') || el.classList.contains('rv')) return;
         el.classList.add('rv');
